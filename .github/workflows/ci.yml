@@ -1,0 +1,89 @@
+name: Testes MedAgenda
+
+# Sobe o MedAgenda com Docker Compose e executa a suíte a cada push/PR,
+# guardando os relatórios como artefatos (plano, seção 9.4).
+#
+# O código do MedAgenda NÃO é versionado neste repositório (enunciado).
+# Para o pipeline rodar, defina o secret MEDAGENDA_ZIP_URL com a URL de um
+# medagenda.zip acessível ao runner (ex.: release privada ou storage do grupo).
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Instalar dependências de teste
+        run: npm ci || npm install
+
+      - name: Obter o código do MedAgenda
+        env:
+          ZIP_URL: ${{ secrets.MEDAGENDA_ZIP_URL }}
+        run: |
+          if [ -z "$ZIP_URL" ]; then
+            echo "::error::Defina o secret MEDAGENDA_ZIP_URL com a URL do medagenda.zip."
+            exit 1
+          fi
+          curl -fsSL "$ZIP_URL" -o medagenda.zip
+          unzip -q medagenda.zip
+          test -f medagenda/docker-compose.yml
+
+      - name: Subir o sistema (Docker Compose)
+        working-directory: medagenda
+        run: docker compose up --build -d
+
+      - name: Aguardar a API ficar saudável
+        run: |
+          for i in $(seq 1 60); do
+            if curl -fs http://localhost:3000/api/saude | grep -q '"ok"'; then echo "API no ar"; exit 0; fi
+            sleep 2
+          done
+          echo "::error::API não respondeu a tempo"; docker compose -f medagenda/docker-compose.yml logs api; exit 1
+
+      - name: Testes de API (Jest + Supertest)
+        continue-on-error: true
+        run: npx jest --config tests/api/jest.config.js --ci --reporters=default
+
+      - name: Instalar navegadores do Playwright
+        run: npx playwright install --with-deps chromium firefox
+
+      - name: Restaurar dados antes do E2E
+        run: docker compose -f medagenda/docker-compose.yml exec -T api npm run seed
+
+      - name: Testes E2E (Playwright)
+        continue-on-error: true
+        run: npx playwright test --config tests/e2e/playwright.config.js
+
+      - name: Acessibilidade (axe)
+        continue-on-error: true
+        run: npx playwright test --config tests/a11y/playwright.config.js
+
+      - name: BDD (Cucumber)
+        continue-on-error: true
+        run: npx cucumber-js
+
+      - name: Desempenho (k6)
+        continue-on-error: true
+        uses: grafana/setup-k6-action@v1
+      - name: Rodar k6
+        continue-on-error: true
+        run: k6 run tests/carga/horarios.js
+
+      - name: Publicar relatórios
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorios
+          path: |
+            reports/
+            playwright-report/
+          if-no-files-found: ignore
