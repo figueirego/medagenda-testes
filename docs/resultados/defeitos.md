@@ -6,9 +6,9 @@ mais verificações manuais. Cada defeito aponta a regra violada, a causa‑raiz
 
 Critérios de severidade/prioridade: seção 9.8 do plano.
 
-> **Issues:** os defeitos críticos e altos estão registrados como issues neste repositório —
-> DEF‑01→#1, DEF‑02→#2, DEF‑03→#3, DEF‑04→#4, DEF‑05→#5, DEF‑06→#6, DEF‑07→#7, DEF‑08→#8,
-> DEF‑09→#9, DEF‑10→#10, DEF‑11→#11, DEF‑12→#12, DEF‑13→#13 (modelo da seção 7.2 do enunciado).
+> **Issues:** todos os 29 defeitos estão registrados como issues neste repositório (modelo da seção 7.2),
+> com o número da issue igual ao número do DEF: **DEF‑01→#1 … DEF‑29→#29**. As críticas e altas são as
+> issues #1 a #13; as médias e baixas, #14 a #29.
 
 | ID | Req. | Título | Sev. | Prio. | Causa‑raiz (api/src) | Teste |
 |---|---|---|---|---|---|---|
