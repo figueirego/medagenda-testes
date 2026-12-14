@@ -8,3 +8,6 @@ playwright-report/
 reports/
 coverage/
 .DS_Store
+
+# índice local do CodeGraph (não versionar)
+.codegraph/
