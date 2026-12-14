@@ -6,8 +6,10 @@ Ambiente: macOS (Apple Silicon) + Docker Desktop; API em `http://localhost:3001`
 (não versionados, conforme `.gitignore`).
 
 ## API — Jest + Supertest
-- **85 casos · 60 passaram · 25 falharam.** Cada falha = um defeito (DEF‑01 a DEF‑23 mais DEF‑30 e DEF‑31 em
-  `defeitos.md`). Log em `docs/evidencias/api-run.txt`.
+- **85 casos.** Na rodada de evidência salva (`docs/evidencias/api-run.txt`): **62 passaram · 23 falharam.**
+  Ao todo, 25 casos de API apontam defeito (DEF‑01 a DEF‑23 mais DEF‑30 e DEF‑31 em `defeitos.md`); duas
+  verificações (RN08, por depender de horário livre, e RNF06, por depender de concorrência) só disparam em
+  horário comercial, por isso nesta rodada caíram 23 e não 25.
 - Requisitos com defeito: RN03, RN04, RN05 (×3), RN07 (×2), RN08, RN09, RN10, RN11 (×2), RN12, RN13 (×2),
   RN15, RN16 (×2), RN17, RN18 (×2), RNF02 (×2), RNF06 e a matriz 3.1.
 

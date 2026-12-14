@@ -6,7 +6,7 @@ guardamos as evidências em texto e um PDF de exemplo. Execução de 14/12/2026,
 
 | Arquivo | O que mostra |
 |---|---|
-| `api-run.txt` | Saída do `npm run test:api` (Jest + Supertest): 85 casos, 60 passaram e 25 falharam. As 25 falhas são os defeitos DEF-01..23, DEF-30 e DEF-31. |
+| `api-run.txt` | Saída do `npm run test:api` (Jest + Supertest): 85 casos; nesta rodada 62 passaram e 23 falharam. Ao todo 25 casos apontam defeito (DEF-01..23, DEF-30, DEF-31); RN08 e RNF06 só disparam em horário comercial/concorrência, por isso 23 nesta rodada. |
 | `k6-run.txt` | Saída do k6 (RNF03): 50 usuários por 30 s, 0% de erros e p95 ≈ 8,5 s (acima da meta de 800 ms). |
 | `relatorio-consultas-exemplo.pdf` | Relatório de consultas em PDF. Evidência do DEF-24: a coluna de data/hora sai no fuso UTC e sem o ano, em vez do horário de Brasília no formato dd/mm/aaaa hh:mm (RN19). |
 
