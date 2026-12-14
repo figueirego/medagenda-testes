@@ -116,4 +116,34 @@ async function levarARealizada(recepToken, medicoLogin, { pacienteId, medicoId, 
   return id;
 }
 
-module.exports = { BASE, CONTAS, chamar, login, tokens, medicos, pacientePorNome, coletarSlots, criarPaciente, criarPacienteComConta, levarARealizada };
+// Médico com agenda de domingo a sábado, das 00:00 às 23:59 (via admin). As regras que dependem do relógio
+// (RN08, RN12 e os lembretes da RN15) precisam de horário livre perto de agora; com ele, sempre há, em
+// qualquer dia e hora em que a suíte rodar.
+async function criarMedicoDiaTodo(adminToken, nome = "Dr Plantao") {
+  const { uid } = require("./dados");
+  const email = `dr.plantao.${uid()}@medagenda.dev`, senha = "Medico@2026";
+  const r = await chamar(adminToken, "POST", "/api/usuarios", {
+    nome: `${nome} ${uid()}`, email, senha, perfil: "MEDICO",
+    crm: "CRM/PB 99002", especialidade: "Clínica Geral", valorConsulta: 100, duracaoConsulta: 30,
+    agenda: [0, 1, 2, 3, 4, 5, 6].map(d => ({ diaSemana: d, inicio: "00:00", fim: "23:59" })),
+  });
+  if (r.status !== 201) throw new Error(`criar médico falhou (${r.status}): ${JSON.stringify(r.body)}`);
+  return { ...r.body, email, senha };
+}
+
+// Horários livres do médico entre minMin e maxMin minutos a partir de agora (olha hoje e os dois dias seguintes).
+async function horariosEntre(token, medicoId, minMin, maxMin) {
+  const { hojeBrasilia, maisDias } = require("./datas");
+  const agora = Date.now();
+  const livres = [];
+  for (let i = 0; i <= 2; i++) {
+    const r = await chamar(token, "GET", `/api/medicos/${medicoId}/horarios?data=${maisDias(hojeBrasilia(), i).ymd}`);
+    for (const iso of r.body.horarios || []) {
+      const dm = (new Date(iso).getTime() - agora) / 60000;
+      if (dm >= minMin && dm <= maxMin) livres.push(iso);
+    }
+  }
+  return livres;
+}
+
+module.exports = { BASE, CONTAS, chamar, login, tokens, medicos, pacientePorNome, coletarSlots, criarPaciente, criarPacienteComConta, levarARealizada, criarMedicoDiaTodo, horariosEntre };

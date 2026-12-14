@@ -39,3 +39,20 @@ describe("Injeção de operador no filtro de consultas (RNF02, 3.1)", () => {
     expect(r.status === 400 || r.status === 403 || soDaAna).toBe(true);
   });
 });
+
+describe("Prontuário visível só aos perfis da matriz (3.1, RNF02)", () => {
+  // 3.1, "Ver prontuário": admin sim; secretária NÃO; médico e paciente só das próprias consultas.
+  test("3.1 · secretária vê a consulta, mas NÃO o prontuário", async () => {
+    const [realizada] = (await chamar(joana, "GET", "/api/consultas?status=REALIZADA")).body;
+    const r = await chamar(joana, "GET", `/api/consultas/${realizada._id}`);
+    expect(r.status).toBe(200); // 3.1: a secretária vê todas as consultas...
+    expect(r.body.prontuario?.diagnostico).toBeUndefined(); // ...mas não o prontuário
+  });
+
+  test("3.1 · admin vê o prontuário da consulta realizada", async () => {
+    const [realizada] = (await chamar(admin, "GET", "/api/consultas?status=REALIZADA")).body;
+    const r = await chamar(admin, "GET", `/api/consultas/${realizada._id}`);
+    expect(r.status).toBe(200);
+    expect(r.body.prontuario.diagnostico).toBeTruthy();
+  });
+});

@@ -67,3 +67,26 @@ describe("Contas de acesso (RF02, RN01-RN04)", () => {
     expect(r.status).toBe(403);
   });
 });
+
+describe("Dados do médico (RN06) e valor limite da senha (RN03)", () => {
+  // RN06: CRM no formato CRM/UF 12345, valor maior que zero e duração de 15, 20, 30, 40 ou 60 minutos.
+  test.each([
+    ["CRM fora do formato CRM/UF 12345", { crm: "12345" }],
+    ["valor da consulta igual a zero", { valorConsulta: 0 }],
+    ["duração de 25 minutos (fora da lista)", { duracaoConsulta: 25 }],
+  ])("RN06 · médico com %s é recusado (400)", async (_, campo) => {
+    const r = await chamar(admin, "POST", "/api/usuarios", { ...medicoValido(), ...campo });
+    expect(r.status).toBe(400);
+  });
+
+  // RN03: no mínimo 8 caracteres, com maiúscula, minúscula e número. 7 recusa, 8 aceita.
+  test("RN03 · senha com 7 caracteres é recusada (400)", async () => {
+    const r = await chamar(admin, "POST", "/api/usuarios", { ...medicoValido(), senha: "Abcde12" });
+    expect(r.status).toBe(400);
+  });
+
+  test("RN03 · senha com exatamente 8 caracteres é aceita (201)", async () => {
+    const r = await chamar(admin, "POST", "/api/usuarios", { ...medicoValido(), senha: "Abcdef12" });
+    expect(r.status).toBe(201);
+  });
+});

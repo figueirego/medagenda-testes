@@ -24,6 +24,12 @@ describe("Assistente virtual (RN18)", () => {
     expect(t).toContain("192");
   });
 
+  // Jeito mais comum de escrever: só a primeira letra maiúscula.
+  test("RN18 · urgência escrita com a inicial maiúscula ('Dor no peito forte') também orienta ligar 192", async () => {
+    const t = await perguntar(ana, "Dor no peito forte");
+    expect(t).toContain("192");
+  });
+
   test("RN18 · não sugere diagnóstico nem medicamento", async () => {
     const t = (await perguntar(ana, "que remédio posso tomar para dor de garganta?")).toLowerCase();
     expect(t).toMatch(/agende|não posso|consulta/);

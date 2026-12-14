@@ -2,8 +2,9 @@
 const { chamar, login, criarPaciente } = require("../support/cliente");
 const { instante, hojeBrasilia, maisDias } = require("../support/datas");
 const { uid } = require("../support/dados");
+const { baixarPdf } = require("../support/pdf");
 
-let admin, joana, dToken, dId, periodo;
+let admin, joana, dToken, dId, periodo, diaRealizada;
 
 // Datas passadas (dias úteis) distintas, dentro dos últimos 60 dias.
 function diasPassados(qtd) {
@@ -30,6 +31,7 @@ beforeAll(async () => {
   dToken = (await login(email, "Medico@2026")).token;
 
   const dias = diasPassados(4);
+  diaRealizada = dias[0]; // 1ª consulta realizada: 09:00 (Brasília) deste dia
   const p = await criarPaciente(joana);
   const agendarPassada = async (dia, hora) => {
     const r = await chamar(joana, "POST", "/api/consultas", { pacienteId: p._id, medicoId: dId, inicio: instante(dia.ymd, hora) });
@@ -83,8 +85,58 @@ describe("Relatório financeiro (RN17)", () => {
     expect(r.body.receita).toBe(200);    // 2 x R$ 100, sem contar canceladas/agendadas
   });
 
+  // RN17: "O PDF exportado apresenta os mesmos números da tela" (a tela mostra o JSON da API).
+  test("RN17 · PDF do relatório financeiro traz os mesmos números da tela", async () => {
+    const q = `medicoId=${dId}&inicio=${periodo.inicio}&fim=${periodo.fim}`;
+    const tela = (await chamar(admin, "GET", `/api/relatorios/financeiro?${q}`)).body;
+    const pdf = await baixarPdf(admin, `/api/relatorios/financeiro.pdf?${q}`);
+    expect(pdf.status).toBe(200);
+    const texto = pdf.texto.replace(/\s+/g, " ");
+    const real = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }).replace(/\s+/g, " ");
+    expect(texto).toMatch(new RegExp(`Atendimentos\\W*${tela.atendimentos}\\b`));
+    expect(texto).toContain(real(tela.receita));
+    expect(texto).toContain(real(tela.ticketMedio));
+  });
+
   test("RN17 · relatório financeiro exige admin (403 para secretária)", async () => {
     const r = await chamar(joana, "GET", `/api/relatorios/financeiro?inicio=${periodo.inicio}&fim=${periodo.fim}`);
     expect(r.status).toBe(403);
   });
+});
+
+describe("Datas no PDF do relatório de consultas (RN19)", () => {
+  // RN19: datas e horas no horário de Brasília, no formato dd/mm/aaaa hh:mm, também nos PDFs.
+  test("RN19 · PDF do relatório de consultas mostra data e hora de Brasília, com o ano", async () => {
+    const q = `medicoId=${dId}&inicio=${periodo.inicio}&fim=${periodo.fim}`;
+    const pdf = await baixarPdf(joana, `/api/relatorios/consultas.pdf?${q}`);
+    expect(pdf.status).toBe(200);
+    const d = diaRealizada;
+    const esperado = `${String(d.d).padStart(2, "0")}/${String(d.m).padStart(2, "0")}/${d.y} 09:00`;
+    expect(pdf.texto).toContain(esperado);
+  });
+});
+
+describe("Período e taxas dos relatórios (RN16, RN17)", () => {
+  // Mesma regra do DEF-11, agora no financeiro: o período inclui o dia final.
+  test("RN17 · relatório financeiro de um dia só (início = fim) conta a consulta realizada nesse dia", async () => {
+    const d = diaRealizada.ymd;
+    const r = await chamar(admin, "GET", `/api/relatorios/financeiro?medicoId=${dId}&inicio=${d}&fim=${d}`);
+    expect(r.status).toBe(200);
+    expect(r.body.atendimentos).toBe(1);
+  });
+
+  test("RN16 · taxa de cancelamento = canceladas ÷ total do período", async () => {
+    const r = await chamar(joana, "GET", `/api/relatorios/consultas?medicoId=${dId}&inicio=${periodo.inicio}&fim=${periodo.fim}`);
+    expect(r.body.porStatus.CANCELADA).toBeGreaterThanOrEqual(1);
+    expect(r.body.taxaCancelamento).toBeCloseTo(r.body.porStatus.CANCELADA / r.body.total, 3);
+  });
+
+  // RN17: "Período máximo de 1 ano". Valor limite com datas sem 29/02 no meio.
+  test.each([["2025-01-01", "2025-12-31", 200], ["2025-01-01", "2026-01-02", 400]])(
+    "RN17 · período de %s a %s responde %i",
+    async (inicio, fim, esperado) => {
+      const r = await chamar(admin, "GET", `/api/relatorios/financeiro?inicio=${inicio}&fim=${fim}`);
+      expect(r.status).toBe(esperado);
+    },
+  );
 });

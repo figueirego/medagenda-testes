@@ -62,3 +62,37 @@ describe("Permissões sobre fichas (3.1)", () => {
     expect(r.status).toBe(403);
   });
 });
+
+describe("Valor limite do nome (RN05: de 3 a 120 caracteres)", () => {
+  test.each([[3, 201], [120, 201], [121, 400]])("RN05 · nome com %i caracteres → %i", async (tamanho, esperado) => {
+    const r = await chamar(joana, "POST", "/api/pacientes", {
+      nome: "A".repeat(tamanho), cpf: cpfValidoUnico(), dataNascimento: "1991-05-10",
+      telefone: "(83) 99888-7766", convenio: "Particular",
+    });
+    expect(r.status).toBe(esperado);
+  });
+});
+
+describe("Busca de fichas (RF03: por nome ou CPF)", () => {
+  let ficha;
+  beforeAll(async () => {
+    const r = await chamar(joana, "POST", "/api/pacientes", {
+      nome: `Busca Cpf ${uid()}`, cpf: cpfValidoUnico(), dataNascimento: "1990-01-01", telefone: "(83) 99999-0000",
+    });
+    ficha = r.body;
+  });
+
+  test("RF03 · recepção encontra o paciente pelo nome", async () => {
+    const r = await chamar(joana, "GET", `/api/pacientes?busca=${encodeURIComponent(ficha.nome)}`);
+    expect(r.body.map(p => p._id)).toContain(ficha._id);
+  });
+
+  test.each([["com pontos e traço", c => c], ["só com os números", c => c.replace(/\D/g, "")]])(
+    "RF03 · recepção encontra o paciente pelo CPF %s",
+    async (_forma, formatar) => {
+      const r = await chamar(joana, "GET", `/api/pacientes?busca=${encodeURIComponent(formatar(ficha.cpf))}`);
+      expect(r.status).toBe(200);
+      expect(r.body.map(p => p._id)).toContain(ficha._id);
+    },
+  );
+});

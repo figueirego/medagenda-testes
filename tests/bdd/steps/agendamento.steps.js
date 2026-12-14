@@ -1,7 +1,7 @@
 const assert = require("assert");
 const { Given, When, Then, Before, setDefaultTimeout } = require("@cucumber/cucumber");
-const { login, chamar, medicos, coletarSlots, criarPaciente, criarPacienteComConta } = require("../../support/cliente");
-const { AGENDAS, hojeBrasilia, maisDias } = require("../../support/datas");
+const { login, chamar, medicos, coletarSlots, criarPaciente, criarPacienteComConta, criarMedicoDiaTodo, horariosEntre } = require("../../support/cliente");
+const { AGENDAS } = require("../../support/datas");
 
 setDefaultTimeout(40000);
 
@@ -39,42 +39,31 @@ Given("a paciente Ana autenticada no portal", async function () {
 });
 
 When("ela tenta agendar um horário livre a menos de 2 horas", async function () {
-  const hoje = maisDias(hojeBrasilia(), 0);
-  const r = await chamar(this.ana, "GET", `/api/medicos/${this.med.helena._id}/horarios?data=${hoje.ymd}`);
-  const agora = Date.now();
-  const perto = (r.body.horarios || []).find(iso => {
-    const dm = (new Date(iso).getTime() - agora) / 60000;
-    return dm > 3 && dm < 118;
-  });
-  if (!perto) return "skipped";
-  this.resp = await chamar(this.ana, "POST", "/api/consultas", { medicoId: this.med.helena._id, inicio: perto });
+  // Médico que atende o dia todo: sempre há horário livre a menos de 2 h, em qualquer dia e hora.
+  const plantao = await criarMedicoDiaTodo(this.admin);
+  const [perto] = await horariosEntre(this.ana, plantao._id, 5, 115);
+  this.resp = await chamar(this.ana, "POST", "/api/consultas", { medicoId: plantao._id, inicio: perto });
 });
 
 Then("o sistema deve recusar o agendamento", function () {
-  if (!this.resp) return "skipped";
   assert.strictEqual(this.resp.status, 422, `esperava 422 (menos de 2h), veio ${this.resp.status}`);
 });
 
 // ---------- RN12 ----------
 Given("uma consulta da paciente marcada para daqui a menos de 24 horas", async function () {
-  let alvo = null;
-  for (const chave of ["helena", "ricardo", "marina"]) {
-    const [s] = await coletarSlots(this.joana, this.med[chave]._id, AGENDAS[chave].dias, 1, { minMin: 12 * 60 + 30, maxMin: 24 * 60 - 30 });
-    if (s) { alvo = { medicoId: this.med[chave]._id, inicio: s }; break; }
-  }
-  if (!alvo) { this.pulou = true; return "skipped"; }
+  const plantao = await criarMedicoDiaTodo(this.admin);
+  const [inicio] = await horariosEntre(this.joana, plantao._id, 12 * 60 + 30, 24 * 60 - 30);
   const { ficha, token } = await criarPacienteComConta(this.admin, this.joana);
   this.pacienteToken = token;
-  const ag = await chamar(this.joana, "POST", "/api/consultas", { pacienteId: ficha._id, ...alvo });
+  const ag = await chamar(this.joana, "POST", "/api/consultas", { pacienteId: ficha._id, medicoId: plantao._id, inicio });
+  assert.strictEqual(ag.status, 201, `agendar: ${ag.status}`);
   this.consultaId = ag.body._id;
 });
 
 When("a paciente tenta cancelar a própria consulta", async function () {
-  if (this.pulou) return "skipped";
   this.respCancel = await chamar(this.pacienteToken, "PATCH", `/api/consultas/${this.consultaId}/cancelar`, { motivo: "tentativa" });
 });
 
 Then("o cancelamento deve ser recusado", function () {
-  if (this.pulou) return "skipped";
   assert.strictEqual(this.respCancel.status, 422, `esperava 422 (menos de 24h), veio ${this.respCancel.status}`);
 });

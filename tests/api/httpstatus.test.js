@@ -36,3 +36,21 @@ describe("Padrão de status HTTP (RNF01)", () => {
     expect(r.status).toBe(201);
   });
 });
+
+describe("Dado inválido responde 400, não 500 (RNF01)", () => {
+  test("RNF01 · motivo da consulta com tipo errado (número) retorna 400", async () => {
+    const { medicos, coletarSlots, criarPaciente } = require("../support/cliente");
+    const { AGENDAS } = require("../support/datas");
+    const joana = (await login("joana")).token;
+    const med = await medicos(joana);
+    const p = await criarPaciente(joana);
+    const [slot] = await coletarSlots(joana, med.helena._id, AGENDAS.helena.dias, 1);
+    const r = await chamar(joana, "POST", "/api/consultas", { pacienteId: p._id, medicoId: med.helena._id, inicio: slot, motivo: 123 });
+    expect(r.status).toBe(400);
+  });
+
+  test("RNF01 · data do relatório enviada como lista retorna 400", async () => {
+    const r = await chamar(admin, "GET", "/api/relatorios/consultas?inicio[]=2026-12-01&fim=2026-12-31");
+    expect(r.status).toBe(400);
+  });
+});

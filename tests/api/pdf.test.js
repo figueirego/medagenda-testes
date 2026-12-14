@@ -1,7 +1,7 @@
 // Documentos em PDF — RF09, RN14, RN19.
-const pdfParse = require("pdf-parse");
 const { chamar, login, medicos, coletarSlots, criarPaciente, levarARealizada } = require("../support/cliente");
 const { AGENDAS } = require("../support/datas");
+const { baixarPdf } = require("../support/pdf");
 
 let joana, helenaTok, admin, med;
 beforeAll(async () => {
@@ -10,25 +10,6 @@ beforeAll(async () => {
   admin = (await login("admin")).token;
   med = await medicos(joana);
 });
-
-// pdf-parse (pdf.js v1.10) lança erro interno de forma intermitente; tenta algumas vezes.
-async function extrairTexto(buf) {
-  let ultimo;
-  for (let i = 0; i < 5; i++) {
-    try { return (await pdfParse(buf)).text; }
-    catch (e) { ultimo = e; await new Promise(r => setTimeout(r, 80)); }
-  }
-  throw ultimo;
-}
-
-// Baixa um PDF (body como Buffer) e devolve { status, contentType, texto }.
-async function baixarPdf(token, caminho) {
-  const res = await chamar(token, "GET", caminho).responseType("blob");
-  const ct = res.headers["content-type"] || "";
-  if (!ct.includes("pdf")) return { status: res.status, contentType: ct, texto: "" };
-  const buf = Buffer.isBuffer(res.body) ? res.body : Buffer.from(res.body);
-  return { status: res.status, contentType: ct, texto: await extrairTexto(buf) };
-}
 
 async function agendada() {
   const p = await criarPaciente(joana, { nome: "Paciente PDF Teste" });
@@ -77,6 +58,14 @@ describe("Documentos em PDF (RF09, RN14)", () => {
     const r = await baixarPdf(admin, `/api/consultas/${id}/atestado.pdf`);
     expect(r.status).toBe(200);
     expect(r.texto.toLowerCase()).toContain("atesto");
+  });
+
+  test("RN14 · receita e atestado de consulta ainda não realizada não são emitidos (422)", async () => {
+    const { id } = await agendada();
+    for (const doc of ["receita", "atestado"]) {
+      const r = await baixarPdf(admin, `/api/consultas/${id}/${doc}.pdf`);
+      expect(r.status).toBe(422);
+    }
   });
 
   test("RN14 · secretária NÃO pode baixar documentos clínicos (403)", async () => {

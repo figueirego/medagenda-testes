@@ -41,6 +41,13 @@ describe("Autenticação (RF01, RN02, RN04, RNF02)", () => {
     expect(r.status).toBe(401);
   });
 
+  // RNF02: "o token de sessão expira em 8 horas".
+  test("RNF02 · o token de sessão expira em 8 horas", async () => {
+    const { token } = await login("ana");
+    const payload = JSON.parse(Buffer.from(token.split(".")[1], "base64url").toString());
+    expect(payload.exp - payload.iat).toBe(8 * 60 * 60);
+  });
+
   test("RNF01 · token inválido retorna 401", async () => {
     const r = await chamar("token.invalido.aqui", "GET", "/api/consultas");
     expect(r.status).toBe(401);

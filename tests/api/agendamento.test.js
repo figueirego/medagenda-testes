@@ -1,10 +1,11 @@
 // Agendamento — RF04, RF05, RF06, RN07, RN08, RN09, RNF06.
-const { chamar, login, medicos, coletarSlots, criarPaciente } = require("../support/cliente");
+const { chamar, login, medicos, coletarSlots, criarPaciente, criarPacienteComConta, criarMedicoDiaTodo, horariosEntre } = require("../support/cliente");
 const { instante, proximaData, hojeBrasilia, maisDias } = require("../support/datas");
 const { AGENDAS } = require("../support/datas");
 
-let joana, ana, med;
+let admin, joana, ana, med;
 beforeAll(async () => {
+  admin = (await login("admin")).token;
   joana = (await login("joana")).token;
   ana = (await login("ana")).token;
   med = await medicos(joana);
@@ -62,20 +63,25 @@ describe("Agendamento pela recepção (RN07)", () => {
 
 describe("Agendamento pelo portal do paciente (RN08)", () => {
   // RN08: "O paciente só agenda pelo portal com pelo menos 2 horas de antecedência."
+  // Valor limite dos dois lados das 2 h, com um médico que atende o dia todo (vale em qualquer dia e hora).
+  let plantao;
+  beforeAll(async () => {
+    plantao = await criarMedicoDiaTodo(admin);
+  });
+
   test("RN08 · paciente NÃO consegue agendar com menos de 2 horas de antecedência (422)", async () => {
-    const hoje = maisDias(hojeBrasilia(), 0);
-    const r = await chamar(ana, "GET", `/api/medicos/${med.helena._id}/horarios?data=${hoje.ymd}`);
-    const agora = Date.now();
-    const perto = (r.body.horarios || []).find(iso => {
-      const dm = (new Date(iso).getTime() - agora) / 60000;
-      return dm > 3 && dm < 118; // dentro da agenda, livre, e a menos de 2h
-    });
-    if (!perto) {
-      console.warn("RN08: sem horário livre entre 3 min e 2 h hoje; teste inconclusivo neste horário.");
-      return;
-    }
-    const resp = await agendar(ana, { medicoId: med.helena._id, inicio: perto });
+    const { token } = await criarPacienteComConta(admin, joana);
+    const [perto] = await horariosEntre(token, plantao._id, 5, 115);
+    const resp = await agendar(token, { medicoId: plantao._id, inicio: perto });
     expect(resp.status).toBe(422);
+    expect(resp.body.erro).toMatch(/antecedência/i);
+  });
+
+  test("RN08 · paciente agenda com pouco mais de 2 horas de antecedência (201)", async () => {
+    const { token } = await criarPacienteComConta(admin, joana);
+    const [logoDepois] = await horariosEntre(token, plantao._id, 125, 240);
+    const resp = await agendar(token, { medicoId: plantao._id, inicio: logoDepois });
+    expect(resp.status).toBe(201);
   });
 });
 
@@ -112,5 +118,33 @@ describe("Confiabilidade (RNF06)", () => {
     ]);
     const criadas = [a, b].filter(r => r.status === 201).length;
     expect(criadas).toBe(1);
+  });
+});
+
+describe("Data e hora futuras (RN07)", () => {
+  // RN07 vale para qualquer perfil: "a consulta deve ser em data e hora futuras".
+  // Dia útil de uns 70 dias atrás, antes do histórico do seed, para não esbarrar em horário ocupado.
+  test("RN07 · recepção NÃO agenda consulta em data/hora passada (422)", async () => {
+    const p = await criarPaciente(joana);
+    let dia;
+    for (let i = 70; i < 80 && !dia; i++) {
+      const c = maisDias(hojeBrasilia(), -i);
+      if (AGENDAS.helena.dias.includes(c.diaSemana)) dia = c;
+    }
+    const r = await agendar(joana, { pacienteId: p._id, medicoId: med.helena._id, inicio: instante(dia.ymd, 9), tipo: "PRIMEIRA" });
+    expect(r.status).toBe(422);
+  });
+});
+
+describe("Horário cancelado volta a ficar livre (RN07)", () => {
+  test("RN07 · horário cancelado pode ser agendado de novo (201)", async () => {
+    const [slot] = await coletarSlots(joana, med.helena._id, AGENDAS.helena.dias, 1);
+    const p1 = await criarPaciente(joana);
+    const p2 = await criarPaciente(joana);
+    const a = await agendar(joana, { pacienteId: p1._id, medicoId: med.helena._id, inicio: slot });
+    expect(a.status).toBe(201);
+    expect((await chamar(joana, "PATCH", `/api/consultas/${a.body._id}/cancelar`, { motivo: "remarcou" })).status).toBe(200);
+    const b = await agendar(joana, { pacienteId: p2._id, medicoId: med.helena._id, inicio: slot });
+    expect(b.status).toBe(201);
   });
 });
