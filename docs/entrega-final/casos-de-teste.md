@@ -174,17 +174,17 @@ divergiu da especificação (o caso revelou o defeito indicado). Caso automatiza
 
 | ID | Req. | Técnica | Título | Resultado esperado | Situação | Evidência |
 |---|---|---|---|---|---|---|
-| CT-080 | RF06/RF07 | — | E2E: paciente agenda e cancela (portal) | fluxo completo pela UI | ver relatório E2E | tests/e2e |
-| CT-081 | RF05/RF07 | — | E2E: recepção agenda e confirma | fluxo completo pela UI | ver relatório E2E | tests/e2e |
-| CT-082 | RF08/RF09 | — | E2E: médico atende e emite receita | atendimento + PDF | ver relatório E2E | tests/e2e |
-| CT-083 | RF02 | — | E2E: administrador cria uma conta | conta criada e listada | ver relatório E2E | tests/e2e |
-| CT-084 | RF15 | — | E2E: exportação de relatório em PDF | download do PDF | ver relatório E2E | tests/e2e |
-| CT-085 | RNF03 | — | Desempenho: horários livres e agenda do dia (50 VUs) | p95 < 800 ms, erro < 1% | ver relatório k6 | tests/carga |
-| CT-086 | RNF04 | — | Acessibilidade (axe) nas telas de login, agendamento, notificações e assistente | WCAG 2.1 AA, sem violações sérias | ver relatório a11y | tests/a11y |
-| CT-087 | RNF04 | — | Navegação só por teclado na tela de login | campos e envio acessíveis | ver relatório a11y | tests/a11y |
-| CT-088 | RNF05 | — | Interface em 1280 px e 390 px (Chrome/Firefox) | layout utilizável | ver relatório E2E | tests/e2e |
+| CT-080 | RF06/RF07 | — | E2E: paciente agenda e cancela (portal) | fluxo completo pela UI | Passou | tests/e2e |
+| CT-081 | RF05/RF07 | — | E2E: recepção agenda e confirma | fluxo completo pela UI | Passou | tests/e2e |
+| CT-082 | RF08/RF09 | — | E2E: médico atende e emite receita | atendimento + PDF | Passou | tests/e2e |
+| CT-083 | RF02 | — | E2E: administrador cria uma conta | conta criada e listada | Passou | tests/e2e |
+| CT-084 | RF15 | — | E2E: exportação de relatório em PDF | download do PDF | Passou | tests/e2e |
+| CT-085 | RNF03 | — | Desempenho: horários livres e agenda do dia (50 VUs) | p95 < 800 ms, erro < 1% | **Falhou → DEF‑29** (p95 ≈ 8,5 s; erros 0%) | tests/carga |
+| CT-086 | RNF04 | — | Acessibilidade (axe) nas telas de login, agendamento, notificações e assistente | WCAG 2.1 AA, sem violações sérias | **Falhou → DEF‑28** (3 telas com `button-name`; login 0) | tests/a11y |
+| CT-087 | RNF04 | — | Navegação só por teclado na tela de login | campos e envio acessíveis | Passou | tests/a11y |
+| CT-088 | RNF05 | — | Interface em 1280 px e 390 px (Chrome/Firefox) | layout utilizável | Passou (15/15 E2E nas 3 configs) | tests/e2e |
 
-> Os casos CT‑080 a CT‑088 têm a situação preenchida a partir dos relatórios de execução do Playwright, do axe e do k6 (pasta `reports/`), consolidados no relatório final.
+> Situação de CT‑080 a CT‑088 preenchida a partir dos relatórios reais de Playwright, axe e k6 (ver seção 5 do relatório final e `reports/`). E2E: 15/15. k6: RNF03 não atingido. axe: 1 violação crítica recorrente.
 
 ## 3. Cenários BDD (Gherkin em português)
 

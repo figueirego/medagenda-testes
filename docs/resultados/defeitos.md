@@ -41,10 +41,21 @@ Critérios de severidade/prioridade: seção 9.8 do plano.
 | DEF-26 | RN19 | Datas exibidas com vírgula ("16/12/2026, 14:30") em vez de "dd/mm/aaaa hh:mm" | Baixa | Baixa | `services/notificacoes.js:4` (`toLocaleString`) | observado nos PDFs e notificações |
 | DEF-27 | 3.1 | Médico altera o **próprio valor de consulta** pela página Meu perfil (alterar valor é exclusivo do admin) | Baixa | Baixa | `routes/perfil.js:26` (inclui `valorConsulta` para médico) | manual via API (confiança média) |
 
+## Defeitos não funcionais (E2E / axe / k6)
+
+| ID | Req. | Título | Sev. | Prio. | Causa‑raiz | Como foi verificado |
+|---|---|---|---|---|---|---|
+| DEF-28 | RNF04 | Sino de notificações sem nome acessível (`button-name`) — telas de agendamento, notificações e assistente | Média | Média | `web/src/Layout.jsx` (`<button className="sino">` só com `<svg>`, sem `aria-label`; nome acessível só existe quando há badge de não lidas) | axe-core (@axe-core/playwright), WCAG 2.1 AA; violação crítica do axe em 3 telas (login = 0) |
+| DEF-29 | RNF03 | Desempenho abaixo da meta: p95 ≈ 8,5 s com 50 usuários (meta < 800 ms) | Média | Média | consultas sem índice nas coleções mais acessadas; `routes/consultas.js` e `services/agenda.js` | k6, 50 VUs/30 s (erros 0%, mas p95 estourou). **Caveat:** medido em Docker Desktop no Mac com hop extra via `host.docker.internal`; reconfirmar no ambiente‑alvo/CI antes de concluir |
+
 ## Resumo
 
-- **Confirmados pela automação (tests/api):** 23 falhas = 23 defeitos (DEF‑01 a DEF‑23).
+- **29 defeitos** no total.
+- **Confirmados pela automação de API (tests/api):** 23 (DEF‑01 a DEF‑23).
+- **Não funcionais (axe/k6):** DEF‑28 (acessibilidade) e DEF‑29 (desempenho).
 - **Verificação manual complementar:** DEF‑24 a DEF‑27.
+- **Reproduzidos também em BDD (Cucumber):** DEF‑09 (RN08), DEF‑14 (RN09) e DEF‑10 (RN12).
 - **Críticos:** DEF‑01 (vazamento de PII/prontuário por IDOR) e DEF‑02 (login de conta desativada).
 - **Impacto financeiro:** DEF‑04 (receita inflada) e DEF‑05 (retorno gratuito indevido).
 - **Impacto clínico/segurança:** DEF‑03 (urgência não encaminhada ao SAMU).
+- Os 5 fluxos E2E (paciente, recepção, médico, admin, relatório) passaram em Chrome e Firefox (1280 px) e em 390 px — as funcionalidades principais operam pela interface; os defeitos acima estão nas regras de negócio, no controle de acesso e nos não funcionais.

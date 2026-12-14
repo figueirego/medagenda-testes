@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "test:api": "jest --config tests/api/jest.config.js",
-    "test:e2e": "playwright test",
+    "test:e2e": "playwright test --config tests/e2e/playwright.config.js",
     "test:a11y": "playwright test --config tests/a11y/playwright.config.js",
     "test:bdd": "cucumber-js",
     "test:carga": "k6 run tests/carga/horarios.js"

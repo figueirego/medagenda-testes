@@ -14,9 +14,13 @@ confirmação, falta e cancelamento; ciclo de vida da consulta e prontuário; re
 consultas e financeiro; notificações e assistente virtual; emissão de PDFs; além dos não funcionais de status
 HTTP, segurança/LGPD, desempenho e acessibilidade.
 
-**Principais números (execução automatizada de API):**
-- 78 casos automatizados de API executados — **55 passaram, 23 falharam**.
-- **27 defeitos** documentados no total (23 pela automação + 4 por verificação manual).
+**Principais números:**
+- **API (Jest + Supertest):** 78 casos executados — **55 passaram, 23 falharam**.
+- **E2E (Playwright):** 5 fluxos × 3 configurações (Chrome 1280, 390 px, Firefox 1280) = **15/15 passaram**.
+- **BDD (Cucumber):** 4 cenários — 1 passou, 3 reproduzem defeitos (RN08, RN09, RN12).
+- **Desempenho (k6):** 0% de erros, mas p95 ≈ 8,5 s (meta < 800 ms) — **RNF03 não atingido** no ambiente de teste.
+- **Acessibilidade (axe):** 1 violação crítica recorrente (sino sem nome acessível); login sem violações.
+- **29 defeitos** documentados no total (23 na automação de API + 2 não funcionais + 4 por verificação manual).
 - **2 defeitos críticos**, cerca de **11 altos**, o restante médios/baixos.
 
 **Parecer (resumo):** **NÃO recomendamos a liberação do MedAgenda** para uso com pacientes reais nesta
@@ -80,16 +84,50 @@ Por requisito (defeitos encontrados): RN03, RN04, RN05 (3), RN07 (2), RN08, RN09
 RN15, RN16 (2), RN17, RN18 (2), RNF02, RNF06 e a matriz 3.1.
 
 ### 5.2 Interface (E2E) e compatibilidade — Playwright
-_(consolidar com `reports/playwright`)_ Cinco fluxos: paciente agenda e cancela; recepção agenda e confirma;
-médico atende e emite receita; admin cria conta; exportação de relatório. Executados em 1280 px e 390 px.
+Cinco fluxos com Page Objects, executados em três configurações (Chrome 1280 px, mobile 390 px, Firefox
+1280 px) — **15/15 passaram**:
+
+| Fluxo | Resultado |
+|---|---|
+| Paciente agenda e cancela (portal) | Passou |
+| Recepção agenda e confirma | Passou |
+| Médico atende e emite receita (PDF) | Passou (download `%PDF-` verificado) |
+| Administrador cria uma conta | Passou (conta aparece na lista) |
+| Exportação de relatório (PDF) | Passou (download `%PDF-` verificado) |
+
+As funcionalidades principais operam de ponta a ponta pela interface, em Chrome e Firefox e nas duas larguras
+(RNF05). Nenhum defeito de aplicação bloqueou os fluxos — os defeitos estão nas regras, no controle de acesso
+(visível só pela API) e nos não funcionais. Relatório HTML em `reports/playwright`.
 
 ### 5.3 Desempenho — k6 (RNF03)
-_(consolidar com o relatório do k6)_ Carga de 50 usuários simultâneos nas rotas de horários livres e agenda
-do dia, com thresholds p95 < 800 ms e erro < 1%.
+Carga de 50 usuários simultâneos por 30 s nas rotas de horários livres (`GET /medicos/:id/horarios`) e agenda
+do dia (`GET /consultas?data=`):
+
+| Métrica | Medido | Meta (RNF03) | Situação |
+|---|---|---|---|
+| Erros | 0,00% | < 1% | Atingiu |
+| p95 do tempo de resposta | ≈ 8,5 s | < 800 ms | **Não atingiu** |
+
+**Conclusão:** RNF03 não é atendido no ambiente de teste. **Caveat:** a medição foi feita em Docker Desktop no
+macOS, com um salto de rede extra (`host.docker.internal`); recomendamos reexecutar no ambiente‑alvo/CI
+(Linux) antes de afirmar que o gargalo é da aplicação. Como as coleções mais acessadas não têm índices e a
+geração de horários livres é feita em memória por requisição, há forte suspeita de problema também na
+aplicação. Relatório em `reports/k6-run.txt`.
 
 ### 5.4 Acessibilidade — axe + teclado (RNF04)
-_(consolidar com `reports/a11y`)_ Varredura WCAG 2.1 AA nas telas de login, agendamento, notificações e
-assistente; navegação manual por teclado na tela de login.
+Varredura WCAG 2.1 AA (@axe-core/playwright, tags wcag2a + wcag2aa):
+
+| Tela | Violações |
+|---|---|
+| Login | 0 |
+| Agendar consulta | 1 crítica — `button-name` |
+| Notificações | 1 crítica — `button-name` |
+| Assistente virtual | 1 crítica — `button-name` |
+
+A violação é o **sino de notificações** no cabeçalho (`web/src/Layout.jsx`): o botão só contém um `<svg>` e
+não tem `aria-label`, então um leitor de tela não anuncia sua função (**DEF‑28**). É intermitente — o botão só
+ganha um nome acessível quando o contador de não lidas aparece. A navegação só por teclado na tela de login
+funcionou (Tab alcança E‑mail → Senha → Entrar; Enter envia). Relatório em `reports/a11y`.
 
 ## 6. Defeitos encontrados
 
@@ -112,6 +150,8 @@ Cada defeito é registrado como issue no repositório, no modelo da seção 7.2 
 | DEF‑12 | RN03 | Troca de senha aceita senha fraca | Alta |
 | DEF‑13 | RN01/3.1 | Secretária cria conta de acesso de paciente | Alta |
 | DEF‑14..27 | vários | RN09, RN07 (bloco), RN11 (iniciar), RN16 (taxa), RN18 (próxima), RN15, RN05 (3), RN13, RN19 (2), RN07 (passado), 3.1 (valor) | Média/Baixa |
+| DEF‑28 | RNF04 | Sino de notificações sem nome acessível (`button-name`) | Média |
+| DEF‑29 | RNF03 | Desempenho abaixo da meta (p95 ≈ 8,5 s com 50 usuários) | Média |
 
 ## 7. Testes não funcionais: desempenho, acessibilidade, segurança e privacidade
 
@@ -119,8 +159,10 @@ Cada defeito é registrado como issue no repositório, no modelo da seção 7.2 
   histórico de consultas) de qualquer paciente a outro paciente autenticado, por falta de verificação de
   propriedade na listagem de consultas. Senhas são guardadas como hash e não retornam no login (ok); o token
   expira em 8 h (ok). **DEF‑02** permite que uma conta desativada continue acessando o sistema.
-- **Desempenho (RNF03):** ver seção 5.3.
-- **Acessibilidade (RNF04):** ver seção 5.4.
+- **Desempenho (RNF03):** não atingido no ambiente de teste (p95 ≈ 8,5 s para a meta de 800 ms, com 0% de
+  erros) — **DEF‑29**, a reconfirmar no ambiente‑alvo. Ver seção 5.3.
+- **Acessibilidade (RNF04):** telas de agendamento, notificações e assistente têm uma violação crítica de
+  `button-name` (sino sem `aria-label`) — **DEF‑28**; login sem violações e navegação por teclado ok. Ver 5.4.
 
 ## 8. Parecer de validação e riscos remanescentes
 
