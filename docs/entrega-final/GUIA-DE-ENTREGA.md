@@ -1,69 +1,75 @@
-# Guia da 2ª entrega — o que fazer (passo a passo)
+# Guia da entrega final (passo a passo)
 
 Objetivo: enviar no Canvas o **link do documento online** da versão final, com o repositório, o vídeo e o
-parecer, sem repetir os erros da 1ª entrega.
+parecer, sem repetir os erros da Entrega 1. Prazo: terça, 15/12/2026, antes da aula.
 
-## A. Corrigir os erros apontados na 1ª entrega (feedback do professor)
+## A. O que já está pronto
 
-Na **cópia** do documento (ver seção B), antes de enviar:
-1. **Apagar o texto de instrução do modelo.** Remova as frases do enunciado que sobraram, em especial
-   "Em grupos de 3 a 4 pessoas, vocês atuarão como a equipe de qualidade contratada...". O documento entregue
-   deve conter só o conteúdo do grupo (identificação + plano + casos + resultados + parecer), não o enunciado.
-2. **Dar título à seção 9.4.** Garanta que "9.4 Abordagem" apareça como **título** (estilo de cabeçalho),
-   separado do parágrafo anterior (na 1ª entrega ele ficou grudado no fim de 9.3).
-3. **Corrigir o typo:** trocar "Coobre" por **"Cobre"** (na frase sobre transição de estados em 9.4).
-4. **Enviar o link do DOCUMENTO, não da pasta** (ver seção D) — foi o que custou −0,5.
-5. **Todos os 4 integrantes enviam** a tarefa no Canvas (na 1ª entrega só apareceu 1 envio).
+- `MedAgenda-Entrega-Final.docx` (nesta pasta): cópia do documento da Entrega 1 com as correções do feedback
+  e as seções novas. Ele já tem:
+  - o texto de instrução do modelo apagado, o título "9.4 Abordagem", "Cobre" no lugar de "Coobre" e as
+    outras correções da tabela 9.10 ("O que mudou desde a Entrega 1 e por quê");
+  - a seção 9 como versão final do plano (2.0), a seção 10 com os 159 casos de teste e a matriz de
+    rastreabilidade, a seção 11 com o relatório final e o parecer, a 12 com a conclusão, a 13 com as
+    referências (título e URL) e o Apêndice A com os 40 relatórios de defeito;
+  - os diagramas e os prints da execução (pipeline, relatório do Playwright, issues e telas com defeito).
+- Repositório público: https://github.com/figueirego/medagenda-testes, com README de como executar, a
+  suíte, o pipeline, as evidências e as 40 issues de defeito (#1 a #40).
 
-## B. Montar o documento final (versão 2)
+## B. Subir o documento e deixar online
 
-O enunciado manda: "Faça uma **cópia** do documento da Primeira Entrega, complete essa cópia e envie o novo
-link." Então:
-1. Abra o Google Doc da 1ª entrega → **Arquivo → Fazer uma cópia** → nomeie "MedAgenda – Entrega Final".
-2. Aplique as correções da seção A.
-3. **Acrescente** as novas seções, coladas a partir dos arquivos deste repositório (em `docs/entrega-final/`):
-   - `relatorio-final.md` → vira as seções novas: resumo executivo, automação e CI, resultados da execução,
-     defeitos, não funcionais, **parecer de validação** e lições aprendidas.
-   - `casos-de-teste.md` → a tabela de casos (CT‑001..CT‑088), as técnicas, os cenários BDD, as sessões
-     exploratórias e a matriz de rastreabilidade.
-   - `../resultados/defeitos.md` → a tabela completa de defeitos (pode ir como anexo).
-   > Dica para colar no Google Docs: cole como texto; as tabelas em Markdown podem precisar virar tabelas do
-   > Docs (ou cole no Word Online, que converte melhor). Se preferir, uso um `.docx` — é só pedir.
-4. Atualize os dois links no topo do documento:
-   - Repositório: `https://github.com/figueirego/medagenda-testes`
-   - Vídeo: o link do YouTube (seção E).
+O enunciado pede uma **cópia** do documento da Entrega 1, completada, com um **link novo**. O `.docx` já é
+essa cópia (o documento original da Entrega 1 não foi alterado).
 
-## C. Repositório (já preparado neste worktree)
+1. No Google Drive: **Novo → Upload de arquivo** → `MedAgenda-Entrega-Final.docx`.
+2. Abra o arquivo e use **Arquivo → Salvar como Documentos Google**. Trabalhe nessa versão.
+3. Na capa, troque o texto marcado em amarelo `[COLE AQUI O LINK DO VÍDEO]` pelo link do vídeo (seção D) e
+   tire o destaque amarelo.
+4. Confira o sumário (clique nele e em **Atualizar**) e dê uma olhada geral nas tabelas.
 
-O repositório tem a suíte automatizada (`tests/api`, `tests/e2e`, `tests/bdd`, `tests/carga`, `tests/a11y`),
-o pipeline (`.github/workflows/ci.yml`), os documentos (`docs/entrega-final/`), o catálogo de defeitos
-(`docs/resultados/defeitos.md`) e as evidências de execução (`docs/evidencias/`). Os 31 defeitos estão
-abertos como issues (#1 a #31), com labels de severidade, prioridade e requisito.
+## C. Liberar acesso e enviar no Canvas
 
-## D. Liberar acesso e enviar no Canvas
+1. No documento: **Compartilhar** → adicione `bruno.vasconcelos@maisunifacisa.com.br` como **Editor** ou
+   **Comentarista** → **Enviar**.
+2. **Copiar link**. É o link do DOCUMENTO, não da pasta do Drive (foi o erro da Entrega 1).
+3. Teste o link numa janela anônima: precisa pedir login do Google e não pode aparecer "Você precisa de
+   acesso" para o e-mail do professor.
+4. No Canvas → tarefa **Segunda Entrega** → **Iniciar tarefa** → aba **URL do site** → cole o link →
+   **Enviar tarefa**. Confira se aparece a data e a hora do envio.
+5. **Os quatro integrantes enviam**, cada um na própria conta (na Entrega 1 só apareceu um envio).
 
-1. No Google Docs do documento final: **Compartilhar** → adicione `bruno.vasconcelos@maisunifacisa.com.br`
-   como **Editor** ou **Comentarista** → **Enviar**.
-2. **Copiar link** (o link do DOCUMENTO, não da pasta do Drive).
-3. No Canvas → tarefa **Segunda Entrega** → **Iniciar tarefa** → aba **URL do site** → cole o link →
-   **Enviar tarefa**. Confirme que aparece data e hora.
-4. Confirme que o repositório está **público** (está) ou adicione o professor como colaborador.
-5. **Cada integrante** repete o envio (ou confirme com o professor se é um envio por grupo).
+## D. Vídeo (até 5 minutos)
 
-## E. Vídeo (até 5 minutos) — roteiro
+Roteiro sugerido, com os números da execução final:
 
-1. (0:00–0:30) Apresentação: equipe, o MedAgenda e o papel de time de qualidade.
-2. (0:30–1:30) Plano em uma tela: escopo, riscos priorizados pelo impacto no paciente e critérios de saída.
-3. (1:30–3:00) Suíte rodando: `npm run test:api` mostrando 55 verdes e 23 vermelhos; abrir 1–2 testes que
-   falham (ex.: login de conta desativada e o IDOR do `?pacienteId`).
-4. (3:00–4:00) Demonstração ao vivo de 1 defeito crítico: logar como a paciente Ana e puxar as consultas do
-   Carlos pela API (DEF‑01); e login do pedro.santos desativado (DEF‑02).
-5. (4:00–5:00) Parecer: por que **não** liberar (críticos + altos em aberto), e CI/automação.
+1. (0:00 a 0:30) Equipe, o MedAgenda e o nosso papel de time de qualidade.
+2. (0:30 a 1:15) O plano em uma tela: riscos priorizados pelo impacto no paciente e critérios de saída.
+3. (1:15 a 2:30) A suíte: abrir a execução do GitHub Actions
+   (https://github.com/figueirego/medagenda-testes/actions/runs/49400014421) e mostrar as frentes. Na API
+   são 145 testes: 103 passam e 42 falham, e cada falha é um defeito registrado. Abrir o relatório do
+   Playwright com o print de uma falha (a agenda mostrando a hora em UTC, DEF-35).
+4. (2:30 a 4:00) Defeito crítico ao vivo, o DEF-31: com o sistema no ar, rodar
+   `bash docs/demos/def-31-vazamento.sh` (ou `API_URL=http://localhost:3001 bash docs/demos/def-31-vazamento.sh`
+   se a API estiver em outra porta). A paciente Ana vê só as próprias consultas no pedido normal e, com
+   `?pacienteId[$ne]=...`, recebe as consultas e o CPF de todos os pacientes.
+5. (4:00 a 5:00) Parecer: não liberar, com 6 críticos e 11 altos em aberto, e o que fica como risco.
 
-## F. Issues de defeito (abrir no GitHub, modelo da seção 7.2)
+Suba no YouTube como "Não listado" e cole o link na capa do documento (seção B, passo 3).
 
-Os 31 defeitos já estão abertos como issues (#1 a #31) no modelo da seção 7.2, cada uma com requisito
-violado, severidade/prioridade, ambiente, pré‑condições, passos, resultado esperado e obtido, frequência e
-evidência. Os textos completos também estão em `docs/resultados/issues-criticas-altas.md` (DEF‑01..13 e os
-críticos novos) e `docs/resultados/issues-medias-baixas.md` (DEF‑14..29). Filtro rápido no GitHub, por
-exemplo: `label:"severidade: crítica"` para os críticos.
+## E. Apresentação (15 minutos, todos os integrantes)
+
+Sugestão de divisão pelos papéis do plano (9.7), para cada um falar da parte que é sua:
+
+| Tempo | Assunto | Papel no plano |
+|---|---|---|
+| 3 min | Contexto, plano, riscos e critérios de saída | Líder de testes |
+| 4 min | Casos de teste, técnicas, BDD e matriz de rastreabilidade | Analista de testes |
+| 4 min | Automação, pipeline e demonstração (DEF-31 ou DEF-35) | Engenheiro de automação |
+| 4 min | Defeitos (severidade, frequência, issues) e parecer | Testador e gestor de defeitos |
+
+## F. Conferência final antes de enviar
+
+- [ ] Link do vídeo na capa, sem o destaque amarelo.
+- [ ] Professor com acesso de Editor ou Comentarista; link testado em janela anônima.
+- [ ] Link do documento (não da pasta) enviado no Canvas pelos quatro integrantes.
+- [ ] Repositório público abrindo: https://github.com/figueirego/medagenda-testes

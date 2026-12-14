@@ -1,0 +1,6 @@
+início 14/12/2026 18:50:56
+api exit 1
+bdd exit 1
+e2e exit 1
+a11y exit 1
+fim 14/12/2026 18:57:49

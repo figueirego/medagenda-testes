@@ -1,0 +1,511 @@
+
+Running 30 tests using 1 worker
+
+  ✓   1 [chromium-1280] › tests/e2e/01-paciente-agenda-cancela.spec.js:10:1 › paciente agenda uma consulta e depois cancela (1.7s)
+  ✓   2 [chromium-1280] › tests/e2e/02-recepcao-agenda-confirma.spec.js:9:1 › recepção escolhe paciente, agenda e confirma (1.0s)
+  ✓   3 [chromium-1280] › tests/e2e/03-medico-atende-receita.spec.js:10:1 › médico inicia atendimento, preenche prontuário, finaliza e emite receita (PDF) (1.1s)
+  ✓   4 [chromium-1280] › tests/e2e/04-admin-cria-conta.spec.js:7:1 › administrador cria uma conta de secretária (777ms)
+  ✓   5 [chromium-1280] › tests/e2e/05-relatorio-exporta-pdf.spec.js:8:1 › administrador exporta relatório de consultas em PDF (574ms)
+  ✓   6 [chromium-1280] › tests/e2e/06-sessao-e-sino.spec.js:8:1 › RF01 · usuário sai do sistema e as telas protegidas deixam de abrir (599ms)
+  ✘   7 [chromium-1280] › tests/e2e/06-sessao-e-sino.spec.js:20:1 › RN15 · contador do sino atualiza logo depois de marcar uma notificação como lida (5.7s)
+  ✘   8 [chromium-1280] › tests/e2e/07-datas-e-prontuario.spec.js:32:1 › RN19 · agenda da recepção mostra a hora da consulta no horário de Brasília (11.3s)
+  ✘   9 [chromium-1280] › tests/e2e/07-datas-e-prontuario.spec.js:45:3 › com o navegador em outro fuso (America/Manaus) › RN19 · detalhe da consulta mostra o horário de término no horário de Brasília (12.3s)
+  ✘  10 [chromium-1280] › tests/e2e/07-datas-e-prontuario.spec.js:57:1 › 3.1 · secretária não vê o prontuário na tela de uma consulta realizada (11.0s)
+  ✓  11 [mobile-390] › tests/e2e/01-paciente-agenda-cancela.spec.js:10:1 › paciente agenda uma consulta e depois cancela (1.3s)
+  ✓  12 [mobile-390] › tests/e2e/02-recepcao-agenda-confirma.spec.js:9:1 › recepção escolhe paciente, agenda e confirma (937ms)
+  ✓  13 [mobile-390] › tests/e2e/03-medico-atende-receita.spec.js:10:1 › médico inicia atendimento, preenche prontuário, finaliza e emite receita (PDF) (1.2s)
+  ✓  14 [mobile-390] › tests/e2e/04-admin-cria-conta.spec.js:7:1 › administrador cria uma conta de secretária (867ms)
+  ✓  15 [mobile-390] › tests/e2e/05-relatorio-exporta-pdf.spec.js:8:1 › administrador exporta relatório de consultas em PDF (642ms)
+  ✓  16 [mobile-390] › tests/e2e/06-sessao-e-sino.spec.js:8:1 › RF01 · usuário sai do sistema e as telas protegidas deixam de abrir (635ms)
+  ✘  17 [mobile-390] › tests/e2e/06-sessao-e-sino.spec.js:20:1 › RN15 · contador do sino atualiza logo depois de marcar uma notificação como lida (5.6s)
+  ✘  18 [mobile-390] › tests/e2e/07-datas-e-prontuario.spec.js:32:1 › RN19 · agenda da recepção mostra a hora da consulta no horário de Brasília (13.6s)
+  ✘  19 [mobile-390] › tests/e2e/07-datas-e-prontuario.spec.js:45:3 › com o navegador em outro fuso (America/Manaus) › RN19 · detalhe da consulta mostra o horário de término no horário de Brasília (11.0s)
+  ✘  20 [mobile-390] › tests/e2e/07-datas-e-prontuario.spec.js:57:1 › 3.1 · secretária não vê o prontuário na tela de uma consulta realizada (12.3s)
+  ✓  21 [firefox-1280] › tests/e2e/01-paciente-agenda-cancela.spec.js:10:1 › paciente agenda uma consulta e depois cancela (5.4s)
+  ✓  22 [firefox-1280] › tests/e2e/02-recepcao-agenda-confirma.spec.js:9:1 › recepção escolhe paciente, agenda e confirma (5.7s)
+  ✓  23 [firefox-1280] › tests/e2e/03-medico-atende-receita.spec.js:10:1 › médico inicia atendimento, preenche prontuário, finaliza e emite receita (PDF) (3.0s)
+  ✓  24 [firefox-1280] › tests/e2e/04-admin-cria-conta.spec.js:7:1 › administrador cria uma conta de secretária (21.0s)
+  ✓  25 [firefox-1280] › tests/e2e/05-relatorio-exporta-pdf.spec.js:8:1 › administrador exporta relatório de consultas em PDF (27.0s)
+  ✓  26 [firefox-1280] › tests/e2e/06-sessao-e-sino.spec.js:8:1 › RF01 · usuário sai do sistema e as telas protegidas deixam de abrir (4.4s)
+  ✘  27 [firefox-1280] › tests/e2e/06-sessao-e-sino.spec.js:20:1 › RN15 · contador do sino atualiza logo depois de marcar uma notificação como lida (22.0s)
+  ✘  28 [firefox-1280] › tests/e2e/07-datas-e-prontuario.spec.js:32:1 › RN19 · agenda da recepção mostra a hora da consulta no horário de Brasília (38.6s)
+  ✘  29 [firefox-1280] › tests/e2e/07-datas-e-prontuario.spec.js:45:3 › com o navegador em outro fuso (America/Manaus) › RN19 · detalhe da consulta mostra o horário de término no horário de Brasília (13.4s)
+  ✘  30 [firefox-1280] › tests/e2e/07-datas-e-prontuario.spec.js:57:1 › 3.1 · secretária não vê o prontuário na tela de uma consulta realizada (23.4s)
+
+
+  1) [chromium-1280] › tests/e2e/06-sessao-e-sino.spec.js:20:1 › RN15 · contador do sino atualiza logo depois de marcar uma notificação como lida 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('.sino-contador')
+    Expected: "15"
+    Received: "16"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" locator('.sino-contador') with timeout 5000ms
+      - waiting for locator('.sino-contador')
+        14 × locator resolved to <span class="sino-contador">16</span>
+           - unexpected value "16"
+
+
+      35 |
+      36 |   if (antes === 1) await expect(topo.contadorSino).toBeHidden({ timeout: 5000 });
+    > 37 |   else await expect(topo.contadorSino).toHaveText(String(antes - 1), { timeout: 5000 });
+         |                                        ^
+      38 | });
+      39 |
+        at ./tests/e2e/06-sessao-e-sino.spec.js:37:40
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/06-sessao-e-sino-RN15-·-co-9bc18-r-uma-notificação-como-lida-chromium-1280/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/06-sessao-e-sino-RN15-·-co-9bc18-r-uma-notificação-como-lida-chromium-1280/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/06-sessao-e-sino-RN15-·-co-9bc18-r-uma-notificação-como-lida-chromium-1280/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/06-sessao-e-sino-RN15-·-co-9bc18-r-uma-notificação-como-lida-chromium-1280/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium-1280] › tests/e2e/07-datas-e-prontuario.spec.js:32:1 › RN19 · agenda da recepção mostra a hora da consulta no horário de Brasília 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('tr:has(a[href="/consultas/6b2068e845c37c64c67828aa"])').locator('td').first()
+    Expected: "16/12/2026 08:00"
+    Received: "16/12/2026 11:00"
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveText" locator('tr:has(a[href="/consultas/6b2068e845c37c64c67828aa"])').locator('td').first() with timeout 10000ms
+      - waiting for locator('tr:has(a[href="/consultas/6b2068e845c37c64c67828aa"])').locator('td').first()
+        24 × locator resolved to <td>…</td>
+           - unexpected value "16/12/2026 11:00"
+
+
+      37 |   await consultas.ir();
+      38 |   await page.fill("#f-data", slot.ymd);
+    > 39 |   await expect(consultas.linhaDe(id).locator("td").first()).toHaveText(dataHoraBrasilia(slot.iso));
+         |                                                             ^
+      40 | });
+      41 |
+      42 | test.describe("com o navegador em outro fuso (America/Manaus)", () => {
+        at ./tests/e2e/07-datas-e-prontuario.spec.js:39:61
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/07-datas-e-prontuario-RN19-3fc11-ulta-no-horário-de-Brasília-chromium-1280/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/07-datas-e-prontuario-RN19-3fc11-ulta-no-horário-de-Brasília-chromium-1280/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/07-datas-e-prontuario-RN19-3fc11-ulta-no-horário-de-Brasília-chromium-1280/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/07-datas-e-prontuario-RN19-3fc11-ulta-no-horário-de-Brasília-chromium-1280/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium-1280] › tests/e2e/07-datas-e-prontuario.spec.js:45:3 › com o navegador em outro fuso (America/Manaus) › RN19 · detalhe da consulta mostra o horário de término no horário de Brasília 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('dt:text-is(\'Horário\') + dd')
+    Expected substring: "até 09:00"
+    Received string:    "16/12/2026, 08:30 até 08:00"
+    Timeout: 10000ms
+
+    Call log:
+      - Expect "toContainText" locator('dt:text-is(\'Horário\') + dd') with timeout 10000ms
+      - waiting for locator('dt:text-is(\'Horário\') + dd')
+        21 × locator resolved to <dd>16/12/2026, 08:30 até 08:00</dd>
+           - unexpected value "16/12/2026, 08:30 até 08:00"
+
+
+      50 |     const fim = new Date(new Date(slot.iso).getTime() + helena.duracaoConsulta * 60_000).toISOString();
+      51 |     // Só o término: a vírgula entre data e hora já é o DEF-26.
+    > 52 |     await expect(page.locator("dt:text-is('Horário') + dd")).toContainText(`até ${horaBrasilia(fim)}`);
+         |                                                              ^
+      53 |   });
+      54 | });
+      55 |
+        at ./tests/e2e/07-datas-e-prontuario.spec.js:52:62
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/07-datas-e-prontuario-com--caefc-mino-no-horário-de-Brasília-chromium-1280/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/07-datas-e-prontuario-com--caefc-mino-no-horário-de-Brasília-chromium-1280/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/07-datas-e-prontuario-com--caefc-mino-no-horário-de-Brasília-chromium-1280/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/07-datas-e-prontuario-com--caefc-mino-no-horário-de-Brasília-chromium-1280/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [chromium-1280] › tests/e2e/07-datas-e-prontuario.spec.js:57:1 › 3.1 · secretária não vê o prontuário na tela de uma consulta realizada 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('heading', { name: 'Prontuário' })
+    Expected: 0
+    Received: 1
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('heading', { name: 'Prontuário' }) with timeout 10000ms
+      - waiting for getByRole('heading', { name: 'Prontuário' })
+        24 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      63 |   await new ConsultaDetalhePage(page).ir(realizada._id);
+      64 |   await expect(page.getByRole("heading", { name: "Atendimento" })).toBeVisible();
+    > 65 |   await expect(page.getByRole("heading", { name: "Prontuário" })).toHaveCount(0);
+         |                                                                   ^
+      66 | });
+      67 |
+        at ./tests/e2e/07-datas-e-prontuario.spec.js:65:67
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/07-datas-e-prontuario-3-1--2ee13-a-de-uma-consulta-realizada-chromium-1280/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/07-datas-e-prontuario-3-1--2ee13-a-de-uma-consulta-realizada-chromium-1280/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/07-datas-e-prontuario-3-1--2ee13-a-de-uma-consulta-realizada-chromium-1280/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/07-datas-e-prontuario-3-1--2ee13-a-de-uma-consulta-realizada-chromium-1280/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [mobile-390] › tests/e2e/06-sessao-e-sino.spec.js:20:1 › RN15 · contador do sino atualiza logo depois de marcar uma notificação como lida 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('.sino-contador')
+    Expected: "16"
+    Received: "17"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" locator('.sino-contador') with timeout 5000ms
+      - waiting for locator('.sino-contador')
+        14 × locator resolved to <span class="sino-contador">17</span>
+           - unexpected value "17"
+
+
+      35 |
+      36 |   if (antes === 1) await expect(topo.contadorSino).toBeHidden({ timeout: 5000 });
+    > 37 |   else await expect(topo.contadorSino).toHaveText(String(antes - 1), { timeout: 5000 });
+         |                                        ^
+      38 | });
+      39 |
+        at ./tests/e2e/06-sessao-e-sino.spec.js:37:40
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/06-sessao-e-sino-RN15-·-co-9bc18-r-uma-notificação-como-lida-mobile-390/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/06-sessao-e-sino-RN15-·-co-9bc18-r-uma-notificação-como-lida-mobile-390/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/06-sessao-e-sino-RN15-·-co-9bc18-r-uma-notificação-como-lida-mobile-390/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/06-sessao-e-sino-RN15-·-co-9bc18-r-uma-notificação-como-lida-mobile-390/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [mobile-390] › tests/e2e/07-datas-e-prontuario.spec.js:32:1 › RN19 · agenda da recepção mostra a hora da consulta no horário de Brasília 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('tr:has(a[href="/consultas/6b20691e45c37c64c67829fe"])').locator('td').first()
+    Expected: "16/12/2026 09:00"
+    Received: "16/12/2026 12:00"
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveText" locator('tr:has(a[href="/consultas/6b20691e45c37c64c67829fe"])').locator('td').first() with timeout 10000ms
+      - waiting for locator('tr:has(a[href="/consultas/6b20691e45c37c64c67829fe"])').locator('td').first()
+        24 × locator resolved to <td>…</td>
+           - unexpected value "16/12/2026 12:00"
+
+
+      37 |   await consultas.ir();
+      38 |   await page.fill("#f-data", slot.ymd);
+    > 39 |   await expect(consultas.linhaDe(id).locator("td").first()).toHaveText(dataHoraBrasilia(slot.iso));
+         |                                                             ^
+      40 | });
+      41 |
+      42 | test.describe("com o navegador em outro fuso (America/Manaus)", () => {
+        at ./tests/e2e/07-datas-e-prontuario.spec.js:39:61
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/07-datas-e-prontuario-RN19-3fc11-ulta-no-horário-de-Brasília-mobile-390/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/07-datas-e-prontuario-RN19-3fc11-ulta-no-horário-de-Brasília-mobile-390/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/07-datas-e-prontuario-RN19-3fc11-ulta-no-horário-de-Brasília-mobile-390/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/07-datas-e-prontuario-RN19-3fc11-ulta-no-horário-de-Brasília-mobile-390/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [mobile-390] › tests/e2e/07-datas-e-prontuario.spec.js:45:3 › com o navegador em outro fuso (America/Manaus) › RN19 · detalhe da consulta mostra o horário de término no horário de Brasília 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('dt:text-is(\'Horário\') + dd')
+    Expected substring: "até 10:00"
+    Received string:    "16/12/2026, 09:30 até 09:00"
+    Timeout: 10000ms
+
+    Call log:
+      - Expect "toContainText" locator('dt:text-is(\'Horário\') + dd') with timeout 10000ms
+      - waiting for locator('dt:text-is(\'Horário\') + dd')
+        24 × locator resolved to <dd>16/12/2026, 09:30 até 09:00</dd>
+           - unexpected value "16/12/2026, 09:30 até 09:00"
+
+
+      50 |     const fim = new Date(new Date(slot.iso).getTime() + helena.duracaoConsulta * 60_000).toISOString();
+      51 |     // Só o término: a vírgula entre data e hora já é o DEF-26.
+    > 52 |     await expect(page.locator("dt:text-is('Horário') + dd")).toContainText(`até ${horaBrasilia(fim)}`);
+         |                                                              ^
+      53 |   });
+      54 | });
+      55 |
+        at ./tests/e2e/07-datas-e-prontuario.spec.js:52:62
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/07-datas-e-prontuario-com--caefc-mino-no-horário-de-Brasília-mobile-390/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/07-datas-e-prontuario-com--caefc-mino-no-horário-de-Brasília-mobile-390/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/07-datas-e-prontuario-com--caefc-mino-no-horário-de-Brasília-mobile-390/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/07-datas-e-prontuario-com--caefc-mino-no-horário-de-Brasília-mobile-390/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [mobile-390] › tests/e2e/07-datas-e-prontuario.spec.js:57:1 › 3.1 · secretária não vê o prontuário na tela de uma consulta realizada 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('heading', { name: 'Prontuário' })
+    Expected: 0
+    Received: 1
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('heading', { name: 'Prontuário' }) with timeout 10000ms
+      - waiting for getByRole('heading', { name: 'Prontuário' })
+        24 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      63 |   await new ConsultaDetalhePage(page).ir(realizada._id);
+      64 |   await expect(page.getByRole("heading", { name: "Atendimento" })).toBeVisible();
+    > 65 |   await expect(page.getByRole("heading", { name: "Prontuário" })).toHaveCount(0);
+         |                                                                   ^
+      66 | });
+      67 |
+        at ./tests/e2e/07-datas-e-prontuario.spec.js:65:67
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/07-datas-e-prontuario-3-1--2ee13-a-de-uma-consulta-realizada-mobile-390/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/07-datas-e-prontuario-3-1--2ee13-a-de-uma-consulta-realizada-mobile-390/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/07-datas-e-prontuario-3-1--2ee13-a-de-uma-consulta-realizada-mobile-390/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/07-datas-e-prontuario-3-1--2ee13-a-de-uma-consulta-realizada-mobile-390/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [firefox-1280] › tests/e2e/06-sessao-e-sino.spec.js:20:1 › RN15 · contador do sino atualiza logo depois de marcar uma notificação como lida 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('.sino-contador')
+    Expected: "17"
+    Received: "18"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" locator('.sino-contador') with timeout 5000ms
+      - waiting for locator('.sino-contador')
+        12 × locator resolved to <span class="sino-contador">18</span>
+           - unexpected value "18"
+
+
+      35 |
+      36 |   if (antes === 1) await expect(topo.contadorSino).toBeHidden({ timeout: 5000 });
+    > 37 |   else await expect(topo.contadorSino).toHaveText(String(antes - 1), { timeout: 5000 });
+         |                                        ^
+      38 | });
+      39 |
+        at ./tests/e2e/06-sessao-e-sino.spec.js:37:40
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/06-sessao-e-sino-RN15-·-co-9bc18-r-uma-notificação-como-lida-firefox-1280/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/06-sessao-e-sino-RN15-·-co-9bc18-r-uma-notificação-como-lida-firefox-1280/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/06-sessao-e-sino-RN15-·-co-9bc18-r-uma-notificação-como-lida-firefox-1280/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/06-sessao-e-sino-RN15-·-co-9bc18-r-uma-notificação-como-lida-firefox-1280/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [firefox-1280] › tests/e2e/07-datas-e-prontuario.spec.js:32:1 › RN19 · agenda da recepção mostra a hora da consulta no horário de Brasília 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('tr:has(a[href="/consultas/6b2069d845c37c64c6782b42"])').locator('td').first()
+    Expected: "16/12/2026 10:00"
+    Received: "16/12/2026 13:00"
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveText" locator('tr:has(a[href="/consultas/6b2069d845c37c64c6782b42"])').locator('td').first() with timeout 10000ms
+      - waiting for locator('tr:has(a[href="/consultas/6b2069d845c37c64c6782b42"])').locator('td').first()
+        23 × locator resolved to <td>…</td>
+           - unexpected value "16/12/2026 13:00"
+
+
+      37 |   await consultas.ir();
+      38 |   await page.fill("#f-data", slot.ymd);
+    > 39 |   await expect(consultas.linhaDe(id).locator("td").first()).toHaveText(dataHoraBrasilia(slot.iso));
+         |                                                             ^
+      40 | });
+      41 |
+      42 | test.describe("com o navegador em outro fuso (America/Manaus)", () => {
+        at ./tests/e2e/07-datas-e-prontuario.spec.js:39:61
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/07-datas-e-prontuario-RN19-3fc11-ulta-no-horário-de-Brasília-firefox-1280/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/07-datas-e-prontuario-RN19-3fc11-ulta-no-horário-de-Brasília-firefox-1280/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/07-datas-e-prontuario-RN19-3fc11-ulta-no-horário-de-Brasília-firefox-1280/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/07-datas-e-prontuario-RN19-3fc11-ulta-no-horário-de-Brasília-firefox-1280/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) [firefox-1280] › tests/e2e/07-datas-e-prontuario.spec.js:45:3 › com o navegador em outro fuso (America/Manaus) › RN19 · detalhe da consulta mostra o horário de término no horário de Brasília 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('dt:text-is(\'Horário\') + dd')
+    Expected substring: "até 11:00"
+    Received string:    "16/12/2026, 10:30 até 10:00"
+    Timeout: 10000ms
+
+    Call log:
+      - Expect "toContainText" locator('dt:text-is(\'Horário\') + dd') with timeout 10000ms
+      - waiting for locator('dt:text-is(\'Horário\') + dd')
+        24 × locator resolved to <dd>16/12/2026, 10:30 até 10:00</dd>
+           - unexpected value "16/12/2026, 10:30 até 10:00"
+
+
+      50 |     const fim = new Date(new Date(slot.iso).getTime() + helena.duracaoConsulta * 60_000).toISOString();
+      51 |     // Só o término: a vírgula entre data e hora já é o DEF-26.
+    > 52 |     await expect(page.locator("dt:text-is('Horário') + dd")).toContainText(`até ${horaBrasilia(fim)}`);
+         |                                                              ^
+      53 |   });
+      54 | });
+      55 |
+        at ./tests/e2e/07-datas-e-prontuario.spec.js:52:62
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/07-datas-e-prontuario-com--caefc-mino-no-horário-de-Brasília-firefox-1280/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/07-datas-e-prontuario-com--caefc-mino-no-horário-de-Brasília-firefox-1280/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/07-datas-e-prontuario-com--caefc-mino-no-horário-de-Brasília-firefox-1280/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/07-datas-e-prontuario-com--caefc-mino-no-horário-de-Brasília-firefox-1280/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) [firefox-1280] › tests/e2e/07-datas-e-prontuario.spec.js:57:1 › 3.1 · secretária não vê o prontuário na tela de uma consulta realizada 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('heading', { name: 'Prontuário' })
+    Expected: 0
+    Received: 1
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('heading', { name: 'Prontuário' }) with timeout 10000ms
+      - waiting for getByRole('heading', { name: 'Prontuário' })
+        23 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      63 |   await new ConsultaDetalhePage(page).ir(realizada._id);
+      64 |   await expect(page.getByRole("heading", { name: "Atendimento" })).toBeVisible();
+    > 65 |   await expect(page.getByRole("heading", { name: "Prontuário" })).toHaveCount(0);
+         |                                                                   ^
+      66 | });
+      67 |
+        at ./tests/e2e/07-datas-e-prontuario.spec.js:65:67
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/07-datas-e-prontuario-3-1--2ee13-a-de-uma-consulta-realizada-firefox-1280/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/07-datas-e-prontuario-3-1--2ee13-a-de-uma-consulta-realizada-firefox-1280/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/07-datas-e-prontuario-3-1--2ee13-a-de-uma-consulta-realizada-firefox-1280/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/07-datas-e-prontuario-3-1--2ee13-a-de-uma-consulta-realizada-firefox-1280/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12 failed
+    [chromium-1280] › tests/e2e/06-sessao-e-sino.spec.js:20:1 › RN15 · contador do sino atualiza logo depois de marcar uma notificação como lida 
+    [chromium-1280] › tests/e2e/07-datas-e-prontuario.spec.js:32:1 › RN19 · agenda da recepção mostra a hora da consulta no horário de Brasília 
+    [chromium-1280] › tests/e2e/07-datas-e-prontuario.spec.js:45:3 › com o navegador em outro fuso (America/Manaus) › RN19 · detalhe da consulta mostra o horário de término no horário de Brasília 
+    [chromium-1280] › tests/e2e/07-datas-e-prontuario.spec.js:57:1 › 3.1 · secretária não vê o prontuário na tela de uma consulta realizada 
+    [mobile-390] › tests/e2e/06-sessao-e-sino.spec.js:20:1 › RN15 · contador do sino atualiza logo depois de marcar uma notificação como lida 
+    [mobile-390] › tests/e2e/07-datas-e-prontuario.spec.js:32:1 › RN19 · agenda da recepção mostra a hora da consulta no horário de Brasília 
+    [mobile-390] › tests/e2e/07-datas-e-prontuario.spec.js:45:3 › com o navegador em outro fuso (America/Manaus) › RN19 · detalhe da consulta mostra o horário de término no horário de Brasília 
+    [mobile-390] › tests/e2e/07-datas-e-prontuario.spec.js:57:1 › 3.1 · secretária não vê o prontuário na tela de uma consulta realizada 
+    [firefox-1280] › tests/e2e/06-sessao-e-sino.spec.js:20:1 › RN15 · contador do sino atualiza logo depois de marcar uma notificação como lida 
+    [firefox-1280] › tests/e2e/07-datas-e-prontuario.spec.js:32:1 › RN19 · agenda da recepção mostra a hora da consulta no horário de Brasília 
+    [firefox-1280] › tests/e2e/07-datas-e-prontuario.spec.js:45:3 › com o navegador em outro fuso (America/Manaus) › RN19 · detalhe da consulta mostra o horário de término no horário de Brasília 
+    [firefox-1280] › tests/e2e/07-datas-e-prontuario.spec.js:57:1 › 3.1 · secretária não vê o prontuário na tela de uma consulta realizada 
+  18 passed (5.4m)

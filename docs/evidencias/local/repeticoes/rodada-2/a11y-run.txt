@@ -1,0 +1,100 @@
+
+Running 8 tests using 1 worker
+
+[a11y] login: 0 violação(ões) — nenhuma
+  ✓  1 [chromium-1280] › tests/a11y/acessibilidade.spec.js:35:1 › login — axe WCAG 2.1 AA (923ms)
+  ✓  2 [chromium-1280] › tests/a11y/acessibilidade.spec.js:41:1 › login — navegação por teclado (Tab alcança campos e botão; Enter envia) (473ms)
+[a11y] agendar consulta: 1 violação(ões) — button-name[critical]x1
+  ✘  3 [chromium-1280] › tests/a11y/acessibilidade.spec.js:81:3 › telas protegidas (login como paciente) › agendar consulta — axe WCAG 2.1 AA (2.6s)
+[a11y] notificações: 1 violação(ões) — button-name[critical]x1
+  ✘  4 [chromium-1280] › tests/a11y/acessibilidade.spec.js:87:3 › telas protegidas (login como paciente) › notificações — axe WCAG 2.1 AA (3.2s)
+[a11y] assistente virtual: 1 violação(ões) — button-name[critical]x1
+  ✘  5 [chromium-1280] › tests/a11y/acessibilidade.spec.js:93:3 › telas protegidas (login como paciente) › assistente virtual — axe WCAG 2.1 AA (4.3s)
+  ✓  6 [chromium-1280] › tests/a11y/acessibilidade.spec.js:99:3 › telas protegidas (login como paciente) › agendar consulta — teclado alcança os campos, escolhe o horário e chega ao Confirmar (3.8s)
+  ✓  7 [chromium-1280] › tests/a11y/acessibilidade.spec.js:121:3 › telas protegidas (login como paciente) › notificações — teclado alcança o filtro e marca todas como lidas com Enter (815ms)
+  ✓  8 [chromium-1280] › tests/a11y/acessibilidade.spec.js:131:3 › telas protegidas (login como paciente) › assistente virtual — pergunta digitada e enviada só pelo teclado recebe resposta (1.0s)
+
+
+  1) [chromium-1280] › tests/a11y/acessibilidade.spec.js:81:3 › telas protegidas (login como paciente) › agendar consulta — axe WCAG 2.1 AA 
+
+    Error: agendar consulta: violações WCAG 2.1 AA
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "button-name[critical]",
+    + ]
+
+      14 |   const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
+      15 |   console.log(`[a11y] ${rotulo}: ${violations.length} violação(ões) — ${resumo(violations)}`);
+    > 16 |   expect(violations.map((v) => `${v.id}[${v.impact}]`), `${rotulo}: violações WCAG 2.1 AA`).toEqual([]);
+         |                                                                                             ^
+      17 | }
+      18 |
+      19 | // Aperta Tab até o elemento em foco casar com o seletor e/ou começar com o texto.
+        at escanear (./tests/a11y/acessibilidade.spec.js:16:93)
+        at ./tests/a11y/acessibilidade.spec.js:84:5
+
+    Error Context: test-results/acessibilidade-telas-prote-5c7f1--consulta-—-axe-WCAG-2-1-AA-chromium-1280/error-context.md
+
+  2) [chromium-1280] › tests/a11y/acessibilidade.spec.js:87:3 › telas protegidas (login como paciente) › notificações — axe WCAG 2.1 AA 
+
+    Error: notificações: violações WCAG 2.1 AA
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "button-name[critical]",
+    + ]
+
+      14 |   const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
+      15 |   console.log(`[a11y] ${rotulo}: ${violations.length} violação(ões) — ${resumo(violations)}`);
+    > 16 |   expect(violations.map((v) => `${v.id}[${v.impact}]`), `${rotulo}: violações WCAG 2.1 AA`).toEqual([]);
+         |                                                                                             ^
+      17 | }
+      18 |
+      19 | // Aperta Tab até o elemento em foco casar com o seletor e/ou começar com o texto.
+        at escanear (./tests/a11y/acessibilidade.spec.js:16:93)
+        at ./tests/a11y/acessibilidade.spec.js:90:5
+
+    Error Context: test-results/acessibilidade-telas-prote-531ba-ificações-—-axe-WCAG-2-1-AA-chromium-1280/error-context.md
+
+  3) [chromium-1280] › tests/a11y/acessibilidade.spec.js:93:3 › telas protegidas (login como paciente) › assistente virtual — axe WCAG 2.1 AA 
+
+    Error: assistente virtual: violações WCAG 2.1 AA
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "button-name[critical]",
+    + ]
+
+      14 |   const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
+      15 |   console.log(`[a11y] ${rotulo}: ${violations.length} violação(ões) — ${resumo(violations)}`);
+    > 16 |   expect(violations.map((v) => `${v.id}[${v.impact}]`), `${rotulo}: violações WCAG 2.1 AA`).toEqual([]);
+         |                                                                                             ^
+      17 | }
+      18 |
+      19 | // Aperta Tab até o elemento em foco casar com o seletor e/ou começar com o texto.
+        at escanear (./tests/a11y/acessibilidade.spec.js:16:93)
+        at ./tests/a11y/acessibilidade.spec.js:96:5
+
+    Error Context: test-results/acessibilidade-telas-prote-62f36-e-virtual-—-axe-WCAG-2-1-AA-chromium-1280/error-context.md
+
+  3 failed
+    [chromium-1280] › tests/a11y/acessibilidade.spec.js:81:3 › telas protegidas (login como paciente) › agendar consulta — axe WCAG 2.1 AA 
+    [chromium-1280] › tests/a11y/acessibilidade.spec.js:87:3 › telas protegidas (login como paciente) › notificações — axe WCAG 2.1 AA 
+    [chromium-1280] › tests/a11y/acessibilidade.spec.js:93:3 › telas protegidas (login como paciente) › assistente virtual — axe WCAG 2.1 AA 
+  5 passed (31.5s)

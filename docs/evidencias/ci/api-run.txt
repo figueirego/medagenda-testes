@@ -1,0 +1,761 @@
+FAIL tests/api/agendamento.test.js
+  ● Agendamento pela recepção (RN07) › RN07 · sobreposição PARCIAL (encaixe) com outra consulta é recusada (409)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 409
+    Received: 201
+
+    [0m [90m 49 |[39m     [36mconst[39m encaixe [33m=[39m [36mnew[39m [33mDate[39m([36mnew[39m [33mDate[39m(slot)[33m.[39mgetTime() [33m+[39m [35m20[39m [33m*[39m [35m60000[39m)[33m.[39mtoISOString()[33m;[39m [90m// começa no meio da anterior[39m
+     [90m 50 |[39m     [36mconst[39m r2 [33m=[39m [36mawait[39m agendar(joana[33m,[39m { pacienteId[33m:[39m p2[33m.[39m_id[33m,[39m medicoId[33m:[39m med[33m.[39mricardo[33m.[39m_id[33m,[39m inicio[33m:[39m encaixe })[33m;[39m
+    [31m[1m>[22m[39m[90m 51 |[39m     expect(r2[33m.[39mstatus)[33m.[39mtoBe([35m409[39m)[33m;[39m
+     [90m    |[39m                       [31m[1m^[22m[39m
+     [90m 52 |[39m   })[33m;[39m
+     [90m 53 |[39m
+     [90m 54 |[39m   [90m// RN07: "deve começar e terminar dentro de um bloco (início + duração <= fim do bloco)".[39m[0m
+
+      at Object.toBe (tests/api/agendamento.test.js:51:23)
+
+  ● Agendamento pela recepção (RN07) › RN07 · encaixe que termina depois do fim do bloco é recusado (422)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 422
+    Received: 201
+
+    [0m [90m 58 |[39m     [90m// Dra. Helena: bloco até 18:00, consulta de 30 min. Início 17:45 => fim 18:15 (fora do bloco).[39m
+     [90m 59 |[39m     [36mconst[39m r [33m=[39m [36mawait[39m agendar(joana[33m,[39m { pacienteId[33m:[39m p[33m.[39m_id[33m,[39m medicoId[33m:[39m med[33m.[39mhelena[33m.[39m_id[33m,[39m inicio[33m:[39m instante(dia[33m.[39mymd[33m,[39m [35m17[39m[33m,[39m [35m45[39m) })[33m;[39m
+    [31m[1m>[22m[39m[90m 60 |[39m     expect(r[33m.[39mstatus)[33m.[39mtoBe([35m422[39m)[33m;[39m
+     [90m    |[39m                      [31m[1m^[22m[39m
+     [90m 61 |[39m   })[33m;[39m
+     [90m 62 |[39m })[33m;[39m
+     [90m 63 |[39m[0m
+
+      at Object.toBe (tests/api/agendamento.test.js:60:22)
+
+  ● Agendamento pelo portal do paciente (RN08) › RN08 · paciente NÃO consegue agendar com menos de 2 horas de antecedência (422)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 422
+    Received: 201
+
+    [0m [90m 74 |[39m     [36mconst[39m [perto] [33m=[39m [36mawait[39m horariosEntre(token[33m,[39m plantao[33m.[39m_id[33m,[39m [35m5[39m[33m,[39m [35m115[39m)[33m;[39m
+     [90m 75 |[39m     [36mconst[39m resp [33m=[39m [36mawait[39m agendar(token[33m,[39m { medicoId[33m:[39m plantao[33m.[39m_id[33m,[39m inicio[33m:[39m perto })[33m;[39m
+    [31m[1m>[22m[39m[90m 76 |[39m     expect(resp[33m.[39mstatus)[33m.[39mtoBe([35m422[39m)[33m;[39m
+     [90m    |[39m                         [31m[1m^[22m[39m
+     [90m 77 |[39m     expect(resp[33m.[39mbody[33m.[39merro)[33m.[39mtoMatch([35m/antecedência/i[39m)[33m;[39m
+     [90m 78 |[39m   })[33m;[39m
+     [90m 79 |[39m[0m
+
+      at Object.toBe (tests/api/agendamento.test.js:76:25)
+
+  ● Limite de consultas futuras (RN09) › RN09 · paciente com 3 consultas confirmadas não pode marcar a 4ª (422)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 422
+    Received: 201
+
+    [0m [90m 104 |[39m     [90m// Agora tem 3 ativas (confirmadas). A 4ª deve ser recusada.[39m
+     [90m 105 |[39m     [36mconst[39m quarta [33m=[39m [36mawait[39m agendar(joana[33m,[39m { pacienteId[33m:[39m p[33m.[39m_id[33m,[39m medicoId[33m:[39m med[33m.[39mhelena[33m.[39m_id[33m,[39m inicio[33m:[39m slots[[35m3[39m] })[33m;[39m
+    [31m[1m>[22m[39m[90m 106 |[39m     expect(quarta[33m.[39mstatus)[33m.[39mtoBe([35m422[39m)[33m;[39m
+     [90m     |[39m                           [31m[1m^[22m[39m
+     [90m 107 |[39m   })[33m;[39m
+     [90m 108 |[39m })[33m;[39m
+     [90m 109 |[39m[0m
+
+      at Object.toBe (tests/api/agendamento.test.js:106:27)
+
+  ● Confiabilidade (RNF06) › RNF06 · dois agendamentos idênticos simultâneos não criam duas consultas
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 2
+
+    [0m [90m 118 |[39m     ])[33m;[39m
+     [90m 119 |[39m     [36mconst[39m criadas [33m=[39m [a[33m,[39m b][33m.[39mfilter(r [33m=>[39m r[33m.[39mstatus [33m===[39m [35m201[39m)[33m.[39mlength[33m;[39m
+    [31m[1m>[22m[39m[90m 120 |[39m     expect(criadas)[33m.[39mtoBe([35m1[39m)[33m;[39m
+     [90m     |[39m                     [31m[1m^[22m[39m
+     [90m 121 |[39m   })[33m;[39m
+     [90m 122 |[39m })[33m;[39m
+     [90m 123 |[39m[0m
+
+      at Object.toBe (tests/api/agendamento.test.js:120:21)
+
+  ● Data e hora futuras (RN07) › RN07 · recepção NÃO agenda consulta em data/hora passada (422)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 422
+    Received: 201
+
+    [0m [90m 133 |[39m     }
+     [90m 134 |[39m     [36mconst[39m r [33m=[39m [36mawait[39m agendar(joana[33m,[39m { pacienteId[33m:[39m p[33m.[39m_id[33m,[39m medicoId[33m:[39m med[33m.[39mhelena[33m.[39m_id[33m,[39m inicio[33m:[39m instante(dia[33m.[39mymd[33m,[39m [35m9[39m)[33m,[39m tipo[33m:[39m [32m"PRIMEIRA"[39m })[33m;[39m
+    [31m[1m>[22m[39m[90m 135 |[39m     expect(r[33m.[39mstatus)[33m.[39mtoBe([35m422[39m)[33m;[39m
+     [90m     |[39m                      [31m[1m^[22m[39m
+     [90m 136 |[39m   })[33m;[39m
+     [90m 137 |[39m })[33m;[39m
+     [90m 138 |[39m[0m
+
+      at Object.toBe (tests/api/agendamento.test.js:135:22)
+
+FAIL tests/api/ciclo.test.js
+  ● Ciclo de vida da consulta (RN11) › RN11 · cancelar uma consulta já Realizada deve ser recusado (422)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 422
+    Received: 200
+
+    [0m [90m 52 |[39m     [36mconst[39m id [33m=[39m [36mawait[39m levarARealizada(joana[33m,[39m helenaTok[33m,[39m { pacienteId[33m:[39m p[33m.[39m_id[33m,[39m medicoId[33m:[39m med[33m.[39mhelena[33m.[39m_id[33m,[39m inicio[33m:[39m slot[33m,[39m diagnostico[33m:[39m [32m"Resfriado"[39m })[33m;[39m
+     [90m 53 |[39m     [36mconst[39m r [33m=[39m [36mawait[39m chamar(joana[33m,[39m [32m"PATCH"[39m[33m,[39m [32m`/api/consultas/${id}/cancelar`[39m[33m,[39m { motivo[33m:[39m [32m"teste"[39m })[33m;[39m
+    [31m[1m>[22m[39m[90m 54 |[39m     expect(r[33m.[39mstatus)[33m.[39mtoBe([35m422[39m)[33m;[39m
+     [90m    |[39m                      [31m[1m^[22m[39m
+     [90m 55 |[39m   })[33m;[39m
+     [90m 56 |[39m
+     [90m 57 |[39m   [90m// RN11: "Em atendimento (o médico da consulta, SOMENTE no dia da consulta)".[39m[0m
+
+      at Object.toBe (tests/api/ciclo.test.js:54:22)
+
+  ● Ciclo de vida da consulta (RN11) › RN11 · médico não pode iniciar atendimento de consulta de outro dia (422)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 422
+    Received: 200
+
+    [0m [90m 60 |[39m     [36mawait[39m chamar(joana[33m,[39m [32m"PATCH"[39m[33m,[39m [32m`/api/consultas/${id}/confirmar`[39m)[33m;[39m
+     [90m 61 |[39m     [36mconst[39m r [33m=[39m [36mawait[39m chamar(helenaTok[33m,[39m [32m"PATCH"[39m[33m,[39m [32m`/api/consultas/${id}/iniciar`[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 62 |[39m     expect(r[33m.[39mstatus)[33m.[39mtoBe([35m422[39m)[33m;[39m
+     [90m    |[39m                      [31m[1m^[22m[39m
+     [90m 63 |[39m   })[33m;[39m
+     [90m 64 |[39m })[33m;[39m
+     [90m 65 |[39m[0m
+
+      at Object.toBe (tests/api/ciclo.test.js:62:22)
+
+  ● Prontuário (RN13) › RN13 · dias de atestado negativo é recusado (400)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 200
+
+    [0m [90m 102 |[39m     [36mconst[39m id [33m=[39m [36mawait[39m emAtendimento()[33m;[39m
+     [90m 103 |[39m     [36mconst[39m r [33m=[39m [36mawait[39m chamar(helenaTok[33m,[39m [32m"PUT"[39m[33m,[39m [32m`/api/consultas/${id}/prontuario`[39m[33m,[39m { diagnostico[33m:[39m [32m"X"[39m[33m,[39m atestadoDias[33m:[39m [33m-[39m[35m3[39m })[33m;[39m
+    [31m[1m>[22m[39m[90m 104 |[39m     expect(r[33m.[39mstatus)[33m.[39mtoBe([35m400[39m)[33m;[39m
+     [90m     |[39m                      [31m[1m^[22m[39m
+     [90m 105 |[39m   })[33m;[39m
+     [90m 106 |[39m })[33m;[39m
+     [90m 107 |[39m[0m
+
+      at Object.toBe (tests/api/ciclo.test.js:104:22)
+
+  ● Estados finais e cancelamento (RN11) › RN11 · cancelar de novo uma consulta já Cancelada é recusado (422)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 422
+    Received: 200
+
+    [0m [90m 125 |[39m     expect(([36mawait[39m chamar(joana[33m,[39m [32m"PATCH"[39m[33m,[39m [32m`/api/consultas/${id}/cancelar`[39m[33m,[39m { motivo[33m:[39m [32m"primeiro"[39m }))[33m.[39mstatus)[33m.[39mtoBe([35m200[39m)[33m;[39m
+     [90m 126 |[39m     [36mconst[39m r [33m=[39m [36mawait[39m chamar(joana[33m,[39m [32m"PATCH"[39m[33m,[39m [32m`/api/consultas/${id}/cancelar`[39m[33m,[39m { motivo[33m:[39m [32m"segundo"[39m })[33m;[39m
+    [31m[1m>[22m[39m[90m 127 |[39m     expect(r[33m.[39mstatus)[33m.[39mtoBe([35m422[39m)[33m;[39m
+     [90m     |[39m                      [31m[1m^[22m[39m
+     [90m 128 |[39m   })[33m;[39m
+     [90m 129 |[39m
+     [90m 130 |[39m   test([32m"RN11 · cancelar uma consulta com falta registrada é recusado (422)"[39m[33m,[39m [36masync[39m () [33m=>[39m {[0m
+
+      at Object.toBe (tests/api/ciclo.test.js:127:22)
+
+  ● Estados finais e cancelamento (RN11) › RN11 · cancelar uma consulta com falta registrada é recusado (422)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 422
+    Received: 200
+
+    [0m [90m 133 |[39m     expect(([36mawait[39m chamar(joana[33m,[39m [32m"PATCH"[39m[33m,[39m [32m`/api/consultas/${id}/falta`[39m))[33m.[39mstatus)[33m.[39mtoBe([35m200[39m)[33m;[39m
+     [90m 134 |[39m     [36mconst[39m r [33m=[39m [36mawait[39m chamar(joana[33m,[39m [32m"PATCH"[39m[33m,[39m [32m`/api/consultas/${id}/cancelar`[39m[33m,[39m { motivo[33m:[39m [32m"teste"[39m })[33m;[39m
+    [31m[1m>[22m[39m[90m 135 |[39m     expect(r[33m.[39mstatus)[33m.[39mtoBe([35m422[39m)[33m;[39m
+     [90m     |[39m                      [31m[1m^[22m[39m
+     [90m 136 |[39m   })[33m;[39m
+     [90m 137 |[39m
+     [90m 138 |[39m   test([32m"RN11 · cancelar uma consulta Em atendimento é recusado (422)"[39m[33m,[39m [36masync[39m () [33m=>[39m {[0m
+
+      at Object.toBe (tests/api/ciclo.test.js:135:22)
+
+  ● Estados finais e cancelamento (RN11) › RN11 · cancelar uma consulta Em atendimento é recusado (422)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 422
+    Received: 200
+
+    [0m [90m 143 |[39m     expect(([36mawait[39m chamar(tokPlantao[33m,[39m [32m"PATCH"[39m[33m,[39m [32m`/api/consultas/${id}/iniciar`[39m))[33m.[39mstatus)[33m.[39mtoBe([35m200[39m)[33m;[39m
+     [90m 144 |[39m     [36mconst[39m r [33m=[39m [36mawait[39m chamar(joana[33m,[39m [32m"PATCH"[39m[33m,[39m [32m`/api/consultas/${id}/cancelar`[39m[33m,[39m { motivo[33m:[39m [32m"teste"[39m })[33m;[39m
+    [31m[1m>[22m[39m[90m 145 |[39m     expect(r[33m.[39mstatus)[33m.[39mtoBe([35m422[39m)[33m;[39m
+     [90m     |[39m                      [31m[1m^[22m[39m
+     [90m 146 |[39m   })[33m;[39m
+     [90m 147 |[39m })[33m;[39m
+     [90m 148 |[39m[0m
+
+      at Object.toBe (tests/api/ciclo.test.js:145:22)
+
+FAIL tests/api/permissoes.test.js
+  ● Controle de acesso na listagem de consultas (RNF02, 3.1) › RNF02 · paciente NÃO pode listar consultas de outro paciente via ?pacienteId
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    [0m [90m 68 |[39m     [36mconst[39m soDaAna [33m=[39m [33mArray[39m[33m.[39misArray(r[33m.[39mbody) [33m&&[39m r[33m.[39mbody[33m.[39mevery(c [33m=>[39m [33mString[39m(c[33m.[39mpaciente[33m?[39m[33m.[39m_id [33m||[39m c[33m.[39mpaciente) [33m===[39m meuPacienteId)[33m;[39m
+     [90m 69 |[39m     [90m// Aceitável: 403, OU 200 só com as consultas da própria Ana (lista vazia conta como OK).[39m
+    [31m[1m>[22m[39m[90m 70 |[39m     expect(r[33m.[39mstatus [33m===[39m [35m403[39m [33m||[39m soDaAna)[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+     [90m    |[39m                                         [31m[1m^[22m[39m
+     [90m 71 |[39m   })[33m;[39m
+     [90m 72 |[39m })[33m;[39m
+     [90m 73 |[39m[0m
+
+      at Object.toBe (tests/api/permissoes.test.js:70:41)
+
+FAIL tests/api/relatorios.test.js
+  ● Relatório de consultas (RN16) › RN16 · taxa de faltas = faltas ÷ (realizadas + faltas)
+
+    expect(received).toBeCloseTo(expected, precision)
+
+    Expected: 0.3333333333333333
+    Received: 0.25
+
+    Expected precision:    3
+    Expected difference: < 0.0005
+    Received difference:   0.08333333333333331
+
+    [0m [90m 63 |[39m     expect(r[33m.[39mbody[33m.[39mporStatus[33m.[39m[33mFALTOU[39m)[33m.[39mtoBe([35m1[39m)[33m;[39m
+     [90m 64 |[39m     [90m// esperado: 1 / (2 + 1) = 0.3333...[39m
+    [31m[1m>[22m[39m[90m 65 |[39m     expect(r[33m.[39mbody[33m.[39mtaxaFaltas)[33m.[39mtoBeCloseTo([35m1[39m [33m/[39m [35m3[39m[33m,[39m [35m3[39m)[33m;[39m
+     [90m    |[39m                               [31m[1m^[22m[39m
+     [90m 66 |[39m   })[33m;[39m
+     [90m 67 |[39m
+     [90m 68 |[39m   [90m// RN16: "o período inclui o dia inicial e o dia final."[39m[0m
+
+      at Object.toBeCloseTo (tests/api/relatorios.test.js:65:31)
+
+  ● Relatório de consultas (RN16) › RN16 · consulta no DIA FINAL do período é contabilizada
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 1
+    Received:    0
+
+    [0m [90m 74 |[39m     [36mawait[39m chamar(joana[33m,[39m [32m"POST"[39m[33m,[39m [32m"/api/consultas"[39m[33m,[39m { pacienteId[33m:[39m p[33m.[39m_id[33m,[39m medicoId[33m:[39m dId[33m,[39m inicio[33m:[39m instante(dia[33m.[39mymd[33m,[39m [35m15[39m) })[33m;[39m
+     [90m 75 |[39m     [36mconst[39m r [33m=[39m [36mawait[39m chamar(joana[33m,[39m [32m"GET"[39m[33m,[39m [32m`/api/relatorios/consultas?medicoId=${dId}&inicio=${dia.ymd}&fim=${dia.ymd}`[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 76 |[39m     expect(r[33m.[39mbody[33m.[39mtotal)[33m.[39mtoBeGreaterThanOrEqual([35m1[39m)[33m;[39m
+     [90m    |[39m                          [31m[1m^[22m[39m
+     [90m 77 |[39m   })[33m;[39m
+     [90m 78 |[39m })[33m;[39m
+     [90m 79 |[39m[0m
+
+      at Object.toBeGreaterThanOrEqual (tests/api/relatorios.test.js:76:26)
+
+  ● Relatório financeiro (RN17) › RN17 · receita = soma apenas das consultas REALIZADAS
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 2
+    Received: 4
+
+    [0m [90m 82 |[39m     [36mconst[39m r [33m=[39m [36mawait[39m chamar(admin[33m,[39m [32m"GET"[39m[33m,[39m [32m`/api/relatorios/financeiro?medicoId=${dId}&inicio=${periodo.inicio}&fim=${periodo.fim}`[39m)[33m;[39m
+     [90m 83 |[39m     expect(r[33m.[39mstatus)[33m.[39mtoBe([35m200[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 84 |[39m     expect(r[33m.[39mbody[33m.[39matendimentos)[33m.[39mtoBe([35m2[39m)[33m;[39m [90m// 2 realizadas[39m
+     [90m    |[39m                                 [31m[1m^[22m[39m
+     [90m 85 |[39m     expect(r[33m.[39mbody[33m.[39mreceita)[33m.[39mtoBe([35m200[39m)[33m;[39m    [90m// 2 x R$ 100, sem contar canceladas/agendadas[39m
+     [90m 86 |[39m   })[33m;[39m
+     [90m 87 |[39m[0m
+
+      at Object.toBe (tests/api/relatorios.test.js:84:33)
+
+  ● Datas no PDF do relatório de consultas (RN19) › RN19 · PDF do relatório de consultas mostra data e hora de Brasília, com o ano
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "09/12/2026 09:00"
+    Received string:    "·
+    Clínica MedAgenda
+    Rua das Acácias, 120 · Centro · (83) 3333-0000
+    Relatório de consultas
+    Período: 15/10/2026 a 16/12/2026
+    Médico: Dr Relatorio mxnsu0nyhdkb
+    Emitido por: Joana Lima
+    Resumo
+    TotalAgend.Confirm.Em atend.Realiz.Cancel.Faltas% faltas% cancel.
+    510021120,0%20,0%
+    Por médico
+    MédicoTotalRealizadasFaltas
+    Dr Relatorio mxnsu0nyhdkb521
+    Consultas do período
+    Data/horaPacienteMédicoTipoSituação
+    04/12 15:00Paciente Teste mxnsu0s8w9vkDr Relatorio mxnsu0nyhdkbPrimeiraCancelada
+    07/12 14:00Paciente Teste mxnsu0s8w9vkDr Relatorio mxnsu0nyhdkbPrimeiraFaltou
+    08/12 13:00Paciente Teste mxnsu0s8w9vkDr Relatorio mxnsu0nyhdkbPrimeiraRealizada
+    09/12 12:00Paciente Teste mxnsu0s8w9vkDr Relatorio mxnsu0nyhdkbPrimeiraRealizada
+    15/12 18:00Paciente Teste mxnsu0watawbDr Relatorio mxnsu0nyhdkbPrimeiraAgendada
+    Gerado em 14/12/2026, 18:42 · Clínica MedAgenda"
+
+    [0m [90m 113 |[39m     [36mconst[39m d [33m=[39m diaRealizada[33m;[39m
+     [90m 114 |[39m     [36mconst[39m esperado [33m=[39m [32m`${String(d.d).padStart(2, "0")}/${String(d.m).padStart(2, "0")}/${d.y} 09:00`[39m[33m;[39m
+    [31m[1m>[22m[39m[90m 115 |[39m     expect(pdf[33m.[39mtexto)[33m.[39mtoContain(esperado)[33m;[39m
+     [90m     |[39m                       [31m[1m^[22m[39m
+     [90m 116 |[39m   })[33m;[39m
+     [90m 117 |[39m })[33m;[39m
+     [90m 118 |[39m[0m
+
+      at Object.toContain (tests/api/relatorios.test.js:115:23)
+
+  ● Período e taxas dos relatórios (RN16, RN17) › RN17 · relatório financeiro de um dia só (início = fim) conta a consulta realizada nesse dia
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+    [0m [90m 123 |[39m     [36mconst[39m r [33m=[39m [36mawait[39m chamar(admin[33m,[39m [32m"GET"[39m[33m,[39m [32m`/api/relatorios/financeiro?medicoId=${dId}&inicio=${d}&fim=${d}`[39m)[33m;[39m
+     [90m 124 |[39m     expect(r[33m.[39mstatus)[33m.[39mtoBe([35m200[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 125 |[39m     expect(r[33m.[39mbody[33m.[39matendimentos)[33m.[39mtoBe([35m1[39m)[33m;[39m
+     [90m     |[39m                                 [31m[1m^[22m[39m
+     [90m 126 |[39m   })[33m;[39m
+     [90m 127 |[39m
+     [90m 128 |[39m   test([32m"RN16 · taxa de cancelamento = canceladas ÷ total do período"[39m[33m,[39m [36masync[39m () [33m=>[39m {[0m
+
+      at Object.toBe (tests/api/relatorios.test.js:125:33)
+
+  ● Período e taxas dos relatórios (RN16, RN17) › RN17 · período de 2025-01-01 a 2026-01-02 responde 400
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 200
+
+    [0m [90m 137 |[39m     [36masync[39m (inicio[33m,[39m fim[33m,[39m esperado) [33m=>[39m {
+     [90m 138 |[39m       [36mconst[39m r [33m=[39m [36mawait[39m chamar(admin[33m,[39m [32m"GET"[39m[33m,[39m [32m`/api/relatorios/financeiro?inicio=${inicio}&fim=${fim}`[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 139 |[39m       expect(r[33m.[39mstatus)[33m.[39mtoBe(esperado)[33m;[39m
+     [90m     |[39m                        [31m[1m^[22m[39m
+     [90m 140 |[39m     }[33m,[39m
+     [90m 141 |[39m   )[33m;[39m
+     [90m 142 |[39m })[33m;[39m[0m
+
+      at toBe (tests/api/relatorios.test.js:139:24)
+
+FAIL tests/api/retorno.test.js
+  ● Retorno e cobrança (RN10) › RN10 · retorno após consulta anterior NÃO realizada deve ser recusado (422)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 422
+    Received: 201
+
+    [0m [90m 47 |[39m     [36mconst[39m [slot] [33m=[39m [36mawait[39m coletarSlots(joana[33m,[39m med[33m.[39mhelena[33m.[39m_id[33m,[39m [33mAGENDAS[39m[33m.[39mhelena[33m.[39mdias[33m,[39m [35m1[39m)[33m;[39m
+     [90m 48 |[39m     [36mconst[39m r [33m=[39m [36mawait[39m agendar({ pacienteId[33m:[39m p[33m.[39m_id[33m,[39m medicoId[33m:[39m med[33m.[39mhelena[33m.[39m_id[33m,[39m inicio[33m:[39m slot[33m,[39m tipo[33m:[39m [32m"RETORNO"[39m })[33m;[39m
+    [31m[1m>[22m[39m[90m 49 |[39m     expect(r[33m.[39mstatus)[33m.[39mtoBe([35m422[39m)[33m;[39m
+     [90m    |[39m                      [31m[1m^[22m[39m
+     [90m 50 |[39m   })[33m;[39m
+     [90m 51 |[39m })[33m;[39m
+     [90m 52 |[39m[0m
+
+      at Object.toBe (tests/api/retorno.test.js:49:22)
+
+  ● Tabela de decisão do retorno (RN10) › RN10 · retorno no 30º dia é aceito mesmo em horário mais tarde que o da consulta realizada (201)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 422
+
+    [0m [90m 91 |[39m     [36mconst[39m p [33m=[39m [36mawait[39m realizadaHaDias([35m29[39m)[33m;[39m
+     [90m 92 |[39m     [36mconst[39m r [33m=[39m [36mawait[39m agendar({ pacienteId[33m:[39m p[33m.[39m_id[33m,[39m medicoId[33m:[39m medA[33m.[39m_id[33m,[39m inicio[33m:[39m instante(amanha()[33m.[39mymd[33m,[39m [35m10[39m[33m,[39m [35m30[39m)[33m,[39m tipo[33m:[39m [32m"RETORNO"[39m })[33m;[39m
+    [31m[1m>[22m[39m[90m 93 |[39m     expect(r[33m.[39mstatus)[33m.[39mtoBe([35m201[39m)[33m;[39m
+     [90m    |[39m                      [31m[1m^[22m[39m
+     [90m 94 |[39m   })[33m;[39m
+     [90m 95 |[39m })[33m;[39m
+     [90m 96 |[39m[0m
+
+      at Object.toBe (tests/api/retorno.test.js:93:22)
+
+FAIL tests/api/pacientes.test.js
+  ● Ficha de paciente (RF03, RN05) › RN05 · CPF com dígitos verificadores inválidos é recusado (400)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 201
+
+    [0m [90m 32 |[39m   test([32m"RN05 · CPF com dígitos verificadores inválidos é recusado (400)"[39m[33m,[39m [36masync[39m () [33m=>[39m {
+     [90m 33 |[39m     [36mconst[39m r [33m=[39m [36mawait[39m chamar(joana[33m,[39m [32m"POST"[39m[33m,[39m [32m"/api/pacientes"[39m[33m,[39m { nome[33m:[39m [32m`CPF Ruim ${uid()}`[39m[33m,[39m cpf[33m:[39m [32m"111.111.111-11"[39m[33m,[39m dataNascimento[33m:[39m [32m"1991-05-10"[39m })[33m;[39m
+    [31m[1m>[22m[39m[90m 34 |[39m     expect(r[33m.[39mstatus)[33m.[39mtoBe([35m400[39m)[33m;[39m
+     [90m    |[39m                      [31m[1m^[22m[39m
+     [90m 35 |[39m   })[33m;[39m
+     [90m 36 |[39m
+     [90m 37 |[39m   [90m// RN05: "CPF ... único entre os pacientes".[39m[0m
+
+      at Object.toBe (tests/api/pacientes.test.js:34:22)
+
+  ● Ficha de paciente (RF03, RN05) › RN05 · CPF duplicado é recusado (409)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 409
+    Received: 201
+
+    [0m [90m 41 |[39m     expect(r1[33m.[39mstatus)[33m.[39mtoBe([35m201[39m)[33m;[39m
+     [90m 42 |[39m     [36mconst[39m r2 [33m=[39m [36mawait[39m chamar(joana[33m,[39m [32m"POST"[39m[33m,[39m [32m"/api/pacientes"[39m[33m,[39m { nome[33m:[39m [32m`Dup B ${uid()}`[39m[33m,[39m cpf[33m,[39m dataNascimento[33m:[39m [32m"1990-02-02"[39m })[33m;[39m
+    [31m[1m>[22m[39m[90m 43 |[39m     expect(r2[33m.[39mstatus)[33m.[39mtoBe([35m409[39m)[33m;[39m
+     [90m    |[39m                       [31m[1m^[22m[39m
+     [90m 44 |[39m   })[33m;[39m
+     [90m 45 |[39m
+     [90m 46 |[39m   [90m// RN05: "data de nascimento obrigatória e não posterior a hoje".[39m[0m
+
+      at Object.toBe (tests/api/pacientes.test.js:43:23)
+
+  ● Ficha de paciente (RF03, RN05) › RN05 · data de nascimento no futuro é recusada (400)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 201
+
+    [0m [90m 48 |[39m     [36mconst[39m futuro [33m=[39m [36mnew[39m [33mDate[39m([33mDate[39m[33m.[39mnow() [33m+[39m [35m365[39m [33m*[39m [35m24[39m [33m*[39m [35m3600[39m [33m*[39m [35m1000[39m)[33m.[39mtoISOString()[33m.[39mslice([35m0[39m[33m,[39m [35m10[39m)[33m;[39m
+     [90m 49 |[39m     [36mconst[39m r [33m=[39m [36mawait[39m chamar(joana[33m,[39m [32m"POST"[39m[33m,[39m [32m"/api/pacientes"[39m[33m,[39m { nome[33m:[39m [32m`Futuro ${uid()}`[39m[33m,[39m cpf[33m:[39m cpfValidoUnico()[33m,[39m dataNascimento[33m:[39m futuro })[33m;[39m
+    [31m[1m>[22m[39m[90m 50 |[39m     expect(r[33m.[39mstatus)[33m.[39mtoBe([35m400[39m)[33m;[39m
+     [90m    |[39m                      [31m[1m^[22m[39m
+     [90m 51 |[39m   })[33m;[39m
+     [90m 52 |[39m })[33m;[39m
+     [90m 53 |[39m[0m
+
+      at Object.toBe (tests/api/pacientes.test.js:50:22)
+
+  ● Busca de fichas (RF03: por nome ou CPF) › RF03 · recepção encontra o paciente pelo CPF com pontos e traço
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected value: "6b2062e41197a31254b1df60"
+    Received array: []
+
+    [0m [90m 93 |[39m       [36mconst[39m r [33m=[39m [36mawait[39m chamar(joana[33m,[39m [32m"GET"[39m[33m,[39m [32m`/api/pacientes?busca=${encodeURIComponent(formatar(ficha.cpf))}`[39m)[33m;[39m
+     [90m 94 |[39m       expect(r[33m.[39mstatus)[33m.[39mtoBe([35m200[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 95 |[39m       expect(r[33m.[39mbody[33m.[39mmap(p [33m=>[39m p[33m.[39m_id))[33m.[39mtoContain(ficha[33m.[39m_id)[33m;[39m
+     [90m    |[39m                                      [31m[1m^[22m[39m
+     [90m 96 |[39m     }[33m,[39m
+     [90m 97 |[39m   )[33m;[39m
+     [90m 98 |[39m })[33m;[39m[0m
+
+      at toContain (tests/api/pacientes.test.js:95:38)
+
+  ● Busca de fichas (RF03: por nome ou CPF) › RF03 · recepção encontra o paciente pelo CPF só com os números
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected value: "6b2062e41197a31254b1df60"
+    Received array: []
+
+    [0m [90m 93 |[39m       [36mconst[39m r [33m=[39m [36mawait[39m chamar(joana[33m,[39m [32m"GET"[39m[33m,[39m [32m`/api/pacientes?busca=${encodeURIComponent(formatar(ficha.cpf))}`[39m)[33m;[39m
+     [90m 94 |[39m       expect(r[33m.[39mstatus)[33m.[39mtoBe([35m200[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 95 |[39m       expect(r[33m.[39mbody[33m.[39mmap(p [33m=>[39m p[33m.[39m_id))[33m.[39mtoContain(ficha[33m.[39m_id)[33m;[39m
+     [90m    |[39m                                      [31m[1m^[22m[39m
+     [90m 96 |[39m     }[33m,[39m
+     [90m 97 |[39m   )[33m;[39m
+     [90m 98 |[39m })[33m;[39m[0m
+
+      at toContain (tests/api/pacientes.test.js:95:38)
+
+FAIL tests/api/usuarios.test.js
+  ● Contas de acesso (RF02, RN01-RN04) › 3.1 · secretária NÃO pode criar conta de acesso de paciente (403)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 403
+    Received: 201
+
+    [0m [90m 60 |[39m       nome[33m:[39m ficha[33m.[39mnome[33m,[39m email[33m:[39m [32m`pac.${uid()}@email.dev`[39m[33m,[39m senha[33m:[39m [32m"Paciente@2026"[39m[33m,[39m perfil[33m:[39m [32m"PACIENTE"[39m[33m,[39m pacienteId[33m:[39m ficha[33m.[39m_id[33m,[39m
+     [90m 61 |[39m     })[33m;[39m
+    [31m[1m>[22m[39m[90m 62 |[39m     expect(r[33m.[39mstatus)[33m.[39mtoBe([35m403[39m)[33m;[39m
+     [90m    |[39m                      [31m[1m^[22m[39m
+     [90m 63 |[39m   })[33m;[39m
+     [90m 64 |[39m
+     [90m 65 |[39m   test([32m"3.1 · paciente NÃO pode listar contas de acesso (403)"[39m[33m,[39m [36masync[39m () [33m=>[39m {[0m
+
+      at Object.toBe (tests/api/usuarios.test.js:62:22)
+
+FAIL tests/api/notificacoes.test.js
+  ● Notificações (RN15, RF11) › RN15 · marcar todas como lidas zera a contagem de não lidas
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 4
+
+    [0m [90m 22 |[39m     expect(r[33m.[39mstatus)[33m.[39mtoBe([35m200[39m)[33m;[39m
+     [90m 23 |[39m     [36mconst[39m depois [33m=[39m [36mawait[39m contagem()[33m;[39m
+    [31m[1m>[22m[39m[90m 24 |[39m     expect(depois)[33m.[39mtoBe([35m0[39m)[33m;[39m
+     [90m    |[39m                    [31m[1m^[22m[39m
+     [90m 25 |[39m   })[33m;[39m
+     [90m 26 |[39m })[33m;[39m
+     [90m 27 |[39m[0m
+
+      at Object.toBe (tests/api/notificacoes.test.js:24:20)
+
+  ● Formato da data nas notificações (RN19) › RN19 · notificação de consulta agendada traz a data no formato dd/mm/aaaa hh:mm
+
+    expect(received).toMatch(expected)
+
+    Expected pattern: /\d{2}\/\d{2}\/\d{4} \d{2}:\d{2}/
+    Received string:  "Sua consulta com Dra. Helena Costa foi agendada para 16/12/2026, 10:00."
+
+    [0m [90m 39 |[39m     [36mconst[39m agendada [33m=[39m notificacoes[33m.[39mfind(n [33m=>[39m n[33m.[39mtitulo [33m===[39m [32m"Consulta agendada"[39m)[33m;[39m
+     [90m 40 |[39m     expect(agendada)[33m.[39mtoBeDefined()[33m;[39m
+    [31m[1m>[22m[39m[90m 41 |[39m     expect(agendada[33m.[39mmensagem)[33m.[39mtoMatch([35m/\d{2}\/\d{2}\/\d{4} \d{2}:\d{2}/[39m)[33m;[39m
+     [90m    |[39m                               [31m[1m^[22m[39m
+     [90m 42 |[39m   })[33m;[39m
+     [90m 43 |[39m })[33m;[39m
+     [90m 44 |[39m[0m
+
+      at Object.toMatch (tests/api/notificacoes.test.js:41:31)
+
+PASS tests/api/pdf.test.js
+FAIL tests/api/seguranca.test.js
+  ● Prontuário e propriedade da consulta (RN13, 3.1) › RN13 · médico que não é o da consulta NÃO pode registrar o prontuário (403)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 403
+    Received: 200
+
+    [0m [90m 25 |[39m     [90m// Helena (outra médica) tenta gravar o prontuário na consulta do Ricardo:[39m
+     [90m 26 |[39m     [36mconst[39m r [33m=[39m [36mawait[39m chamar(helenaTok[33m,[39m [32m"PUT"[39m[33m,[39m [32m`/api/consultas/${id}/prontuario`[39m[33m,[39m { diagnostico[33m:[39m [32m"Alterado por outro médico"[39m })[33m;[39m
+    [31m[1m>[22m[39m[90m 27 |[39m     expect(r[33m.[39mstatus)[33m.[39mtoBe([35m403[39m)[33m;[39m
+     [90m    |[39m                      [31m[1m^[22m[39m
+     [90m 28 |[39m   })[33m;[39m
+     [90m 29 |[39m })[33m;[39m
+     [90m 30 |[39m[0m
+
+      at Object.toBe (tests/api/seguranca.test.js:27:22)
+
+  ● Injeção de operador no filtro de consultas (RNF02, 3.1) › RNF02 · paciente não consegue listar todas as consultas via operador $ne no filtro
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    [0m [90m 37 |[39m     [36mconst[39m soDaAna [33m=[39m [33mArray[39m[33m.[39misArray(r[33m.[39mbody) [33m&&[39m r[33m.[39mbody[33m.[39mevery(c [33m=>[39m [33mString[39m(c[33m.[39mpaciente[33m?[39m[33m.[39m_id [33m||[39m c[33m.[39mpaciente) [33m===[39m meu)[33m;[39m
+     [90m 38 |[39m     [90m// Aceitável: 400/403, OU 200 só com as consultas da própria Ana.[39m
+    [31m[1m>[22m[39m[90m 39 |[39m     expect(r[33m.[39mstatus [33m===[39m [35m400[39m [33m||[39m r[33m.[39mstatus [33m===[39m [35m403[39m [33m||[39m soDaAna)[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+     [90m    |[39m                                                             [31m[1m^[22m[39m
+     [90m 40 |[39m   })[33m;[39m
+     [90m 41 |[39m })[33m;[39m
+     [90m 42 |[39m[0m
+
+      at Object.toBe (tests/api/seguranca.test.js:39:61)
+
+  ● Prontuário visível só aos perfis da matriz (3.1, RNF02) › 3.1 · secretária vê a consulta, mas NÃO o prontuário
+
+    expect(received).toBeUndefined()
+
+    Received: "Faringite viral"
+
+    [0m [90m 47 |[39m     [36mconst[39m r [33m=[39m [36mawait[39m chamar(joana[33m,[39m [32m"GET"[39m[33m,[39m [32m`/api/consultas/${realizada._id}`[39m)[33m;[39m
+     [90m 48 |[39m     expect(r[33m.[39mstatus)[33m.[39mtoBe([35m200[39m)[33m;[39m [90m// 3.1: a secretária vê todas as consultas...[39m
+    [31m[1m>[22m[39m[90m 49 |[39m     expect(r[33m.[39mbody[33m.[39mprontuario[33m?[39m[33m.[39mdiagnostico)[33m.[39mtoBeUndefined()[33m;[39m [90m// ...mas não o prontuário[39m
+     [90m    |[39m                                            [31m[1m^[22m[39m
+     [90m 50 |[39m   })[33m;[39m
+     [90m 51 |[39m
+     [90m 52 |[39m   test([32m"3.1 · admin vê o prontuário da consulta realizada"[39m[33m,[39m [36masync[39m () [33m=>[39m {[0m
+
+      at Object.toBeUndefined (tests/api/seguranca.test.js:49:44)
+
+FAIL tests/api/assistente.test.js
+  ● Assistente virtual (RN18) › RN18 · sinal de urgência em MAIÚSCULAS também orienta ligar 192
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "192"
+    Received string:    "Não posso avaliar sintomas, indicar diagnósticos ou medicamentos. Para isso, agende uma consulta com um de nossos médicos. Se os sintomas forem intensos ou piorarem, procure atendimento de urgência."
+
+    [0m [90m 22 |[39m   test([32m"RN18 · sinal de urgência em MAIÚSCULAS também orienta ligar 192"[39m[33m,[39m [36masync[39m () [33m=>[39m {
+     [90m 23 |[39m     [36mconst[39m t [33m=[39m [36mawait[39m perguntar(ana[33m,[39m [32m"SOCORRO ESTOU COM DOR NO PEITO"[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 24 |[39m     expect(t)[33m.[39mtoContain([32m"192"[39m)[33m;[39m
+     [90m    |[39m               [31m[1m^[22m[39m
+     [90m 25 |[39m   })[33m;[39m
+     [90m 26 |[39m
+     [90m 27 |[39m   [90m// Jeito mais comum de escrever: só a primeira letra maiúscula.[39m[0m
+
+      at Object.toContain (tests/api/assistente.test.js:24:15)
+
+  ● Assistente virtual (RN18) › RN18 · urgência escrita com a inicial maiúscula ('Dor no peito forte') também orienta ligar 192
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "192"
+    Received string:    "Não entendi. Posso ajudar com: próxima consulta, agendar, cancelar, médicos e especialidades, horários, documentos e convênios."
+
+    [0m [90m 28 |[39m   test([32m"RN18 · urgência escrita com a inicial maiúscula ('Dor no peito forte') também orienta ligar 192"[39m[33m,[39m [36masync[39m () [33m=>[39m {
+     [90m 29 |[39m     [36mconst[39m t [33m=[39m [36mawait[39m perguntar(ana[33m,[39m [32m"Dor no peito forte"[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 30 |[39m     expect(t)[33m.[39mtoContain([32m"192"[39m)[33m;[39m
+     [90m    |[39m               [31m[1m^[22m[39m
+     [90m 31 |[39m   })[33m;[39m
+     [90m 32 |[39m
+     [90m 33 |[39m   test([32m"RN18 · não sugere diagnóstico nem medicamento"[39m[33m,[39m [36masync[39m () [33m=>[39m {[0m
+
+      at Object.toContain (tests/api/assistente.test.js:30:15)
+
+  ● Assistente virtual (RN18) › RN18 · 'próxima consulta' retorna a mais próxima no tempo
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "Ricardo"
+    Received string:    "Sua próxima consulta é em 16/12/2026, 14:00, com Dra. Helena Costa (Clínica Geral). Status: agendada."
+
+    [0m [90m 50 |[39m     [36mawait[39m chamar(joana[33m,[39m [32m"POST"[39m[33m,[39m [32m"/api/consultas"[39m[33m,[39m { pacienteId[33m:[39m ficha[33m.[39m_id[33m,[39m medicoId[33m:[39m maisTarde[33m.[39mmedicoId[33m,[39m inicio[33m:[39m maisTarde[33m.[39minicio })[33m;[39m
+     [90m 51 |[39m     [36mconst[39m t [33m=[39m [36mawait[39m perguntar(token[33m,[39m [32m"qual é a minha próxima consulta?"[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 52 |[39m     expect(t)[33m.[39mtoContain(maisCedo[33m.[39mnome)[33m;[39m
+     [90m    |[39m               [31m[1m^[22m[39m
+     [90m 53 |[39m   })[33m;[39m
+     [90m 54 |[39m })[33m;[39m
+     [90m 55 |[39m[0m
+
+      at Object.toContain (tests/api/assistente.test.js:52:15)
+
+FAIL tests/api/lembretes.test.js (300.62 s)
+  ● Lembretes automáticos (RF12, RN15) › RN15 · consulta cancelada NÃO recebe lembrete
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 0
+    Received length: 1
+    Received array:  [{"__v": 0, "_id": "6b2064081197a31254b1e245", "consulta": "6b2062e81197a31254b1e195", "createdAt": "2026-12-14T21:47:52.817Z", "lida": false, "mensagem": "Você tem consulta com Dr Lembrete mxnsu4vpxebz em 14/12/2026, 21:30.", "tipo": "LEMBRETE", "titulo": "Lembrete de consulta", "updatedAt": "2026-12-14T21:47:52.817Z", "usuario": "6b2062e81197a31254b1e18e"}]
+
+    [0m [90m 51 |[39m
+     [90m 52 |[39m   test([32m"RN15 · consulta cancelada NÃO recebe lembrete"[39m[33m,[39m [36masync[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m 53 |[39m     expect([36mawait[39m lembretes(cancelada))[33m.[39mtoHaveLength([35m0[39m)[33m;[39m
+     [90m    |[39m                                        [31m[1m^[22m[39m
+     [90m 54 |[39m   })[33m;[39m
+     [90m 55 |[39m })[33m;[39m
+     [90m 56 |[39m[0m
+
+      at Object.toHaveLength (tests/api/lembretes.test.js:53:40)
+
+FAIL tests/api/cancelamento.test.js
+  ● Cancelamento (RN12) › RN12 · paciente NÃO pode cancelar a menos de 24 h do horário (422)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 422
+    Received: 200
+
+    [0m [90m 43 |[39m     expect(ag[33m.[39mstatus)[33m.[39mtoBe([35m201[39m)[33m;[39m
+     [90m 44 |[39m     [36mconst[39m r [33m=[39m [36mawait[39m chamar(token[33m,[39m [32m"PATCH"[39m[33m,[39m [32m`/api/consultas/${ag.body._id}/cancelar`[39m[33m,[39m { motivo[33m:[39m [32m"tentativa"[39m })[33m;[39m
+    [31m[1m>[22m[39m[90m 45 |[39m     expect(r[33m.[39mstatus)[33m.[39mtoBe([35m422[39m)[33m;[39m
+     [90m    |[39m                      [31m[1m^[22m[39m
+     [90m 46 |[39m   })[33m;[39m
+     [90m 47 |[39m })[33m;[39m
+     [90m 48 |[39m[0m
+
+      at Object.toBe (tests/api/cancelamento.test.js:45:22)
+
+FAIL tests/api/auth.test.js
+  ● Autenticação (RF01, RN02, RN04, RNF02) › RN04 · conta desativada NÃO consegue logar
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 401
+    Received: 200
+
+    [0m [90m 34 |[39m   test([32m"RN04 · conta desativada NÃO consegue logar"[39m[33m,[39m [36masync[39m () [33m=>[39m {
+     [90m 35 |[39m     [36mconst[39m r [33m=[39m [36mawait[39m chamar([36mnull[39m[33m,[39m [32m"POST"[39m[33m,[39m [32m"/api/auth/login"[39m[33m,[39m { email[33m:[39m [32m"pedro.santos@medagenda.dev"[39m[33m,[39m senha[33m:[39m [32m"Secretaria@2026"[39m })[33m;[39m
+    [31m[1m>[22m[39m[90m 36 |[39m     expect(r[33m.[39mstatus)[33m.[39mtoBe([35m401[39m)[33m;[39m
+     [90m    |[39m                      [31m[1m^[22m[39m
+     [90m 37 |[39m   })[33m;[39m
+     [90m 38 |[39m
+     [90m 39 |[39m   test([32m"RNF01 · rota protegida sem token retorna 401"[39m[33m,[39m [36masync[39m () [33m=>[39m {[0m
+
+      at Object.toBe (tests/api/auth.test.js:36:22)
+
+FAIL tests/api/httpstatus.test.js
+  ● Dado inválido responde 400, não 500 (RNF01) › RNF01 · motivo da consulta com tipo errado (número) retorna 400
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 500
+
+    [0m [90m 47 |[39m     [36mconst[39m [slot] [33m=[39m [36mawait[39m coletarSlots(joana[33m,[39m med[33m.[39mhelena[33m.[39m_id[33m,[39m [33mAGENDAS[39m[33m.[39mhelena[33m.[39mdias[33m,[39m [35m1[39m)[33m;[39m
+     [90m 48 |[39m     [36mconst[39m r [33m=[39m [36mawait[39m chamar(joana[33m,[39m [32m"POST"[39m[33m,[39m [32m"/api/consultas"[39m[33m,[39m { pacienteId[33m:[39m p[33m.[39m_id[33m,[39m medicoId[33m:[39m med[33m.[39mhelena[33m.[39m_id[33m,[39m inicio[33m:[39m slot[33m,[39m motivo[33m:[39m [35m123[39m })[33m;[39m
+    [31m[1m>[22m[39m[90m 49 |[39m     expect(r[33m.[39mstatus)[33m.[39mtoBe([35m400[39m)[33m;[39m
+     [90m    |[39m                      [31m[1m^[22m[39m
+     [90m 50 |[39m   })[33m;[39m
+     [90m 51 |[39m
+     [90m 52 |[39m   test([32m"RNF01 · data do relatório enviada como lista retorna 400"[39m[33m,[39m [36masync[39m () [33m=>[39m {[0m
+
+      at Object.toBe (tests/api/httpstatus.test.js:49:22)
+
+  ● Dado inválido responde 400, não 500 (RNF01) › RNF01 · data do relatório enviada como lista retorna 400
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 500
+
+    [0m [90m 52 |[39m   test([32m"RNF01 · data do relatório enviada como lista retorna 400"[39m[33m,[39m [36masync[39m () [33m=>[39m {
+     [90m 53 |[39m     [36mconst[39m r [33m=[39m [36mawait[39m chamar(admin[33m,[39m [32m"GET"[39m[33m,[39m [32m"/api/relatorios/consultas?inicio[]=2026-12-01&fim=2026-12-31"[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 54 |[39m     expect(r[33m.[39mstatus)[33m.[39mtoBe([35m400[39m)[33m;[39m
+     [90m    |[39m                      [31m[1m^[22m[39m
+     [90m 55 |[39m   })[33m;[39m
+     [90m 56 |[39m })[33m;[39m
+     [90m 57 |[39m[0m
+
+      at Object.toBe (tests/api/httpstatus.test.js:54:22)
+
+FAIL tests/api/perfil.test.js
+  ● Meu perfil (RF14, RN03) › RN03 · troca para senha fraca deve ser recusada (400)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 204
+
+    [0m [90m 27 |[39m     [36mconst[39m { token[33m,[39m senha } [33m=[39m [36mawait[39m criarPacienteComConta(admin[33m,[39m joana)[33m;[39m
+     [90m 28 |[39m     [36mconst[39m r [33m=[39m [36mawait[39m chamar(token[33m,[39m [32m"PUT"[39m[33m,[39m [32m"/api/perfil/senha"[39m[33m,[39m { senhaAtual[33m:[39m senha[33m,[39m novaSenha[33m:[39m [32m"123"[39m })[33m;[39m
+    [31m[1m>[22m[39m[90m 29 |[39m     expect(r[33m.[39mstatus)[33m.[39mtoBe([35m400[39m)[33m;[39m
+     [90m    |[39m                      [31m[1m^[22m[39m
+     [90m 30 |[39m   })[33m;[39m
+     [90m 31 |[39m })[33m;[39m
+     [90m 32 |[39m[0m
+
+      at Object.toBe (tests/api/perfil.test.js:29:22)
+
+  ● Valor da consulta do médico (3.1) › 3.1 · médico NÃO altera o próprio valor de consulta pelo Meu perfil
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 300
+    Received: 1
+
+    [0m [90m 44 |[39m
+     [90m 45 |[39m     [36mconst[39m medicosAtivos [33m=[39m ([36mawait[39m chamar(joana[33m,[39m [32m"GET"[39m[33m,[39m [32m"/api/medicos"[39m))[33m.[39mbody[33m;[39m
+    [31m[1m>[22m[39m[90m 46 |[39m     expect(medicosAtivos[33m.[39mfind(m [33m=>[39m m[33m.[39m_id [33m===[39m criado[33m.[39mbody[33m.[39m_id)[33m.[39mvalorConsulta)[33m.[39mtoBe([35m300[39m)[33m;[39m
+     [90m    |[39m                                                                              [31m[1m^[22m[39m
+     [90m 47 |[39m   })[33m;[39m
+     [90m 48 |[39m })[33m;[39m
+     [90m 49 |[39m[0m
+
+      at Object.toBe (tests/api/perfil.test.js:46:78)
+
+PASS tests/api/dashboard.test.js
+
+Test Suites: 15 failed, 2 passed, 17 total
+Tests:       42 failed, 103 passed, 145 total
+Snapshots:   0 total
+Time:        312.922 s
+Ran all test suites.

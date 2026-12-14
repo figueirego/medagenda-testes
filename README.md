@@ -67,25 +67,35 @@ npm ci                                       # dependências dos testes
 npx playwright install chromium firefox      # navegadores do E2E e da acessibilidade
 npm run test:api     # Jest + Supertest (API, regras, permissões, PDFs)
 npm run test:bdd     # Cucumber (cenários Gherkin)
-npm run test:e2e     # Playwright (5 fluxos em Chrome 1280 px, 390 px e Firefox)
+npm run test:e2e     # Playwright (10 testes em Chromium 1280 px, 390 px e Firefox 1280 px)
 npm run test:a11y    # axe + navegação por teclado (RNF04)
 npm run test:carga   # k6 (RNF03), 50 usuários por 30 s
 ```
 
 A API testada é `http://localhost:3000` por padrão. Para outra porta, use `API_URL`, por exemplo `API_URL=http://localhost:3001 npm run test:api`. Os relatórios HTML e as saídas ficam em `reports/` (fora do git).
 
-Os testes que falham são os que reproduzem defeitos do sistema: cada falha está catalogada em `docs/resultados/defeitos.md` e aberta como issue.
+Para ter o mesmo resultado do CI, rode o seed (`docker compose exec api npm run seed`, dentro de `medagenda/`) antes de cada frente. Os testes calculam as datas na hora, no fuso de Brasília, e as regras que dependem do relógio usam um médico criado pelo próprio teste com agenda de domingo a sábado, das 00:00 às 23:59. Por isso a suíte roda em qualquer dia e horário.
+
+Os testes que falham são os que reproduzem defeitos do sistema: cada falha está catalogada em `docs/resultados/defeitos.md` e aberta como issue. Resultado da execução final (14/12/2026, igual no CI e na máquina local):
+
+| Frente | Executados | Passou | Falhou |
+|---|---|---|---|
+| API (Jest + Supertest) | 145 | 103 | 42 |
+| Interface (Playwright, 10 testes × 3 configurações) | 30 | 18 | 12 |
+| BDD (Cucumber) | 4 cenários | 1 | 3 |
+| Acessibilidade (axe + teclado) | 8 | 5 | 3 |
+| Desempenho (k6) | p95 = 133,14 ms, 0% de erros | meta atingida | - |
 
 ## Pipeline (GitHub Actions)
 
-`.github/workflows/ci.yml` roda a cada push: sobe o MedAgenda com Docker Compose, espera o `/api/saude`, restaura o seed, executa API, BDD, E2E, acessibilidade e k6 e publica a pasta `reports/` como artefato (`relatorios`). As execuções ficam na aba **Actions** do repositório.
+`.github/workflows/ci.yml` roda a cada push: sobe o MedAgenda com Docker Compose, espera o `/api/saude`, restaura o seed antes de cada frente, executa API, BDD, E2E, acessibilidade e k6 e publica a pasta `reports/` como artefato (`relatorios`), com os relatórios HTML e o print e o trace de cada falha. Os passos de teste usam `continue-on-error`, porque as falhas são os defeitos documentados: o pipeline termina e publica os relatórios mesmo com testes vermelhos. As execuções ficam na aba **Actions** do repositório.
 
 ## Resultados e defeitos
 
 - Relatório final e parecer de validação: `docs/entrega-final/relatorio-final.md`
 - Casos de teste e matriz de rastreabilidade: `docs/entrega-final/casos-de-teste.md`
 - Resultados da execução: `docs/resultados/execucao.md` e `docs/evidencias/`
-- Catálogo de defeitos: `docs/resultados/defeitos.md`. Cada defeito é uma issue (DEF-NN corresponde à issue #NN), com os campos do modelo de relatório de defeito (seção 7.2 do enunciado) e labels de severidade, prioridade e requisito.
+- Catálogo de defeitos: `docs/resultados/defeitos.md`. Cada defeito é uma issue (DEF-NN corresponde à issue #NN, de #1 a #40), com os campos do modelo de relatório de defeito (seção 7.2 do enunciado) e labels de severidade, prioridade e requisito. Os textos completos também estão em `docs/resultados/issues-criticas-altas.md` e `docs/resultados/issues-medias-baixas.md`.
 
 ## Diagramas
 

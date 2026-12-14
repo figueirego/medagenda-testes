@@ -1,0 +1,149 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: tests/carga/horarios.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 50 max VUs, 1m0s max duration (incl. graceful stop):
+              * carga: 50 looping VUs for 30s (gracefulStop: 30s)
+
+
+running (0m01.0s), 50/50 VUs, 133 complete and 0 interrupted iterations
+carga   [   3% ] 50 VUs  00.9s/30s
+
+running (0m02.0s), 50/50 VUs, 329 complete and 0 interrupted iterations
+carga   [   6% ] 50 VUs  01.9s/30s
+
+running (0m03.0s), 50/50 VUs, 550 complete and 0 interrupted iterations
+carga   [  10% ] 50 VUs  02.9s/30s
+
+running (0m04.0s), 50/50 VUs, 768 complete and 0 interrupted iterations
+carga   [  13% ] 50 VUs  03.9s/30s
+
+running (0m05.0s), 50/50 VUs, 999 complete and 0 interrupted iterations
+carga   [  16% ] 50 VUs  04.9s/30s
+
+running (0m06.0s), 50/50 VUs, 1237 complete and 0 interrupted iterations
+carga   [  20% ] 50 VUs  05.9s/30s
+
+running (0m07.0s), 50/50 VUs, 1465 complete and 0 interrupted iterations
+carga   [  23% ] 50 VUs  06.9s/30s
+
+running (0m08.0s), 50/50 VUs, 1715 complete and 0 interrupted iterations
+carga   [  26% ] 50 VUs  07.9s/30s
+
+running (0m09.0s), 50/50 VUs, 1969 complete and 0 interrupted iterations
+carga   [  30% ] 50 VUs  08.9s/30s
+
+running (0m10.0s), 50/50 VUs, 2204 complete and 0 interrupted iterations
+carga   [  33% ] 50 VUs  09.9s/30s
+
+running (0m11.0s), 50/50 VUs, 2442 complete and 0 interrupted iterations
+carga   [  36% ] 50 VUs  10.9s/30s
+
+running (0m12.0s), 50/50 VUs, 2684 complete and 0 interrupted iterations
+carga   [  40% ] 50 VUs  11.9s/30s
+
+running (0m13.0s), 50/50 VUs, 2935 complete and 0 interrupted iterations
+carga   [  43% ] 50 VUs  12.9s/30s
+
+running (0m14.0s), 50/50 VUs, 3192 complete and 0 interrupted iterations
+carga   [  46% ] 50 VUs  13.9s/30s
+
+running (0m15.0s), 50/50 VUs, 3430 complete and 0 interrupted iterations
+carga   [  50% ] 50 VUs  14.9s/30s
+
+running (0m16.0s), 50/50 VUs, 3667 complete and 0 interrupted iterations
+carga   [  53% ] 50 VUs  15.9s/30s
+
+running (0m17.0s), 50/50 VUs, 3913 complete and 0 interrupted iterations
+carga   [  56% ] 50 VUs  16.9s/30s
+
+running (0m18.0s), 50/50 VUs, 4169 complete and 0 interrupted iterations
+carga   [  60% ] 50 VUs  17.9s/30s
+
+running (0m19.0s), 50/50 VUs, 4424 complete and 0 interrupted iterations
+carga   [  63% ] 50 VUs  18.9s/30s
+
+running (0m20.0s), 50/50 VUs, 4672 complete and 0 interrupted iterations
+carga   [  66% ] 50 VUs  19.9s/30s
+
+running (0m21.0s), 50/50 VUs, 4911 complete and 0 interrupted iterations
+carga   [  70% ] 50 VUs  20.9s/30s
+
+running (0m22.0s), 50/50 VUs, 5162 complete and 0 interrupted iterations
+carga   [  73% ] 50 VUs  21.9s/30s
+
+running (0m23.0s), 50/50 VUs, 5407 complete and 0 interrupted iterations
+carga   [  76% ] 50 VUs  22.9s/30s
+
+running (0m24.0s), 50/50 VUs, 5662 complete and 0 interrupted iterations
+carga   [  80% ] 50 VUs  23.9s/30s
+
+running (0m25.0s), 50/50 VUs, 5905 complete and 0 interrupted iterations
+carga   [  83% ] 50 VUs  24.9s/30s
+
+running (0m26.0s), 50/50 VUs, 6143 complete and 0 interrupted iterations
+carga   [  86% ] 50 VUs  25.9s/30s
+
+running (0m27.0s), 50/50 VUs, 6380 complete and 0 interrupted iterations
+carga   [  90% ] 50 VUs  26.9s/30s
+
+running (0m28.0s), 50/50 VUs, 6631 complete and 0 interrupted iterations
+carga   [  93% ] 50 VUs  27.9s/30s
+
+running (0m29.0s), 50/50 VUs, 6882 complete and 0 interrupted iterations
+carga   [  96% ] 50 VUs  28.9s/30s
+
+running (0m30.0s), 50/50 VUs, 7126 complete and 0 interrupted iterations
+carga   [ 100% ] 50 VUs  29.9s/30s
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration
+    ✓ 'p(95)<800' p(95)=133.14ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 14394   476.602526/s
+    checks_succeeded...: 100.00% 14394 out of 14394
+    checks_failed......: 0.00%   0 out of 14394
+
+    ✓ horários livres respondeu 200
+    ✓ agenda do dia respondeu 200
+
+    HTTP
+    http_req_duration..............: avg=104.37ms min=2.96ms  med=101.78ms max=764.65ms p(90)=125.88ms p(95)=133.14ms
+      { expected_response:true }...: avg=104.37ms min=2.96ms  med=101.78ms max=764.65ms p(90)=125.88ms p(95)=133.14ms
+    http_req_failed................: 0.00%  0 out of 14396
+    http_reqs......................: 14396  476.668749/s
+
+    EXECUTION
+    iteration_duration.............: avg=208.93ms min=70.74ms med=200.67ms max=1.01s    p(90)=242.21ms p(95)=257.83ms
+    iterations.....................: 7197   238.301263/s
+    vus............................: 50     min=50         max=50
+    vus_max........................: 50     min=50         max=50
+
+    NETWORK
+    data_received..................: 35 MB  1.2 MB/s
+    data_sent......................: 5.6 MB 185 kB/s
+
+
+
+
+running (0m30.2s), 00/50 VUs, 7197 complete and 0 interrupted iterations
+carga ✓ [ 100% ] 50 VUs  30s

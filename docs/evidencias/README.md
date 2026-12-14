@@ -1,27 +1,32 @@
 # Evidências de execução
 
-Saídas reais das rodadas de teste, para comprovar os resultados do relatório final. A pasta `reports/`
-(relatórios HTML do Playwright e do axe, gerados ao rodar a suíte) fica fora do git por ser volumosa; aqui
-guardamos as evidências em texto e um PDF de exemplo. Execução de 14/12/2026, sistema no Docker Compose.
+Saídas reais das execuções da suíte, para comprovar os números do relatório final. Os relatórios HTML do
+Playwright e do axe (com print e trace de cada falha) são grandes e ficam no artefato `relatorios` de cada
+execução do CI, em https://github.com/figueirego/medagenda-testes/actions. Aqui guardamos as saídas em texto.
 
-| Arquivo | O que mostra |
+| Pasta ou arquivo | O que tem |
 |---|---|
-| `api-run.txt` | Saída do `npm run test:api` (Jest + Supertest): 85 casos; nesta rodada 62 passaram e 23 falharam. Ao todo 25 casos apontam defeito (DEF-01..23, DEF-30, DEF-31); RN08 e RNF06 só disparam em horário comercial/concorrência, por isso 23 nesta rodada. |
-| `k6-run.txt` | Saída do k6 (RNF03): 50 usuários por 30 s, 0% de erros e p95 ≈ 8,5 s (acima da meta de 800 ms). |
-| `relatorio-consultas-exemplo.pdf` | Relatório de consultas em PDF. Evidência do DEF-24: a coluna de data/hora sai no fuso UTC e sem o ano, em vez do horário de Brasília no formato dd/mm/aaaa hh:mm (RN19). |
+| `ci/` | Execução final do CI ([run 49400014421](https://github.com/figueirego/medagenda-testes/actions/runs/49400014421), 14/12/2026, 18:42 às 18:51): `api-run.txt`, `bdd-run.txt`, `e2e-run.txt`, `a11y-run.txt`, `k6-run.txt` e `k6-summary.json`. |
+| `local/` | Rodada local final (14/12/2026, 18:50:56 às 18:57:49, macOS com Docker Desktop): as mesmas saídas, menos o k6, e `tempos.txt` com o horário e o código de saída de cada frente. |
+| `local/repeticoes/` | As 2 repetições da suíte usadas para medir a frequência dos defeitos, cada uma com o seu `tempos.txt`. |
+| `frequencia.md` | Totais de cada execução e em quantas delas cada defeito apareceu. |
+| `primeira-rodada/` | Saídas da primeira rodada, antes da versão final: `api-run.txt` (85 testes, 62 passaram e 23 falharam) e `k6-run.txt` (p95 de 8,51 s no Docker Desktop do Mac, que gerou o DEF-29). |
+| `relatorio-consultas-exemplo.pdf` | Relatório de consultas em PDF. Evidência do DEF-24: a coluna de data e hora sai em UTC e sem o ano, em vez do horário de Brasília no formato dd/mm/aaaa hh:mm (RN19). |
 
-## E2E (Playwright) e acessibilidade (axe)
+Resumo da execução final (CI e local deram o mesmo resultado):
 
-Rodados com `npm run test:e2e` e `npm run test:a11y` (relatórios HTML em `reports/playwright` e `reports/a11y`
-ao executar localmente).
+| Frente | Executados | Passou | Falhou |
+|---|---|---|---|
+| API (Jest + Supertest) | 145 | 103 | 42 |
+| Interface (Playwright, 10 testes × 3 configurações) | 30 | 18 | 12 |
+| BDD (Cucumber) | 4 cenários | 1 | 3 |
+| Acessibilidade (axe + teclado) | 8 | 5 | 3 |
+| Desempenho (k6, só no CI) | p95 = 133,14 ms; 0% de erros | meta atingida | - |
 
-- E2E: 5 fluxos em 3 configurações (Chrome 1280 px, mobile 390 px, Firefox 1280 px), 15 de 15 passaram.
-  Fluxos: paciente agenda e cancela; recepção agenda e confirma; médico atende e emite receita (PDF);
-  admin cria conta; exportação de relatório (PDF). Os dois downloads de PDF foram conferidos pelo cabeçalho `%PDF-`.
-- axe (WCAG 2.1 AA): login sem violações; agendamento, notificações e assistente com 1 violação crítica
-  (`button-name`, o sino sem `aria-label`, DEF-28). Navegação só por teclado no login funcionou.
+Nas saídas locais, o caminho da pasta do repositório na máquina foi trocado por `./`.
 
 ## Como reproduzir
 
-Suba o MedAgenda, restaure o seed e rode as frentes (ver seção 10 do relatório final). Cada teste prepara os
-próprios dados; antes de uma rodada manual, rode `docker compose exec api npm run seed`.
+Suba o MedAgenda, restaure o seed e rode as frentes como no `README.md` da raiz. Cada teste prepara os
+próprios dados. Para ter o mesmo resultado do CI, rode `docker compose exec api npm run seed` antes de cada
+frente.

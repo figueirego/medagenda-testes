@@ -1,0 +1,58 @@
+This Node.js version (v24.12.0) has not been tested with this version of Cucumber; it should work normally, but please raise an issue if you see anything unexpected.
+`publishQuiet` option is no longer needed, you can remove it from your configuration; see https://github.com/cucumber/cucumber-js/blob/main/docs/deprecations.md
+.......F...F...F
+
+Failures:
+
+1) Scenario: limite de 3 consultas futuras ativas (RN09) # tests/bdd/features/agendamento.feature:14
+   ✔ Before # tests/bdd/steps/agendamento.steps.js:8
+   ✔ Dado um paciente novo sem consultas # tests/bdd/steps/agendamento.steps.js:15
+   ✔ Quando a recepção agenda e confirma 3 consultas futuras com a Dra. Helena # tests/bdd/steps/agendamento.steps.js:19
+   ✖ Então tentar agendar mais uma consulta deve ser "recusada" # tests/bdd/steps/agendamento.steps.js:29
+       AssertionError [ERR_ASSERTION]: esperava recusar (limite de 3 ativas), veio 201
+
+       201 !== 422
+
+           + expected - actual
+
+           -201
+           +422
+
+           at World.<anonymous> (./tests/bdd/steps/agendamento.steps.js:33:15)
+           at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+2) Scenario: paciente agenda pelo portal com menos de 2 horas de antecedência (RN08) # tests/bdd/features/agendamento.feature:16
+   ✔ Before # tests/bdd/steps/agendamento.steps.js:8
+   ✔ Dado a paciente Ana autenticada no portal # tests/bdd/steps/agendamento.steps.js:37
+   ✔ Quando ela tenta agendar um horário livre a menos de 2 horas # tests/bdd/steps/agendamento.steps.js:41
+   ✖ Então o sistema deve recusar o agendamento # tests/bdd/steps/agendamento.steps.js:48
+       AssertionError [ERR_ASSERTION]: esperava 422 (menos de 2h), veio 201
+
+       201 !== 422
+
+           + expected - actual
+
+           -201
+           +422
+
+           at World.<anonymous> (./tests/bdd/steps/agendamento.steps.js:49:10)
+
+3) Scenario: paciente tenta cancelar com menos de 24 horas (RN12) # tests/bdd/features/agendamento.feature:21
+   ✔ Before # tests/bdd/steps/agendamento.steps.js:8
+   ✔ Dado uma consulta da paciente marcada para daqui a menos de 24 horas # tests/bdd/steps/agendamento.steps.js:53
+   ✔ Quando a paciente tenta cancelar a própria consulta # tests/bdd/steps/agendamento.steps.js:63
+   ✖ Então o cancelamento deve ser recusado # tests/bdd/steps/agendamento.steps.js:67
+       AssertionError [ERR_ASSERTION]: esperava 422 (menos de 24h), veio 200
+
+       200 !== 422
+
+           + expected - actual
+
+           -200
+           +422
+
+           at World.<anonymous> (./tests/bdd/steps/agendamento.steps.js:68:10)
+
+4 scenarios (3 failed, 1 passed)
+12 steps (3 failed, 9 passed)
+0m01.926s (executing steps: 0m01.904s)

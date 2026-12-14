@@ -1,0 +1,148 @@
+{
+    "root_group": {
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "horários livres respondeu 200": {
+                "passes": 7197,
+                "fails": 0,
+                "name": "horários livres respondeu 200",
+                "path": "::horários livres respondeu 200",
+                "id": "2dd74432975e364a228e16a09ff59328"
+            },
+            "agenda do dia respondeu 200": {
+                "fails": 0,
+                "name": "agenda do dia respondeu 200",
+                "path": "::agenda do dia respondeu 200",
+                "id": "b367cff23b700a4aa8923a03a3de0417",
+                "passes": 7197
+            }
+        },
+        "name": "",
+        "path": ""
+    },
+    "metrics": {
+        "http_req_tls_handshaking": {
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0
+        },
+        "http_req_sending": {
+            "avg": 0.010233312795220904,
+            "min": 0.004667,
+            "med": 0.008112,
+            "max": 1.706487,
+            "p(90)": 0.0144865,
+            "p(95)": 0.017772000000000003
+        },
+        "http_reqs": {
+            "count": 14396,
+            "rate": 476.6687487824269
+        },
+        "http_req_waiting": {
+            "avg": 104.318822492845,
+            "min": 2.878869,
+            "med": 101.74148,
+            "max": 764.55429,
+            "p(90)": 125.833962,
+            "p(95)": 133.086354
+        },
+        "http_req_duration": {
+            "p(90)": 125.8887925,
+            "p(95)": 133.14083425,
+            "avg": 104.37356793602453,
+            "min": 2.968013,
+            "med": 101.788465,
+            "max": 764.659268,
+            "thresholds": {
+                "p(95)<800": false
+            }
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 14396,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "data_sent": {
+            "count": 5585425,
+            "rate": 184940.0907313203
+        },
+        "http_req_receiving": {
+            "max": 1.446321,
+            "p(90)": 0.065744,
+            "p(95)": 0.08178574999999999,
+            "avg": 0.0445121303834397,
+            "min": 0.017216,
+            "med": 0.037917
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 104.37356793602453,
+            "min": 2.968013,
+            "med": 101.788465,
+            "max": 764.659268,
+            "p(90)": 125.8887925,
+            "p(95)": 133.14083425
+        },
+        "http_req_blocked": {
+            "avg": 0.00383994748541263,
+            "min": 0.001152,
+            "med": 0.002213,
+            "max": 1.656677,
+            "p(90)": 0.003295,
+            "p(95)": 0.004169249999999999
+        },
+        "iteration_duration": {
+            "avg": 208.93506585646801,
+            "min": 70.746256,
+            "med": 200.67935,
+            "max": 1012.637224,
+            "p(90)": 242.2173286,
+            "p(95)": 257.8338894
+        },
+        "iterations": {
+            "count": 7197,
+            "rate": 238.30126319721634
+        },
+        "vus_max": {
+            "value": 50,
+            "min": 50,
+            "max": 50
+        },
+        "http_req_connecting": {
+            "med": 0,
+            "max": 0.723764,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0.0009162291608780215,
+            "min": 0
+        },
+        "data_received": {
+            "count": 35447549,
+            "rate": 1173710.6716611397
+        },
+        "vus": {
+            "value": 50,
+            "min": 50,
+            "max": 50
+        },
+        "checks": {
+            "passes": 14394,
+            "fails": 0,
+            "thresholds": {
+                "rate>0.99": false
+            },
+            "value": 1
+        }
+    },
+    "setup_data": {
+        "data": "2026-12-14",
+        "medicoId": "6b2064c8786b99271ecf22e5",
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjIwNjRjODc4NmI5OTI3MWVjZjIyZTkiLCJwZXJmaWwiOiJTRUNSRVRBUklBIiwibm9tZSI6IkpvYW5hIExpbWEiLCJwYWNpZW50ZSI6bnVsbCwiaWF0IjoxNzk3Mjg1MDc0LCJleHAiOjE3OTczMTM4NzR9.cbU6yzf-zR_89sNC_FGbJCQWWXHBBeiD6t3jfQTkdAw"
+    }
+}

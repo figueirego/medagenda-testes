@@ -1,0 +1,761 @@
+FAIL tests/api/lembretes.test.js (111.697 s)
+  ● Lembretes automáticos (RF12, RN15) › RN15 · consulta cancelada NÃO recebe lembrete
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 0
+    Received length: 1
+    Received array:  [{"__v": 0, "_id": "6b20652e45c37c64c678015c", "consulta": "6b2064ca45c37c64c67800f8", "createdAt": "2026-12-14T21:52:46.538Z", "lida": false, "mensagem": "Você tem consulta com Dr Lembrete mxnt4f8h7qxr em 14/12/2026, 21:30.", "tipo": "LEMBRETE", "titulo": "Lembrete de consulta", "updatedAt": "2026-12-14T21:52:46.538Z", "usuario": "6b2064ca45c37c64c67800f1"}]
+
+      51 |
+      52 |   test("RN15 · consulta cancelada NÃO recebe lembrete", async () => {
+    > 53 |     expect(await lembretes(cancelada)).toHaveLength(0);
+         |                                        ^
+      54 |   });
+      55 | });
+      56 |
+
+      at Object.toHaveLength (tests/api/lembretes.test.js:53:40)
+
+FAIL tests/api/agendamento.test.js (7.66 s)
+  ● Agendamento pela recepção (RN07) › RN07 · sobreposição PARCIAL (encaixe) com outra consulta é recusada (409)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 409
+    Received: 201
+
+      49 |     const encaixe = new Date(new Date(slot).getTime() + 20 * 60000).toISOString(); // começa no meio da anterior
+      50 |     const r2 = await agendar(joana, { pacienteId: p2._id, medicoId: med.ricardo._id, inicio: encaixe });
+    > 51 |     expect(r2.status).toBe(409);
+         |                       ^
+      52 |   });
+      53 |
+      54 |   // RN07: "deve começar e terminar dentro de um bloco (início + duração <= fim do bloco)".
+
+      at Object.toBe (tests/api/agendamento.test.js:51:23)
+
+  ● Agendamento pela recepção (RN07) › RN07 · encaixe que termina depois do fim do bloco é recusado (422)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 422
+    Received: 201
+
+      58 |     // Dra. Helena: bloco até 18:00, consulta de 30 min. Início 17:45 => fim 18:15 (fora do bloco).
+      59 |     const r = await agendar(joana, { pacienteId: p._id, medicoId: med.helena._id, inicio: instante(dia.ymd, 17, 45) });
+    > 60 |     expect(r.status).toBe(422);
+         |                      ^
+      61 |   });
+      62 | });
+      63 |
+
+      at Object.toBe (tests/api/agendamento.test.js:60:22)
+
+  ● Agendamento pelo portal do paciente (RN08) › RN08 · paciente NÃO consegue agendar com menos de 2 horas de antecedência (422)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 422
+    Received: 201
+
+      74 |     const [perto] = await horariosEntre(token, plantao._id, 5, 115);
+      75 |     const resp = await agendar(token, { medicoId: plantao._id, inicio: perto });
+    > 76 |     expect(resp.status).toBe(422);
+         |                         ^
+      77 |     expect(resp.body.erro).toMatch(/antecedência/i);
+      78 |   });
+      79 |
+
+      at Object.toBe (tests/api/agendamento.test.js:76:25)
+
+  ● Limite de consultas futuras (RN09) › RN09 · paciente com 3 consultas confirmadas não pode marcar a 4ª (422)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 422
+    Received: 201
+
+      104 |     // Agora tem 3 ativas (confirmadas). A 4ª deve ser recusada.
+      105 |     const quarta = await agendar(joana, { pacienteId: p._id, medicoId: med.helena._id, inicio: slots[3] });
+    > 106 |     expect(quarta.status).toBe(422);
+          |                           ^
+      107 |   });
+      108 | });
+      109 |
+
+      at Object.toBe (tests/api/agendamento.test.js:106:27)
+
+  ● Confiabilidade (RNF06) › RNF06 · dois agendamentos idênticos simultâneos não criam duas consultas
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 2
+
+      118 |     ]);
+      119 |     const criadas = [a, b].filter(r => r.status === 201).length;
+    > 120 |     expect(criadas).toBe(1);
+          |                     ^
+      121 |   });
+      122 | });
+      123 |
+
+      at Object.toBe (tests/api/agendamento.test.js:120:21)
+
+  ● Data e hora futuras (RN07) › RN07 · recepção NÃO agenda consulta em data/hora passada (422)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 422
+    Received: 201
+
+      133 |     }
+      134 |     const r = await agendar(joana, { pacienteId: p._id, medicoId: med.helena._id, inicio: instante(dia.ymd, 9), tipo: "PRIMEIRA" });
+    > 135 |     expect(r.status).toBe(422);
+          |                      ^
+      136 |   });
+      137 | });
+      138 |
+
+      at Object.toBe (tests/api/agendamento.test.js:135:22)
+
+FAIL tests/api/notificacoes.test.js (8.195 s)
+  ● Notificações (RN15, RF11) › RN15 · marcar todas como lidas zera a contagem de não lidas
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 4
+
+      22 |     expect(r.status).toBe(200);
+      23 |     const depois = await contagem();
+    > 24 |     expect(depois).toBe(0);
+         |                    ^
+      25 |   });
+      26 | });
+      27 |
+
+      at Object.toBe (tests/api/notificacoes.test.js:24:20)
+
+  ● Formato da data nas notificações (RN19) › RN19 · notificação de consulta agendada traz a data no formato dd/mm/aaaa hh:mm
+
+    expect(received).toMatch(expected)
+
+    Expected pattern: /\d{2}\/\d{2}\/\d{4} \d{2}:\d{2}/
+    Received string:  "Sua consulta com Dra. Helena Costa foi agendada para 15/12/2026, 11:30."
+
+      39 |     const agendada = notificacoes.find(n => n.titulo === "Consulta agendada");
+      40 |     expect(agendada).toBeDefined();
+    > 41 |     expect(agendada.mensagem).toMatch(/\d{2}\/\d{2}\/\d{4} \d{2}:\d{2}/);
+         |                               ^
+      42 |   });
+      43 | });
+      44 |
+
+      at Object.toMatch (tests/api/notificacoes.test.js:41:31)
+
+FAIL tests/api/relatorios.test.js
+  ● Relatório de consultas (RN16) › RN16 · taxa de faltas = faltas ÷ (realizadas + faltas)
+
+    expect(received).toBeCloseTo(expected, precision)
+
+    Expected: 0.3333333333333333
+    Received: 0.25
+
+    Expected precision:    3
+    Expected difference: < 0.0005
+    Received difference:   0.08333333333333331
+
+      63 |     expect(r.body.porStatus.FALTOU).toBe(1);
+      64 |     // esperado: 1 / (2 + 1) = 0.3333...
+    > 65 |     expect(r.body.taxaFaltas).toBeCloseTo(1 / 3, 3);
+         |                               ^
+      66 |   });
+      67 |
+      68 |   // RN16: "o período inclui o dia inicial e o dia final."
+
+      at Object.toBeCloseTo (tests/api/relatorios.test.js:65:31)
+
+  ● Relatório de consultas (RN16) › RN16 · consulta no DIA FINAL do período é contabilizada
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 1
+    Received:    0
+
+      74 |     await chamar(joana, "POST", "/api/consultas", { pacienteId: p._id, medicoId: dId, inicio: instante(dia.ymd, 15) });
+      75 |     const r = await chamar(joana, "GET", `/api/relatorios/consultas?medicoId=${dId}&inicio=${dia.ymd}&fim=${dia.ymd}`);
+    > 76 |     expect(r.body.total).toBeGreaterThanOrEqual(1);
+         |                          ^
+      77 |   });
+      78 | });
+      79 |
+
+      at Object.toBeGreaterThanOrEqual (tests/api/relatorios.test.js:76:26)
+
+  ● Relatório financeiro (RN17) › RN17 · receita = soma apenas das consultas REALIZADAS
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 2
+    Received: 4
+
+      82 |     const r = await chamar(admin, "GET", `/api/relatorios/financeiro?medicoId=${dId}&inicio=${periodo.inicio}&fim=${periodo.fim}`);
+      83 |     expect(r.status).toBe(200);
+    > 84 |     expect(r.body.atendimentos).toBe(2); // 2 realizadas
+         |                                 ^
+      85 |     expect(r.body.receita).toBe(200);    // 2 x R$ 100, sem contar canceladas/agendadas
+      86 |   });
+      87 |
+
+      at Object.toBe (tests/api/relatorios.test.js:84:33)
+
+  ● Datas no PDF do relatório de consultas (RN19) › RN19 · PDF do relatório de consultas mostra data e hora de Brasília, com o ano
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "09/12/2026 09:00"
+    Received string:    "·
+    Clínica MedAgenda
+    Rua das Acácias, 120 · Centro · (83) 3333-0000
+    Relatório de consultas
+    Período: 15/10/2026 a 16/12/2026
+    Médico: Dr Relatorio mxnt73vji2wl
+    Emitido por: Joana Lima
+    Resumo
+    TotalAgend.Confirm.Em atend.Realiz.Cancel.Faltas% faltas% cancel.
+    510021120,0%20,0%
+    Por médico
+    MédicoTotalRealizadasFaltas
+    Dr Relatorio mxnt73vji2wl521
+    Consultas do período
+    Data/horaPacienteMédicoTipoSituação
+    04/12 15:00Paciente Teste mxnt742ixpiiDr Relatorio mxnt73vji2wlPrimeiraCancelada
+    07/12 14:00Paciente Teste mxnt742ixpiiDr Relatorio mxnt73vji2wlPrimeiraFaltou
+    08/12 13:00Paciente Teste mxnt742ixpiiDr Relatorio mxnt73vji2wlPrimeiraRealizada
+    09/12 12:00Paciente Teste mxnt742ixpiiDr Relatorio mxnt73vji2wlPrimeiraRealizada
+    15/12 18:00Paciente Teste mxnt748j4yxtDr Relatorio mxnt73vji2wlPrimeiraAgendada
+    Gerado em 14/12/2026, 18:53 · Clínica MedAgenda"
+
+      113 |     const d = diaRealizada;
+      114 |     const esperado = `${String(d.d).padStart(2, "0")}/${String(d.m).padStart(2, "0")}/${d.y} 09:00`;
+    > 115 |     expect(pdf.texto).toContain(esperado);
+          |                       ^
+      116 |   });
+      117 | });
+      118 |
+
+      at Object.toContain (tests/api/relatorios.test.js:115:23)
+
+  ● Período e taxas dos relatórios (RN16, RN17) › RN17 · relatório financeiro de um dia só (início = fim) conta a consulta realizada nesse dia
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      123 |     const r = await chamar(admin, "GET", `/api/relatorios/financeiro?medicoId=${dId}&inicio=${d}&fim=${d}`);
+      124 |     expect(r.status).toBe(200);
+    > 125 |     expect(r.body.atendimentos).toBe(1);
+          |                                 ^
+      126 |   });
+      127 |
+      128 |   test("RN16 · taxa de cancelamento = canceladas ÷ total do período", async () => {
+
+      at Object.toBe (tests/api/relatorios.test.js:125:33)
+
+  ● Período e taxas dos relatórios (RN16, RN17) › RN17 · período de 2025-01-01 a 2026-01-02 responde 400
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 200
+
+      137 |     async (inicio, fim, esperado) => {
+      138 |       const r = await chamar(admin, "GET", `/api/relatorios/financeiro?inicio=${inicio}&fim=${fim}`);
+    > 139 |       expect(r.status).toBe(esperado);
+          |                        ^
+      140 |     },
+      141 |   );
+      142 | });
+
+      at toBe (tests/api/relatorios.test.js:139:24)
+
+FAIL tests/api/ciclo.test.js
+  ● Ciclo de vida da consulta (RN11) › RN11 · cancelar uma consulta já Realizada deve ser recusado (422)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 422
+    Received: 200
+
+      52 |     const id = await levarARealizada(joana, helenaTok, { pacienteId: p._id, medicoId: med.helena._id, inicio: slot, diagnostico: "Resfriado" });
+      53 |     const r = await chamar(joana, "PATCH", `/api/consultas/${id}/cancelar`, { motivo: "teste" });
+    > 54 |     expect(r.status).toBe(422);
+         |                      ^
+      55 |   });
+      56 |
+      57 |   // RN11: "Em atendimento (o médico da consulta, SOMENTE no dia da consulta)".
+
+      at Object.toBe (tests/api/ciclo.test.js:54:22)
+
+  ● Ciclo de vida da consulta (RN11) › RN11 · médico não pode iniciar atendimento de consulta de outro dia (422)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 422
+    Received: 200
+
+      60 |     await chamar(joana, "PATCH", `/api/consultas/${id}/confirmar`);
+      61 |     const r = await chamar(helenaTok, "PATCH", `/api/consultas/${id}/iniciar`);
+    > 62 |     expect(r.status).toBe(422);
+         |                      ^
+      63 |   });
+      64 | });
+      65 |
+
+      at Object.toBe (tests/api/ciclo.test.js:62:22)
+
+  ● Prontuário (RN13) › RN13 · dias de atestado negativo é recusado (400)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 200
+
+      102 |     const id = await emAtendimento();
+      103 |     const r = await chamar(helenaTok, "PUT", `/api/consultas/${id}/prontuario`, { diagnostico: "X", atestadoDias: -3 });
+    > 104 |     expect(r.status).toBe(400);
+          |                      ^
+      105 |   });
+      106 | });
+      107 |
+
+      at Object.toBe (tests/api/ciclo.test.js:104:22)
+
+  ● Estados finais e cancelamento (RN11) › RN11 · cancelar de novo uma consulta já Cancelada é recusado (422)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 422
+    Received: 200
+
+      125 |     expect((await chamar(joana, "PATCH", `/api/consultas/${id}/cancelar`, { motivo: "primeiro" })).status).toBe(200);
+      126 |     const r = await chamar(joana, "PATCH", `/api/consultas/${id}/cancelar`, { motivo: "segundo" });
+    > 127 |     expect(r.status).toBe(422);
+          |                      ^
+      128 |   });
+      129 |
+      130 |   test("RN11 · cancelar uma consulta com falta registrada é recusado (422)", async () => {
+
+      at Object.toBe (tests/api/ciclo.test.js:127:22)
+
+  ● Estados finais e cancelamento (RN11) › RN11 · cancelar uma consulta com falta registrada é recusado (422)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 422
+    Received: 200
+
+      133 |     expect((await chamar(joana, "PATCH", `/api/consultas/${id}/falta`)).status).toBe(200);
+      134 |     const r = await chamar(joana, "PATCH", `/api/consultas/${id}/cancelar`, { motivo: "teste" });
+    > 135 |     expect(r.status).toBe(422);
+          |                      ^
+      136 |   });
+      137 |
+      138 |   test("RN11 · cancelar uma consulta Em atendimento é recusado (422)", async () => {
+
+      at Object.toBe (tests/api/ciclo.test.js:135:22)
+
+  ● Estados finais e cancelamento (RN11) › RN11 · cancelar uma consulta Em atendimento é recusado (422)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 422
+    Received: 200
+
+      143 |     expect((await chamar(tokPlantao, "PATCH", `/api/consultas/${id}/iniciar`)).status).toBe(200);
+      144 |     const r = await chamar(joana, "PATCH", `/api/consultas/${id}/cancelar`, { motivo: "teste" });
+    > 145 |     expect(r.status).toBe(422);
+          |                      ^
+      146 |   });
+      147 | });
+      148 |
+
+      at Object.toBe (tests/api/ciclo.test.js:145:22)
+
+FAIL tests/api/seguranca.test.js
+  ● Prontuário e propriedade da consulta (RN13, 3.1) › RN13 · médico que não é o da consulta NÃO pode registrar o prontuário (403)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 403
+    Received: 200
+
+      25 |     // Helena (outra médica) tenta gravar o prontuário na consulta do Ricardo:
+      26 |     const r = await chamar(helenaTok, "PUT", `/api/consultas/${id}/prontuario`, { diagnostico: "Alterado por outro médico" });
+    > 27 |     expect(r.status).toBe(403);
+         |                      ^
+      28 |   });
+      29 | });
+      30 |
+
+      at Object.toBe (tests/api/seguranca.test.js:27:22)
+
+  ● Injeção de operador no filtro de consultas (RNF02, 3.1) › RNF02 · paciente não consegue listar todas as consultas via operador $ne no filtro
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      37 |     const soDaAna = Array.isArray(r.body) && r.body.every(c => String(c.paciente?._id || c.paciente) === meu);
+      38 |     // Aceitável: 400/403, OU 200 só com as consultas da própria Ana.
+    > 39 |     expect(r.status === 400 || r.status === 403 || soDaAna).toBe(true);
+         |                                                             ^
+      40 |   });
+      41 | });
+      42 |
+
+      at Object.toBe (tests/api/seguranca.test.js:39:61)
+
+  ● Prontuário visível só aos perfis da matriz (3.1, RNF02) › 3.1 · secretária vê a consulta, mas NÃO o prontuário
+
+    expect(received).toBeUndefined()
+
+    Received: "Faringite viral"
+
+      47 |     const r = await chamar(joana, "GET", `/api/consultas/${realizada._id}`);
+      48 |     expect(r.status).toBe(200); // 3.1: a secretária vê todas as consultas...
+    > 49 |     expect(r.body.prontuario?.diagnostico).toBeUndefined(); // ...mas não o prontuário
+         |                                            ^
+      50 |   });
+      51 |
+      52 |   test("3.1 · admin vê o prontuário da consulta realizada", async () => {
+
+      at Object.toBeUndefined (tests/api/seguranca.test.js:49:44)
+
+FAIL tests/api/assistente.test.js
+  ● Assistente virtual (RN18) › RN18 · sinal de urgência em MAIÚSCULAS também orienta ligar 192
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "192"
+    Received string:    "Não posso avaliar sintomas, indicar diagnósticos ou medicamentos. Para isso, agende uma consulta com um de nossos médicos. Se os sintomas forem intensos ou piorarem, procure atendimento de urgência."
+
+      22 |   test("RN18 · sinal de urgência em MAIÚSCULAS também orienta ligar 192", async () => {
+      23 |     const t = await perguntar(ana, "SOCORRO ESTOU COM DOR NO PEITO");
+    > 24 |     expect(t).toContain("192");
+         |               ^
+      25 |   });
+      26 |
+      27 |   // Jeito mais comum de escrever: só a primeira letra maiúscula.
+
+      at Object.toContain (tests/api/assistente.test.js:24:15)
+
+  ● Assistente virtual (RN18) › RN18 · urgência escrita com a inicial maiúscula ('Dor no peito forte') também orienta ligar 192
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "192"
+    Received string:    "Não entendi. Posso ajudar com: próxima consulta, agendar, cancelar, médicos e especialidades, horários, documentos e convênios."
+
+      28 |   test("RN18 · urgência escrita com a inicial maiúscula ('Dor no peito forte') também orienta ligar 192", async () => {
+      29 |     const t = await perguntar(ana, "Dor no peito forte");
+    > 30 |     expect(t).toContain("192");
+         |               ^
+      31 |   });
+      32 |
+      33 |   test("RN18 · não sugere diagnóstico nem medicamento", async () => {
+
+      at Object.toContain (tests/api/assistente.test.js:30:15)
+
+  ● Assistente virtual (RN18) › RN18 · 'próxima consulta' retorna a mais próxima no tempo
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "Ricardo"
+    Received string:    "Sua próxima consulta é em 16/12/2026, 09:30, com Dra. Helena Costa (Clínica Geral). Status: agendada."
+
+      50 |     await chamar(joana, "POST", "/api/consultas", { pacienteId: ficha._id, medicoId: maisTarde.medicoId, inicio: maisTarde.inicio });
+      51 |     const t = await perguntar(token, "qual é a minha próxima consulta?");
+    > 52 |     expect(t).toContain(maisCedo.nome);
+         |               ^
+      53 |   });
+      54 | });
+      55 |
+
+      at Object.toContain (tests/api/assistente.test.js:52:15)
+
+FAIL tests/api/permissoes.test.js
+  ● Controle de acesso na listagem de consultas (RNF02, 3.1) › RNF02 · paciente NÃO pode listar consultas de outro paciente via ?pacienteId
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      68 |     const soDaAna = Array.isArray(r.body) && r.body.every(c => String(c.paciente?._id || c.paciente) === meuPacienteId);
+      69 |     // Aceitável: 403, OU 200 só com as consultas da própria Ana (lista vazia conta como OK).
+    > 70 |     expect(r.status === 403 || soDaAna).toBe(true);
+         |                                         ^
+      71 |   });
+      72 | });
+      73 |
+
+      at Object.toBe (tests/api/permissoes.test.js:70:41)
+
+FAIL tests/api/retorno.test.js
+  ● Retorno e cobrança (RN10) › RN10 · retorno após consulta anterior NÃO realizada deve ser recusado (422)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 422
+    Received: 201
+
+      47 |     const [slot] = await coletarSlots(joana, med.helena._id, AGENDAS.helena.dias, 1);
+      48 |     const r = await agendar({ pacienteId: p._id, medicoId: med.helena._id, inicio: slot, tipo: "RETORNO" });
+    > 49 |     expect(r.status).toBe(422);
+         |                      ^
+      50 |   });
+      51 | });
+      52 |
+
+      at Object.toBe (tests/api/retorno.test.js:49:22)
+
+  ● Tabela de decisão do retorno (RN10) › RN10 · retorno no 30º dia é aceito mesmo em horário mais tarde que o da consulta realizada (201)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 422
+
+      91 |     const p = await realizadaHaDias(29);
+      92 |     const r = await agendar({ pacienteId: p._id, medicoId: medA._id, inicio: instante(amanha().ymd, 10, 30), tipo: "RETORNO" });
+    > 93 |     expect(r.status).toBe(201);
+         |                      ^
+      94 |   });
+      95 | });
+      96 |
+
+      at Object.toBe (tests/api/retorno.test.js:93:22)
+
+FAIL tests/api/perfil.test.js
+  ● Meu perfil (RF14, RN03) › RN03 · troca para senha fraca deve ser recusada (400)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 204
+
+      27 |     const { token, senha } = await criarPacienteComConta(admin, joana);
+      28 |     const r = await chamar(token, "PUT", "/api/perfil/senha", { senhaAtual: senha, novaSenha: "123" });
+    > 29 |     expect(r.status).toBe(400);
+         |                      ^
+      30 |   });
+      31 | });
+      32 |
+
+      at Object.toBe (tests/api/perfil.test.js:29:22)
+
+  ● Valor da consulta do médico (3.1) › 3.1 · médico NÃO altera o próprio valor de consulta pelo Meu perfil
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 300
+    Received: 1
+
+      44 |
+      45 |     const medicosAtivos = (await chamar(joana, "GET", "/api/medicos")).body;
+    > 46 |     expect(medicosAtivos.find(m => m._id === criado.body._id).valorConsulta).toBe(300);
+         |                                                                              ^
+      47 |   });
+      48 | });
+      49 |
+
+      at Object.toBe (tests/api/perfil.test.js:46:78)
+
+FAIL tests/api/cancelamento.test.js (8.069 s)
+  ● Cancelamento (RN12) › RN12 · paciente NÃO pode cancelar a menos de 24 h do horário (422)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 422
+    Received: 200
+
+      43 |     expect(ag.status).toBe(201);
+      44 |     const r = await chamar(token, "PATCH", `/api/consultas/${ag.body._id}/cancelar`, { motivo: "tentativa" });
+    > 45 |     expect(r.status).toBe(422);
+         |                      ^
+      46 |   });
+      47 | });
+      48 |
+
+      at Object.toBe (tests/api/cancelamento.test.js:45:22)
+
+FAIL tests/api/pacientes.test.js
+  ● Ficha de paciente (RF03, RN05) › RN05 · CPF com dígitos verificadores inválidos é recusado (400)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 201
+
+      32 |   test("RN05 · CPF com dígitos verificadores inválidos é recusado (400)", async () => {
+      33 |     const r = await chamar(joana, "POST", "/api/pacientes", { nome: `CPF Ruim ${uid()}`, cpf: "111.111.111-11", dataNascimento: "1991-05-10" });
+    > 34 |     expect(r.status).toBe(400);
+         |                      ^
+      35 |   });
+      36 |
+      37 |   // RN05: "CPF ... único entre os pacientes".
+
+      at Object.toBe (tests/api/pacientes.test.js:34:22)
+
+  ● Ficha de paciente (RF03, RN05) › RN05 · CPF duplicado é recusado (409)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 409
+    Received: 201
+
+      41 |     expect(r1.status).toBe(201);
+      42 |     const r2 = await chamar(joana, "POST", "/api/pacientes", { nome: `Dup B ${uid()}`, cpf, dataNascimento: "1990-02-02" });
+    > 43 |     expect(r2.status).toBe(409);
+         |                       ^
+      44 |   });
+      45 |
+      46 |   // RN05: "data de nascimento obrigatória e não posterior a hoje".
+
+      at Object.toBe (tests/api/pacientes.test.js:43:23)
+
+  ● Ficha de paciente (RF03, RN05) › RN05 · data de nascimento no futuro é recusada (400)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 201
+
+      48 |     const futuro = new Date(Date.now() + 365 * 24 * 3600 * 1000).toISOString().slice(0, 10);
+      49 |     const r = await chamar(joana, "POST", "/api/pacientes", { nome: `Futuro ${uid()}`, cpf: cpfValidoUnico(), dataNascimento: futuro });
+    > 50 |     expect(r.status).toBe(400);
+         |                      ^
+      51 |   });
+      52 | });
+      53 |
+
+      at Object.toBe (tests/api/pacientes.test.js:50:22)
+
+  ● Busca de fichas (RF03: por nome ou CPF) › RF03 · recepção encontra o paciente pelo CPF com pontos e traço
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected value: "6b20655745c37c64c67808d8"
+    Received array: []
+
+      93 |       const r = await chamar(joana, "GET", `/api/pacientes?busca=${encodeURIComponent(formatar(ficha.cpf))}`);
+      94 |       expect(r.status).toBe(200);
+    > 95 |       expect(r.body.map(p => p._id)).toContain(ficha._id);
+         |                                      ^
+      96 |     },
+      97 |   );
+      98 | });
+
+      at toContain (tests/api/pacientes.test.js:95:38)
+
+  ● Busca de fichas (RF03: por nome ou CPF) › RF03 · recepção encontra o paciente pelo CPF só com os números
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected value: "6b20655745c37c64c67808d8"
+    Received array: []
+
+      93 |       const r = await chamar(joana, "GET", `/api/pacientes?busca=${encodeURIComponent(formatar(ficha.cpf))}`);
+      94 |       expect(r.status).toBe(200);
+    > 95 |       expect(r.body.map(p => p._id)).toContain(ficha._id);
+         |                                      ^
+      96 |     },
+      97 |   );
+      98 | });
+
+      at toContain (tests/api/pacientes.test.js:95:38)
+
+FAIL tests/api/usuarios.test.js
+  ● Contas de acesso (RF02, RN01-RN04) › 3.1 · secretária NÃO pode criar conta de acesso de paciente (403)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 403
+    Received: 201
+
+      60 |       nome: ficha.nome, email: `pac.${uid()}@email.dev`, senha: "Paciente@2026", perfil: "PACIENTE", pacienteId: ficha._id,
+      61 |     });
+    > 62 |     expect(r.status).toBe(403);
+         |                      ^
+      63 |   });
+      64 |
+      65 |   test("3.1 · paciente NÃO pode listar contas de acesso (403)", async () => {
+
+      at Object.toBe (tests/api/usuarios.test.js:62:22)
+
+FAIL tests/api/auth.test.js
+  ● Autenticação (RF01, RN02, RN04, RNF02) › RN04 · conta desativada NÃO consegue logar
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 401
+    Received: 200
+
+      34 |   test("RN04 · conta desativada NÃO consegue logar", async () => {
+      35 |     const r = await chamar(null, "POST", "/api/auth/login", { email: "pedro.santos@medagenda.dev", senha: "Secretaria@2026" });
+    > 36 |     expect(r.status).toBe(401);
+         |                      ^
+      37 |   });
+      38 |
+      39 |   test("RNF01 · rota protegida sem token retorna 401", async () => {
+
+      at Object.toBe (tests/api/auth.test.js:36:22)
+
+FAIL tests/api/httpstatus.test.js
+  ● Dado inválido responde 400, não 500 (RNF01) › RNF01 · motivo da consulta com tipo errado (número) retorna 400
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 500
+
+      47 |     const [slot] = await coletarSlots(joana, med.helena._id, AGENDAS.helena.dias, 1);
+      48 |     const r = await chamar(joana, "POST", "/api/consultas", { pacienteId: p._id, medicoId: med.helena._id, inicio: slot, motivo: 123 });
+    > 49 |     expect(r.status).toBe(400);
+         |                      ^
+      50 |   });
+      51 |
+      52 |   test("RNF01 · data do relatório enviada como lista retorna 400", async () => {
+
+      at Object.toBe (tests/api/httpstatus.test.js:49:22)
+
+  ● Dado inválido responde 400, não 500 (RNF01) › RNF01 · data do relatório enviada como lista retorna 400
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 500
+
+      52 |   test("RNF01 · data do relatório enviada como lista retorna 400", async () => {
+      53 |     const r = await chamar(admin, "GET", "/api/relatorios/consultas?inicio[]=2026-12-01&fim=2026-12-31");
+    > 54 |     expect(r.status).toBe(400);
+         |                      ^
+      55 |   });
+      56 | });
+      57 |
+
+      at Object.toBe (tests/api/httpstatus.test.js:54:22)
+
+PASS tests/api/pdf.test.js
+PASS tests/api/dashboard.test.js
+
+Test Suites: 15 failed, 2 passed, 17 total
+Tests:       42 failed, 103 passed, 145 total
+Snapshots:   0 total
+Time:        156.478 s, estimated 256 s
+Ran all test suites.
