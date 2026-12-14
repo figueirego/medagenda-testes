@@ -10,7 +10,8 @@ module.exports = defineConfig({
   retries: 0,
   timeout: 60_000,
   expect: { timeout: 10_000 },
-  reporter: [["list"], ["html", { outputFolder: "reports/playwright", open: "never" }]],
+  // Relatório na pasta reports/ da raiz (é ela que o CI publica como artefato).
+  reporter: [["list"], ["html", { outputFolder: require("path").join(__dirname, "../../reports/playwright"), open: "never" }]],
   use: {
     baseURL: "http://localhost:8080",
     actionTimeout: 15_000,

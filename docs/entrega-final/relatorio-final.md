@@ -80,8 +80,9 @@ fixa no código), para funcionar em qualquer dia da semana. A base da API é con
 `API_URL` (padrão `http://localhost:3000`), para rodar igual no CI e na máquina do professor.
 
 O pipeline está em `.github/workflows/ci.yml`: ele sobe o MedAgenda com Docker Compose, espera o
-`/api/saude` responder, roda a suíte a cada push e guarda os relatórios como artefatos. Como o código do
-sistema não é versionado aqui, o workflow baixa o `medagenda.zip` a partir do secret `MEDAGENDA_ZIP_URL`.
+`/api/saude` responder, restaura o seed, roda a suíte a cada push e guarda os relatórios como artefatos. O
+código do sistema fica na pasta `medagenda/` do repositório exatamente como o professor entregou, sem
+nenhuma alteração, só para o pipeline conseguir subir o sistema.
 
 ## 5. Resultados da execução
 

@@ -1,11 +1,9 @@
 name: Testes MedAgenda
 
-# Sobe o MedAgenda com Docker Compose e executa a suíte a cada push/PR,
-# guardando os relatórios como artefatos (plano, seção 9.4).
-#
-# O código do MedAgenda NÃO é versionado neste repositório (enunciado).
-# Para o pipeline rodar, defina o secret MEDAGENDA_ZIP_URL com a URL de um
-# medagenda.zip acessível ao runner (ex.: release privada ou storage do grupo).
+# Sobe o MedAgenda (pasta medagenda/, código do professor sem nenhuma alteração) com Docker Compose,
+# executa a suíte a cada push/PR e guarda os relatórios como artefatos (plano, seção 9.4).
+# Os passos de teste usam continue-on-error: as falhas da suíte reproduzem os defeitos documentados
+# em docs/resultados/defeitos.md, e o job precisa seguir até publicar todos os relatórios.
 
 on:
   push:
@@ -15,27 +13,21 @@ on:
 jobs:
   testes:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        # bash -eo pipefail: o "| tee" não esconde a falha dos testes.
+        shell: bash
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
+          cache: npm
 
       - name: Instalar dependências de teste
-        run: npm ci || npm install
-
-      - name: Obter o código do MedAgenda
-        env:
-          ZIP_URL: ${{ secrets.MEDAGENDA_ZIP_URL }}
-        run: |
-          if [ -z "$ZIP_URL" ]; then
-            echo "::error::Defina o secret MEDAGENDA_ZIP_URL com a URL do medagenda.zip."
-            exit 1
-          fi
-          curl -fsSL "$ZIP_URL" -o medagenda.zip
-          unzip -q medagenda.zip
-          test -f medagenda/docker-compose.yml
+        run: npm ci
 
       - name: Subir o sistema (Docker Compose)
         working-directory: medagenda
@@ -49,38 +41,42 @@ jobs:
           done
           echo "::error::API não respondeu a tempo"; docker compose -f medagenda/docker-compose.yml logs api; exit 1
 
+      - name: Restaurar dados (seed) antes da suíte
+        run: docker compose -f medagenda/docker-compose.yml exec -T api npm run seed
+
       - name: Testes de API (Jest + Supertest)
         continue-on-error: true
         run: |
           mkdir -p reports
           npx jest --config tests/api/jest.config.js --ci 2>&1 | tee reports/api-run.txt
 
+      - name: BDD (Cucumber)
+        continue-on-error: true
+        run: |
+          docker compose -f medagenda/docker-compose.yml exec -T api npm run seed
+          npx cucumber-js --format progress --format html:reports/bdd.html 2>&1 | tee reports/bdd-run.txt
+
       - name: Instalar navegadores do Playwright
         run: npx playwright install --with-deps chromium firefox
 
-      - name: Restaurar dados antes do E2E
-        run: docker compose -f medagenda/docker-compose.yml exec -T api npm run seed
-
       - name: Testes E2E (Playwright)
         continue-on-error: true
-        run: npx playwright test --config tests/e2e/playwright.config.js
+        run: |
+          docker compose -f medagenda/docker-compose.yml exec -T api npm run seed
+          npx playwright test --config tests/e2e/playwright.config.js 2>&1 | tee reports/e2e-run.txt
 
-      - name: Acessibilidade (axe)
+      - name: Acessibilidade (axe + teclado)
         continue-on-error: true
-        run: npx playwright test --config tests/a11y/playwright.config.js
+        run: |
+          docker compose -f medagenda/docker-compose.yml exec -T api npm run seed
+          npx playwright test --config tests/a11y/playwright.config.js 2>&1 | tee reports/a11y-run.txt
 
-      - name: BDD (Cucumber)
-        continue-on-error: true
-        run: npx cucumber-js
+      - name: Instalar o k6
+        uses: grafana/setup-k6-action@v1
 
       - name: Desempenho (k6)
         continue-on-error: true
-        uses: grafana/setup-k6-action@v1
-      - name: Rodar k6
-        continue-on-error: true
-        run: |
-          mkdir -p reports
-          k6 run --summary-export reports/k6-summary.json tests/carga/horarios.js 2>&1 | tee reports/k6-run.txt
+        run: k6 run --summary-export reports/k6-summary.json tests/carga/horarios.js 2>&1 | tee reports/k6-run.txt
 
       - name: Publicar relatórios
         if: always()
@@ -88,4 +84,4 @@ jobs:
         with:
           name: relatorios
           path: reports/
-          if-no-files-found: ignore
+          if-no-files-found: warn
