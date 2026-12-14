@@ -51,7 +51,9 @@ jobs:
 
       - name: Testes de API (Jest + Supertest)
         continue-on-error: true
-        run: npx jest --config tests/api/jest.config.js --ci --reporters=default
+        run: |
+          mkdir -p reports
+          npx jest --config tests/api/jest.config.js --ci 2>&1 | tee reports/api-run.txt
 
       - name: Instalar navegadores do Playwright
         run: npx playwright install --with-deps chromium firefox
@@ -76,14 +78,14 @@ jobs:
         uses: grafana/setup-k6-action@v1
       - name: Rodar k6
         continue-on-error: true
-        run: k6 run tests/carga/horarios.js
+        run: |
+          mkdir -p reports
+          k6 run --summary-export reports/k6-summary.json tests/carga/horarios.js 2>&1 | tee reports/k6-run.txt
 
       - name: Publicar relatórios
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: relatorios
-          path: |
-            reports/
-            playwright-report/
+          path: reports/
           if-no-files-found: ignore

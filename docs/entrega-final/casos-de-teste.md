@@ -184,7 +184,16 @@ divergiu da especificação (o caso revelou o defeito indicado). Caso automatiza
 | CT-087 | RNF04 | — | Navegação só por teclado na tela de login | campos e envio acessíveis | Passou | tests/a11y |
 | CT-088 | RNF05 | — | Interface em 1280 px e 390 px (Chrome/Firefox) | layout utilizável | Passou (15/15 E2E nas 3 configs) | tests/e2e |
 
-> Situação de CT‑080 a CT‑088 preenchida a partir dos relatórios reais de Playwright, axe e k6 (ver seção 5 do relatório final e `reports/`). E2E: 15/15. k6: RNF03 não atingido. axe: 1 violação crítica recorrente.
+> Situação de CT‑080 a CT‑088 preenchida a partir dos relatórios reais de Playwright, axe e k6 (ver seção 5 do relatório final e `docs/evidencias/`). E2E: 15/15. k6: RNF03 não atingido. axe: 1 violação crítica recorrente.
+
+### 2.16 Controle de acesso adicional e painéis (achados da revisão)
+
+| ID | Req. | Técnica | Título | Resultado esperado | Situação | Evidência |
+|---|---|---|---|---|---|---|
+| CT-089 | RN13 · 3.1 | Suposição de erro | Médico que não é o da consulta tenta gravar o prontuário | 403 | **Falhou → DEF‑30** | tests/api/seguranca |
+| CT-090 | RNF02 · 3.1 | Suposição de erro | Paciente lista todas as consultas via operador `?pacienteId[$ne]=` | 403/400 ou só as próprias | **Falhou → DEF‑31** | tests/api/seguranca |
+| CT-091 | RF10 | Partição | Painel inicial de cada perfil (admin, secretária, médico, paciente) | 200 com dados do perfil | Passou (4/4) | tests/api/dashboard |
+| CT-092 | RNF07 | — | Erro de validação traz mensagem em português no campo `erro` | 400 com mensagem clara | Passou | tests/api/dashboard |
 
 ## 3. Cenários BDD (Gherkin em português)
 
@@ -233,7 +242,7 @@ Cada requisito é verificado por ao menos um caso. "Defeito" indica que o caso r
 | RF07 Confirmar/falta/cancelar | CT-037, CT-045..CT-047, CT-080, CT-081 | Defeito RN12 |
 | RF08 Atendimento/prontuário | CT-036, CT-042..CT-044, CT-082 | Defeito RN13 |
 | RF09 PDFs | CT-066..CT-069, CT-082 | OK |
-| RF10 Painéis | E2E (login por perfil) | ver E2E |
+| RF10 Painéis | CT-091 | OK (4 perfis) |
 | RF11 Notificações | CT-060, CT-061 | Defeito RN15 |
 | RF12 Lembretes 24 h | sessão/observação (DEF relacionado RN15) | ver relatório |
 | RF13 Assistente | CT-062..CT-065 | Defeitos RN18 |
@@ -251,7 +260,7 @@ Cada requisito é verificado por ao menos um caso. "Defeito" indica que o caso r
 | RN10 Retorno gratuito | CT-033..CT-035 | Defeito DEF‑05 |
 | RN11 Ciclo da consulta | CT-036..CT-041 | Defeitos DEF‑08/16 |
 | RN12 Cancelamento paciente | CT-046, CT-047 | Defeito DEF‑10 |
-| RN13 Prontuário/atestado | CT-042..CT-044 | Defeito DEF‑23 |
+| RN13 Prontuário/atestado | CT-042..CT-044, CT-089 | Defeitos DEF‑23, DEF‑30 |
 | RN14 Documentos | CT-066..CT-070 | OK |
 | RN15 Notificações | CT-061 | Defeito DEF‑19 |
 | RN16 Relatório de consultas | CT-056, CT-057 | Defeitos DEF‑11/17 |
@@ -259,10 +268,10 @@ Cada requisito é verificado por ao menos um caso. "Defeito" indica que o caso r
 | RN18 Assistente | CT-062..CT-065 | Defeitos DEF‑03/18 |
 | RN19 Datas/fuso | CT-066, CT-071 | Defeito DEF‑24 (e nit DEF‑26) |
 | RNF01 Status HTTP | CT-004, CT-005, CT-007, CT-075..CT-079 | OK |
-| RNF02 Segurança/LGPD | CT-002, CT-055 | Defeito DEF‑01 |
-| RNF03 Desempenho | CT-085 | ver k6 |
-| RNF04 Acessibilidade | CT-086, CT-087 | ver axe |
-| RNF05 Compatibilidade | CT-088 | ver E2E (1280/390) |
+| RNF02 Segurança/LGPD | CT-002, CT-055, CT-090 | Defeitos DEF‑01, DEF‑31 |
+| RNF03 Desempenho | CT-085 | Defeito DEF‑29 |
+| RNF04 Acessibilidade | CT-086, CT-087 | Defeito DEF‑28 |
+| RNF05 Compatibilidade | CT-088 | OK (1280/390, Chrome/Firefox) |
 | RNF06 Confiabilidade | CT-032 | Defeito DEF‑07 |
-| RNF07 Mensagens de erro | mensagens em pt observadas em CT-004..CT-078 | OK |
-| 3.1 Matriz de permissões | CT-015, CT-016, CT-023, CT-024, CT-048..CT-055, CT-070 | Defeitos DEF‑01/13 |
+| RNF07 Mensagens de erro | CT-092 | OK |
+| 3.1 Matriz de permissões | CT-015, CT-016, CT-023, CT-024, CT-048..CT-055, CT-070, CT-089, CT-090 | Defeitos DEF‑01/13/30/31 |

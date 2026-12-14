@@ -6,9 +6,10 @@ Ambiente: macOS (Apple Silicon) + Docker Desktop; API em `http://localhost:3001`
 (não versionados, conforme `.gitignore`).
 
 ## API — Jest + Supertest
-- **78 casos · 55 passaram · 23 falharam.** Cada falha = um defeito (DEF‑01 a DEF‑23 em `defeitos.md`).
-- Requisitos com defeito: RN03, RN04, RN05 (×3), RN07 (×2), RN08, RN09, RN10, RN11 (×2), RN12, RN13, RN15,
-  RN16 (×2), RN17, RN18 (×2), RNF02, RNF06 e a matriz 3.1.
+- **85 casos · 60 passaram · 25 falharam.** Cada falha = um defeito (DEF‑01 a DEF‑23 mais DEF‑30 e DEF‑31 em
+  `defeitos.md`). Log em `docs/evidencias/api-run.txt`.
+- Requisitos com defeito: RN03, RN04, RN05 (×3), RN07 (×2), RN08, RN09, RN10, RN11 (×2), RN12, RN13 (×2),
+  RN15, RN16 (×2), RN17, RN18 (×2), RNF02 (×2), RNF06 e a matriz 3.1.
 
 ## E2E — Playwright (Page Objects)
 - **5 fluxos × 3 configurações (Chrome 1280, mobile 390, Firefox 1280) = 15/15 passaram.**
@@ -33,5 +34,6 @@ Ambiente: macOS (Apple Silicon) + Docker Desktop; API em `http://localhost:3001`
 - Navegação só por teclado na tela de login: **funciona** (Tab e Enter).
 
 ## Consolidado
-- 29 defeitos documentados (2 críticos, ~11 altos, demais médios/baixos).
+- 31 defeitos documentados (4 críticos, ~11 altos, demais médios/baixos). Inclui DEF‑30 (prontuário gravado
+  por médico de outra consulta) e DEF‑31 (injeção de operador no filtro que vaza PII de todos os pacientes).
 - Critério de saída para liberação (nenhum crítico/alto em aberto) **não atendido** → parecer: **não liberar**.

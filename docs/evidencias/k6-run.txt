@@ -1,0 +1,183 @@
+Unable to find image 'grafana/k6:latest' locally
+latest: Pulling from grafana/k6
+44136fa355b3: Already exists
+4f4fb700ef54: Pulling fs layer
+258e94c8ecd4: Pulling fs layer
+c354838471bf: Pulling fs layer
+4f4fb700ef54: Already exists
+4f4fb700ef54: Pull complete
+419f8f051a59: Download complete
+c354838471bf: Download complete
+c354838471bf: Pull complete
+258e94c8ecd4: Download complete
+258e94c8ecd4: Pull complete
+Digest: sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e
+Status: Downloaded newer image for grafana/k6:latest
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: -
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 50 max VUs, 1m0s max duration (incl. graceful stop):
+              * carga: 50 looping VUs for 30s (gracefulStop: 30s)
+
+
+Run     [ 100% ] setup()
+carga   [   0% ]
+
+running (0m01.5s), 50/50 VUs, 0 complete and 0 interrupted iterations
+carga   [   2% ] 50 VUs  00.6s/30s
+
+running (0m02.5s), 50/50 VUs, 4 complete and 0 interrupted iterations
+carga   [   5% ] 50 VUs  01.6s/30s
+
+running (0m03.5s), 50/50 VUs, 12 complete and 0 interrupted iterations
+carga   [   9% ] 50 VUs  02.6s/30s
+
+running (0m04.6s), 50/50 VUs, 19 complete and 0 interrupted iterations
+carga   [  12% ] 50 VUs  03.6s/30s
+
+running (0m05.5s), 50/50 VUs, 23 complete and 0 interrupted iterations
+carga   [  15% ] 50 VUs  04.6s/30s
+
+running (0m06.5s), 50/50 VUs, 26 complete and 0 interrupted iterations
+carga   [  19% ] 50 VUs  05.6s/30s
+
+running (0m07.6s), 50/50 VUs, 30 complete and 0 interrupted iterations
+carga   [  22% ] 50 VUs  06.6s/30s
+
+running (0m08.5s), 50/50 VUs, 36 complete and 0 interrupted iterations
+carga   [  25% ] 50 VUs  07.6s/30s
+
+running (0m09.5s), 50/50 VUs, 41 complete and 0 interrupted iterations
+carga   [  29% ] 50 VUs  08.6s/30s
+
+running (0m10.6s), 50/50 VUs, 44 complete and 0 interrupted iterations
+carga   [  32% ] 50 VUs  09.6s/30s
+
+running (0m11.7s), 50/50 VUs, 46 complete and 0 interrupted iterations
+carga   [  36% ] 50 VUs  10.7s/30s
+
+running (0m12.5s), 50/50 VUs, 50 complete and 0 interrupted iterations
+carga   [  39% ] 50 VUs  11.6s/30s
+
+running (0m13.5s), 50/50 VUs, 58 complete and 0 interrupted iterations
+carga   [  42% ] 50 VUs  12.6s/30s
+
+running (0m14.5s), 50/50 VUs, 66 complete and 0 interrupted iterations
+carga   [  45% ] 50 VUs  13.6s/30s
+
+running (0m15.4s), 50/50 VUs, 72 complete and 0 interrupted iterations
+carga   [  49% ] 50 VUs  14.6s/30s
+
+running (0m16.4s), 50/50 VUs, 75 complete and 0 interrupted iterations
+carga   [  52% ] 50 VUs  15.6s/30s
+
+running (0m17.4s), 50/50 VUs, 76 complete and 0 interrupted iterations
+carga   [  55% ] 50 VUs  16.6s/30s
+
+running (0m18.4s), 50/50 VUs, 78 complete and 0 interrupted iterations
+carga   [  59% ] 50 VUs  17.6s/30s
+
+running (0m19.4s), 50/50 VUs, 82 complete and 0 interrupted iterations
+carga   [  62% ] 50 VUs  18.6s/30s
+
+running (0m20.4s), 50/50 VUs, 84 complete and 0 interrupted iterations
+carga   [  65% ] 50 VUs  19.6s/30s
+
+running (0m21.4s), 50/50 VUs, 85 complete and 0 interrupted iterations
+carga   [  69% ] 50 VUs  20.6s/30s
+
+running (0m22.4s), 50/50 VUs, 89 complete and 0 interrupted iterations
+carga   [  72% ] 50 VUs  21.6s/30s
+
+running (0m23.4s), 50/50 VUs, 106 complete and 0 interrupted iterations
+carga   [  75% ] 50 VUs  22.6s/30s
+
+running (0m24.4s), 50/50 VUs, 117 complete and 0 interrupted iterations
+carga   [  79% ] 50 VUs  23.7s/30s
+
+running (0m25.4s), 50/50 VUs, 124 complete and 0 interrupted iterations
+carga   [  82% ] 50 VUs  24.6s/30s
+
+running (0m26.4s), 50/50 VUs, 131 complete and 0 interrupted iterations
+carga   [  85% ] 50 VUs  25.6s/30s
+
+running (0m27.4s), 50/50 VUs, 142 complete and 0 interrupted iterations
+carga   [  89% ] 50 VUs  26.6s/30s
+
+running (0m28.4s), 50/50 VUs, 152 complete and 0 interrupted iterations
+carga   [  92% ] 50 VUs  27.6s/30s
+
+running (0m29.4s), 50/50 VUs, 154 complete and 0 interrupted iterations
+carga   [  95% ] 50 VUs  28.6s/30s
+
+running (0m30.4s), 50/50 VUs, 159 complete and 0 interrupted iterations
+carga   [  99% ] 50 VUs  29.6s/30s
+
+running (0m31.4s), 48/50 VUs, 167 complete and 0 interrupted iterations
+carga ↓ [ 100% ] 50 VUs  30s
+
+running (0m32.4s), 35/50 VUs, 180 complete and 0 interrupted iterations
+carga ↓ [ 100% ] 50 VUs  30s
+
+running (0m33.4s), 28/50 VUs, 187 complete and 0 interrupted iterations
+carga ↓ [ 100% ] 50 VUs  30s
+
+running (0m34.4s), 24/50 VUs, 191 complete and 0 interrupted iterations
+carga ↓ [ 100% ] 50 VUs  30s
+
+running (0m35.4s), 13/50 VUs, 202 complete and 0 interrupted iterations
+carga ↓ [ 100% ] 50 VUs  30s
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration
+    ✗ 'p(95)<800' p(95)=8.51s
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 430     12.044703/s
+    checks_succeeded...: 100.00% 430 out of 430
+    checks_failed......: 0.00%   0 out of 430
+
+    ✓ horários livres respondeu 200
+    ✓ agenda do dia respondeu 200
+
+    HTTP
+    http_req_duration..............: avg=3.74s min=184.17ms med=3s    max=24.69s p(90)=6.81s  p(95)=8.51s 
+      { expected_response:true }...: avg=3.74s min=184.17ms med=3s    max=24.69s p(90)=6.81s  p(95)=8.51s 
+    http_req_failed................: 0.00%  0 out of 432
+    http_reqs......................: 432    12.100725/s
+
+    EXECUTION
+    iteration_duration.............: avg=7.69s min=795.17ms med=6.44s max=28.64s p(90)=12.95s p(95)=22.48s
+    iterations.....................: 215    6.022352/s
+    vus............................: 13     min=0        max=50
+    vus_max........................: 50     min=50       max=50
+
+    NETWORK
+    data_received..................: 1.2 MB 34 kB/s
+    data_sent......................: 172 kB 4.8 kB/s
+
+
+
+
+running (0m35.7s), 00/50 VUs, 215 complete and 0 interrupted iterations
+carga ✓ [ 100% ] 50 VUs  30s
+time="2026-12-14T18:15:59Z" level=error msg="thresholds on metrics 'http_req_duration' have been crossed"

@@ -17,15 +17,16 @@ códigos HTTP, segurança e LGPD, desempenho e acessibilidade.
 
 Resumo dos números:
 
-- API (Jest + Supertest): 78 casos executados, 55 passaram e 23 falharam.
+- API (Jest + Supertest): 85 casos; na rodada de evidência salva, 62 passaram e 23 falharam (ver a nota na
+  seção 5.1 sobre duas verificações sensíveis a horário/concorrência).
 - E2E (Playwright): 5 fluxos em 3 configurações (Chrome 1280 px, 390 px e Firefox 1280 px), 15 de 15 passaram.
 - BDD (Cucumber): 4 cenários, 1 passou e 3 reproduzem defeitos (RN08, RN09 e RN12).
 - Desempenho (k6): 0% de erros, mas p95 de cerca de 8,5 s (a meta é menos de 800 ms), então o RNF03 não foi
   atingido no nosso ambiente de teste.
 - Acessibilidade (axe): uma violação crítica que se repete (o sino sem nome acessível); a tela de login não
   teve violações.
-- 29 defeitos no total: 23 pela automação de API, 2 nos não funcionais e 4 por verificação manual.
-- Sendo 2 críticos e cerca de 11 altos; o resto é médio ou baixo.
+- 31 defeitos no total: 25 pela automação de API, 2 nos não funcionais e 4 por verificação manual.
+- Sendo 4 críticos e cerca de 11 altos; o resto é médio ou baixo.
 
 Parecer, em uma frase: **não recomendamos liberar o MedAgenda** para uso com pacientes reais nesta versão. Há
 defeitos críticos de segurança e privacidade, e defeitos altos em regras centrais de agenda, cobrança e ciclo
@@ -59,7 +60,7 @@ abordagem que aplicamos de fato foi:
 
 ## 3. Casos de teste e matriz de rastreabilidade
 
-Estão em `docs/entrega-final/casos-de-teste.md`: são 88 casos (CT-001 a CT-088) cobrindo RN01 a RN19, a matriz
+Estão em `docs/entrega-final/casos-de-teste.md`: são 92 casos (CT-001 a CT-092) cobrindo RN01 a RN19, a matriz
 de permissões 3.1 e os RNF. O documento traz as técnicas obrigatórias, os cenários BDD, as duas sessões
 exploratórias e a matriz de rastreabilidade, que liga cada requisito aos casos que o verificam.
 
@@ -86,9 +87,15 @@ sistema não é versionado aqui, o workflow baixa o `medagenda.zip` a partir do 
 
 ### 5.1 API (Jest + Supertest)
 
-78 casos, 55 passaram e 23 falharam. As 23 falhas são 23 defeitos (DEF-01 a DEF-23). O relatório bruto fica em
-`reports/api-run.txt`. Os requisitos com defeito foram: RN03, RN04, RN05 (3), RN07 (2), RN08, RN09, RN10,
-RN11 (2), RN12, RN13, RN15, RN16 (2), RN17, RN18 (2), RNF02, RNF06 e a matriz 3.1.
+A suíte tem 85 casos. Na rodada de evidência salva (`docs/evidencias/api-run.txt`), 62 passaram e 23
+falharam. Cada falha corresponde a um defeito. Ao todo, 25 casos de API apontam defeito (DEF-01 a DEF-23 mais
+DEF-30 e DEF-31, os dois achados na revisão interna). Duas dessas verificações dependem do contexto e podem
+não disparar fora dele: a de RN08 precisa de um horário livre a menos de 2 h (só existe em horário comercial)
+e a de RNF06 depende de uma corrida entre dois pedidos simultâneos. Nesta rodada (à noite) elas não
+dispararam, por isso 23 e não 25. Os dois defeitos (DEF-09 e DEF-07) estão confirmados mesmo assim: pela
+causa-raiz no código, pelo catálogo e, no caso de RN08, também pelo cenário BDD. Os requisitos com defeito
+foram: RN03, RN04, RN05 (3), RN07 (2), RN08, RN09, RN10, RN11 (2), RN12, RN13 (2), RN15, RN16 (2), RN17,
+RN18 (2), RNF02 (2), RNF06 e a matriz 3.1.
 
 ### 5.2 Interface (E2E) e compatibilidade (Playwright)
 
@@ -122,7 +129,7 @@ Conclusão: o RNF03 não foi atendido no nosso ambiente. Vale uma ressalva impor
 no macOS, com um salto de rede a mais (`host.docker.internal`), então recomendamos rodar de novo no
 ambiente-alvo ou no CI (Linux) antes de cravar que o gargalo é da aplicação. Mesmo assim, como as coleções
 mais acessadas não têm índice e os horários livres são calculados em memória a cada requisição, achamos que
-tem problema na aplicação também. O relatório fica em `reports/k6-run.txt`.
+tem problema na aplicação também. O relatório fica em `docs/evidencias/k6-run.txt`.
 
 ### 5.4 Acessibilidade (axe + teclado, RNF04)
 
@@ -141,16 +148,32 @@ porque o botão só ganha um nome acessível quando aparece o contador de não l
 na tela de login funcionou (o Tab passa por E-mail, Senha e Entrar, e o Enter envia). O relatório fica em
 `reports/a11y`.
 
+### 5.5 Resultados por perfil
+
+Testamos cada funcionalidade com os quatro perfis, pela API (matriz de permissões) e pela interface (fluxos
+E2E). Nenhum caso ficou bloqueado (0 bloqueados): o ambiente subiu e o login dos quatro perfis funcionou, que
+são os critérios de entrada do plano. Resumo por perfil:
+
+| Perfil | O que passou | Principais defeitos ligados ao perfil |
+|---|---|---|
+| Administrador | cria contas, vê relatórios e painel | DEF-04 e DEF-11 (relatórios), DEF-02 (login de desativado vale para todos) |
+| Secretária | agenda e confirma, cadastra paciente, painel | DEF-13 (cria conta de acesso, que é só do admin), DEF-06 e DEF-07 (agenda) |
+| Médico | atende, registra prontuário, emite PDF, painel | DEF-16 (inicia em outro dia), DEF-30 (grava prontuário de consulta de outro médico) |
+| Paciente | agenda e cancela as próprias, usa assistente, painel | DEF-01 e DEF-31 (vê dados de outros pacientes), DEF-09 e DEF-10 (prazos), DEF-18 (assistente) |
+
 ## 6. Defeitos encontrados
 
-A tabela completa, com os 29 defeitos, severidade, prioridade, causa-raiz e caso, está em
-`docs/resultados/defeitos.md`. Cada defeito virou uma issue no repositório, no modelo da seção 7.2 do
-enunciado (DEF-NN corresponde à issue #NN). Os principais:
+A tabela completa, com os 31 defeitos, severidade, prioridade, causa-raiz e caso, está em
+`docs/resultados/defeitos.md`. Os relatórios completos no modelo 7.2 estão em `docs/resultados/` (críticos e
+altos em `issues-criticas-altas.md`, médios e baixos em `issues-medias-baixas.md`) e cada defeito virou uma
+issue no repositório (DEF-NN corresponde à issue #NN). Os principais:
 
 | ID | Req. | Defeito | Severidade |
 |---|---|---|---|
 | DEF-01 | RNF02 e 3.1 | Paciente acessa consultas e dados (nome, CPF) de outro paciente via `?pacienteId` | Crítica |
 | DEF-02 | RN04 | Conta desativada faz login e recebe token | Crítica |
+| DEF-30 | RN13 e 3.1 | Médico grava o prontuário de uma consulta de outro médico | Crítica |
+| DEF-31 | RNF02 e 3.1 | Injeção de operador no filtro (`?pacienteId[$ne]=`) vaza a PII de todos os pacientes | Crítica |
 | DEF-03 | RN18 | Urgência em maiúsculas não encaminha ao SAMU | Alta |
 | DEF-04 | RN17 | Receita do financeiro soma consultas não realizadas | Alta |
 | DEF-05 | RN10 | Retorno gratuito sem consulta realizada anterior | Alta |
@@ -168,10 +191,14 @@ enunciado (DEF-NN corresponde à issue #NN). Os principais:
 
 ## 7. Testes não funcionais: desempenho, acessibilidade, segurança e privacidade
 
-Segurança e privacidade (RNF02 e LGPD): o defeito crítico DEF-01 expõe dados sensíveis (nome, CPF e histórico
-de consultas) de qualquer paciente para outro paciente logado, porque a listagem de consultas não confere de
-quem é o dado. Do lado bom, as senhas são guardadas como hash e não voltam na resposta do login, e o token
-expira em 8 h. O DEF-02 deixa uma conta desativada continuar acessando o sistema.
+Segurança e privacidade (RNF02 e LGPD): foram os problemas mais graves. O DEF-01 expõe dados sensíveis (nome,
+CPF e histórico) de um paciente para outro, e o DEF-31 é pior, porque com `?pacienteId[$ne]=...` um paciente
+lista todas as consultas e a PII de todos os pacientes de uma vez. O DEF-30 deixa um médico gravar o
+prontuário de uma consulta de outro médico, e o DEF-02 deixa uma conta desativada continuar entrando. Do lado
+bom, as senhas são guardadas como hash e não voltam na resposta do login, e o token expira em 8 h. Ainda como
+observação (parte fora do escopo de infra do plano): a sessão não é revalidada quando a conta é desativada
+(vale até o token expirar), não há rate-limit no login, o `JWT_SECRET` tem um fallback fraco no código e o
+CORS está liberado para qualquer origem.
 
 Desempenho (RNF03): não foi atingido no nosso ambiente (p95 de cerca de 8,5 s para a meta de 800 ms, com 0%
 de erros). É o DEF-29, que precisa ser reconfirmado no ambiente-alvo. Ver a seção 5.3.
@@ -187,12 +214,12 @@ teclado funcionou. Ver a seção 5.4.
 Justificativa, com base nos critérios de saída do plano (9.5), nos riscos para o paciente e na severidade dos
 defeitos em aberto:
 
-1. O critério de liberação não foi atendido. O plano pede nenhum defeito crítico ou alto em aberto, e temos 2
+1. O critério de liberação não foi atendido. O plano pede nenhum defeito crítico ou alto em aberto, e temos 4
    críticos e cerca de 11 altos. Como o enunciado proíbe mexer no código, nenhum foi corrigido.
-2. Privacidade (LGPD): o DEF-01 vaza dados pessoais e de saúde entre pacientes. É um risco legal e ético
-   grave, sem contorno do lado da aplicação.
-3. Controle de acesso: o DEF-02 (conta desativada entra) e o DEF-13 (secretária cria contas) furam as
-   permissões previstas.
+2. Privacidade (LGPD): o DEF-01 e, pior, o DEF-31 vazam dados pessoais e de saúde entre pacientes (o DEF-31
+   despeja a base inteira). É um risco legal e ético grave, sem contorno do lado da aplicação.
+3. Controle de acesso: o DEF-02 (conta desativada entra), o DEF-13 (secretária cria contas) e o DEF-30
+   (médico grava prontuário de consulta de outro médico) furam as permissões previstas.
 4. Dinheiro: o DEF-04 (receita contando consultas não realizadas) e o DEF-05 (retorno gratuito indevido)
    atrapalham o faturamento da clínica.
 5. Segurança clínica: o DEF-03 não manda ligar para o SAMU quando a mensagem de urgência vem em maiúsculas.

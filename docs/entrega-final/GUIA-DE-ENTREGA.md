@@ -35,10 +35,10 @@ link." Então:
 
 ## C. Repositório (já preparado neste worktree)
 
-O repositório ganhou: a suíte automatizada (`tests/api`, `tests/e2e`, `tests/bdd`, `tests/carga`, `tests/a11y`),
-o pipeline (`.github/workflows/ci.yml`), os documentos (`docs/entrega-final/`) e o catálogo de defeitos
-(`docs/resultados/defeitos.md`). Falta **dar push** (ver instruções no fim da conversa) e **abrir as issues**
-de defeito (seção F).
+O repositório tem a suíte automatizada (`tests/api`, `tests/e2e`, `tests/bdd`, `tests/carga`, `tests/a11y`),
+o pipeline (`.github/workflows/ci.yml`), os documentos (`docs/entrega-final/`), o catálogo de defeitos
+(`docs/resultados/defeitos.md`) e as evidências de execução (`docs/evidencias/`). Os 31 defeitos estão
+abertos como issues (#1 a #31), com labels de severidade, prioridade e requisito.
 
 ## D. Liberar acesso e enviar no Canvas
 
@@ -62,8 +62,8 @@ de defeito (seção F).
 
 ## F. Issues de defeito (abrir no GitHub, modelo da seção 7.2)
 
-Abrir uma issue por defeito confirmado (ao menos os críticos e altos), com: título (o quê + onde), requisito
-violado, severidade/prioridade, ambiente (versão, via API/interface, perfil), pré‑condições, passos para
-reproduzir, resultado esperado e obtido, frequência e evidência. A tabela de `docs/resultados/defeitos.md` já
-traz todos os campos resumidos; posso gerar os textos prontos das issues (ou criá‑las via `gh`) quando você
-autorizar o push.
+Os 31 defeitos já estão abertos como issues (#1 a #31) no modelo da seção 7.2, cada uma com requisito
+violado, severidade/prioridade, ambiente, pré‑condições, passos, resultado esperado e obtido, frequência e
+evidência. Os textos completos também estão em `docs/resultados/issues-criticas-altas.md` (DEF‑01..13 e os
+críticos novos) e `docs/resultados/issues-medias-baixas.md` (DEF‑14..29). Filtro rápido no GitHub, por
+exemplo: `label:"severidade: crítica"` para os críticos.

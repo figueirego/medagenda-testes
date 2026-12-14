@@ -11,3 +11,6 @@ coverage/
 
 # índice local do CodeGraph (não versionar)
 .codegraph/
+
+# documento final gerado (vai para o Canvas, não para o git)
+docs/entrega-final/MedAgenda-Entrega-Final.docx

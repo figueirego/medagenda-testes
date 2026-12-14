@@ -6,9 +6,9 @@ mais verificações manuais. Cada defeito aponta a regra violada, a causa‑raiz
 
 Critérios de severidade/prioridade: seção 9.8 do plano.
 
-> **Issues:** todos os 29 defeitos estão registrados como issues neste repositório (modelo da seção 7.2),
-> com o número da issue igual ao número do DEF: **DEF‑01→#1 … DEF‑29→#29**. As críticas e altas são as
-> issues #1 a #13; as médias e baixas, #14 a #29.
+> **Issues:** todos os 31 defeitos estão registrados como issues neste repositório (modelo da seção 7.2),
+> com o número da issue igual ao número do DEF: **DEF‑01→#1 … DEF‑31→#31**. Os relatórios completos dos
+> críticos e altos também estão em `issues-criticas-altas.md`; os médios/baixos em `issues-medias-baixas.md`.
 
 | ID | Req. | Título | Sev. | Prio. | Causa‑raiz (api/src) | Teste |
 |---|---|---|---|---|---|---|
@@ -52,14 +52,25 @@ Critérios de severidade/prioridade: seção 9.8 do plano.
 | DEF-28 | RNF04 | Sino de notificações sem nome acessível (`button-name`) — telas de agendamento, notificações e assistente | Média | Média | `web/src/Layout.jsx` (`<button className="sino">` só com `<svg>`, sem `aria-label`; nome acessível só existe quando há badge de não lidas) | axe-core (@axe-core/playwright), WCAG 2.1 AA; violação crítica do axe em 3 telas (login = 0) |
 | DEF-29 | RNF03 | Desempenho abaixo da meta: p95 ≈ 8,5 s com 50 usuários (meta < 800 ms) | Média | Média | consultas sem índice nas coleções mais acessadas; `routes/consultas.js` e `services/agenda.js` | k6, 50 VUs/30 s (erros 0%, mas p95 estourou). **Caveat:** medido em Docker Desktop no Mac com hop extra via `host.docker.internal`; reconfirmar no ambiente‑alvo/CI antes de concluir |
 
+## Defeitos de controle de acesso achados na revisão (DEF-30, DEF-31)
+
+Confirmados ao vivo na auditoria interna e reproduzidos em `tests/api/seguranca.test.js`.
+
+| ID | Req. | Título | Sev. | Prio. | Causa‑raiz (api/src) | Teste |
+|---|---|---|---|---|---|---|
+| DEF-30 | RN13 · 3.1 | Médico que não é o da consulta consegue gravar o prontuário (diagnóstico, prescrição, atestado) de uma consulta em atendimento de outro médico | Crítica | Alta | `routes/consultas.js:162-179` (o `PUT .../prontuario` só valida `permitir("MEDICO")`; não chama `ehMedicoDa`, ao contrário de `/iniciar` e `/finalizar`) | seguranca · RN13 cross-médico |
+| DEF-31 | RNF02 · 3.1 | Injeção de operador no filtro: `GET /consultas?pacienteId[$ne]=...` faz um paciente listar todas as consultas e a PII de todos os pacientes | Crítica | Alta | `routes/consultas.js:37-46` (query atribuída crua ao filtro; o override do paciente só vale quando não há `pacienteId`) | seguranca · $ne |
+
+Observações de segurança de menor confiança (parte fora do escopo de infra do plano, registradas para completude): a sessão não revalida `ativo` após desativar a conta (estende DEF‑02, token vale 8 h); não há rate‑limit no `/auth/login`; `JWT_SECRET` tem fallback fraco (`config.js:4`); CORS liberado a qualquer origem (`app.js:6`).
+
 ## Resumo
 
-- **29 defeitos** no total.
-- **Confirmados pela automação de API (tests/api):** 23 (DEF‑01 a DEF‑23).
+- **31 defeitos** no total.
+- **Confirmados pela automação de API (tests/api):** 25 (DEF‑01 a DEF‑23 + DEF‑30 e DEF‑31).
 - **Não funcionais (axe/k6):** DEF‑28 (acessibilidade) e DEF‑29 (desempenho).
 - **Verificação manual complementar:** DEF‑24 a DEF‑27.
 - **Reproduzidos também em BDD (Cucumber):** DEF‑09 (RN08), DEF‑14 (RN09) e DEF‑10 (RN12).
-- **Críticos:** DEF‑01 (vazamento de PII/prontuário por IDOR) e DEF‑02 (login de conta desativada).
+- **Críticos (4):** DEF‑01 (PII de outro paciente por IDOR), DEF‑02 (login de conta desativada), DEF‑30 (prontuário gravado por médico de outra consulta) e DEF‑31 (injeção de operador que vaza PII de todos os pacientes).
 - **Impacto financeiro:** DEF‑04 (receita inflada) e DEF‑05 (retorno gratuito indevido).
 - **Impacto clínico/segurança:** DEF‑03 (urgência não encaminhada ao SAMU).
 - Os 5 fluxos E2E (paciente, recepção, médico, admin, relatório) passaram em Chrome e Firefox (1280 px) e em 390 px — as funcionalidades principais operam pela interface; os defeitos acima estão nas regras de negócio, no controle de acesso e nos não funcionais.
