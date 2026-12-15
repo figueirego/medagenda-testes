@@ -51,7 +51,7 @@ consulta) e calcula as datas no fuso de Brasília na hora de rodar. Quando o cas
 | CT-009 | RN05 | Partição | Cadastro de paciente válido | 201 | Igual ao esperado | Passou | tests/api/pacientes |
 | CT-010 | RN05 | Valor limite | Nome com menos de 3 caracteres | 400 | Igual ao esperado | Passou | tests/api/pacientes |
 | CT-011 | RN05 | Partição | Telefone fora do formato | 400 | Igual ao esperado | Passou | tests/api/pacientes |
-| CT-012 | RN05 | Partição | CPF com dígitos verificadores inválidos | 400 (recusado) | 201 | **Falhou → DEF‑20** | tests/api/pacientes |
+| CT-012 | RN05 | Partição | CPF inválido (111.111.111-11, todos os dígitos iguais) | 400 (recusado) | 201 | **Falhou → DEF‑20** | tests/api/pacientes |
 | CT-013 | RN05 | — | CPF duplicado entre pacientes | 409 (recusado) | 201 | **Falhou → DEF‑21** | tests/api/pacientes |
 | CT-014 | RN05 | Valor limite | Data de nascimento no futuro | 400 (recusado) | 201 | **Falhou → DEF‑22** | tests/api/pacientes |
 | CT-015 | 3.1 | Tabela de decisão | Paciente tenta listar todas as fichas | 403 | Igual ao esperado | Passou | tests/api/pacientes |

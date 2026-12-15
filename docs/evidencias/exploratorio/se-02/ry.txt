@@ -1,0 +1,399 @@
+Clínica MedAgenda
+Rua das Acácias, 120 · Centro · (83) 3333-0000
+
+
+
+
+Relatório de consultas
+Período: 14/12/2025 a 15/12/2026
+Emitido por: Administrador do Sistema
+
+Resumo
+Total       Agend.        Confirm.         Em atend.   Realiz.       Cancel.   Faltas       % faltas        % cancel.
+
+186         0             0                0           131           26        29           15,6%           14,0%
+
+Por médico
+Médico                                                       Total             Realizadas              Faltas
+
+Dra. Helena Costa                                            98                74                      12
+
+Dra. Marina Duarte                                           53                35                      12
+
+Dr. Ricardo Alves                                            35                22                      5
+
+Consultas do período
+Data/hora           Paciente                           Médico                       Tipo                Situação
+
+15/10 12:20         José Antônio Pereira               Dr. Ricardo Alves            Primeira            Faltou
+
+15/10 12:30         Ana Beatriz Souza                  Dra. Helena Costa            Primeira            Realizada
+
+16/10 14:00         Ana Beatriz Souza                  Dra. Helena Costa            Primeira            Realizada
+
+16/10 16:20         Miguel Duarte Neves                Dra. Marina Duarte           Primeira            Faltou
+
+16/10 18:20         Miguel Duarte Neves                Dra. Marina Duarte           Primeira            Realizada
+
+16/10 19:30         José Antônio Pereira               Dra. Helena Costa            Primeira            Faltou
+
+19/10 14:30         Patrícia Gomes                     Dra. Helena Costa            Primeira            Realizada
+
+19/10 17:00         José Antônio Pereira               Dra. Helena Costa            Primeira            Realizada
+
+19/10 18:40         Miguel Duarte Neves                Dra. Marina Duarte           Primeira            Realizada
+
+19/10 19:00         Helena Vitória Ramos               Dra. Marina Duarte           Primeira            Faltou
+
+20/10 11:30         Carlos Eduardo Lima                Dra. Helena Costa            Primeira            Realizada
+
+20/10 13:00         Fernanda Rocha Alves               Dra. Helena Costa            Primeira            Realizada
+
+20/10 15:40         Fernanda Rocha Alves               Dr. Ricardo Alves            Primeira            Realizada
+
+20/10 17:00         Patrícia Gomes                     Dr. Ricardo Alves            Primeira            Realizada
+
+20/10 19:00         Carlos Eduardo Lima                Dra. Helena Costa            Primeira            Realizada
+
+21/10 14:00         Thiago Barbosa                     Dra. Helena Costa            Primeira            Realizada
+
+21/10 19:20         Helena Vitória Ramos               Dra. Marina Duarte           Primeira            Faltou
+
+21/10 20:00         Carlos Eduardo Lima                Dra. Helena Costa            Primeira            Realizada
+
+21/10 20:00         Helena Vitória Ramos               Dra. Marina Duarte           Primeira            Realizada
+
+21/10 20:30         Patrícia Gomes                     Dra. Helena Costa            Primeira            Realizada
+22/10 11:00   Fernanda Rocha Alves   Dr. Ricardo Alves    Primeira   Cancelada
+
+22/10 12:20   Ana Beatriz Souza      Dr. Ricardo Alves    Primeira   Realizada
+
+22/10 12:30   Thiago Barbosa         Dra. Helena Costa    Primeira   Realizada
+
+22/10 13:30   Patrícia Gomes         Dra. Helena Costa    Primeira   Realizada
+
+22/10 17:40   Luíza Martins Costa    Dr. Ricardo Alves    Primeira   Realizada
+
+22/10 20:00   José Antônio Pereira   Dra. Helena Costa    Primeira   Realizada
+
+23/10 18:00   Helena Vitória Ramos   Dra. Marina Duarte   Primeira   Cancelada
+
+23/10 19:00   Fernanda Rocha Alves   Dra. Helena Costa    Primeira   Realizada
+
+23/10 19:00   Helena Vitória Ramos   Dra. Marina Duarte   Primeira   Faltou
+
+26/10 13:00   Carlos Eduardo Lima    Dra. Helena Costa    Primeira   Faltou
+
+26/10 18:00   Luíza Martins Costa    Dra. Helena Costa    Primeira   Realizada
+
+26/10 18:00   Miguel Duarte Neves    Dra. Marina Duarte   Primeira   Realizada
+
+26/10 18:40   Helena Vitória Ramos   Dra. Marina Duarte   Primeira   Faltou
+
+26/10 19:20   Helena Vitória Ramos   Dra. Marina Duarte   Primeira   Cancelada
+
+27/10 11:00   Roberto Farias         Dra. Helena Costa    Primeira   Faltou
+
+27/10 12:00   Ana Beatriz Souza      Dra. Helena Costa    Primeira   Realizada
+
+27/10 14:30   Luíza Martins Costa    Dra. Helena Costa    Primeira   Realizada
+
+27/10 15:40   Ana Beatriz Souza      Dr. Ricardo Alves    Primeira   Faltou
+
+27/10 16:20   Fernanda Rocha Alves   Dr. Ricardo Alves    Primeira   Cancelada
+
+28/10 13:30   Luíza Martins Costa    Dra. Helena Costa    Primeira   Realizada
+
+28/10 16:00   Miguel Duarte Neves    Dra. Marina Duarte   Primeira   Cancelada
+
+28/10 17:00   Patrícia Gomes         Dra. Helena Costa    Primeira   Realizada
+
+28/10 18:00   Carlos Eduardo Lima    Dra. Helena Costa    Primeira   Realizada
+
+29/10 13:00   Thiago Barbosa         Dr. Ricardo Alves    Primeira   Cancelada
+
+29/10 13:40   José Antônio Pereira   Dr. Ricardo Alves    Primeira   Realizada
+
+29/10 17:40   Roberto Farias         Dr. Ricardo Alves    Primeira   Realizada
+
+29/10 19:30   Patrícia Gomes         Dra. Helena Costa    Primeira   Cancelada
+
+30/10 11:30   Fernanda Rocha Alves   Dra. Helena Costa    Primeira   Cancelada
+
+30/10 14:30   Ana Beatriz Souza      Dra. Helena Costa    Primeira   Realizada
+
+30/10 16:00   Helena Vitória Ramos   Dra. Marina Duarte   Primeira   Realizada
+
+30/10 18:30   Carlos Eduardo Lima    Dra. Helena Costa    Primeira   Realizada
+
+30/10 19:20   Helena Vitória Ramos   Dra. Marina Duarte   Primeira   Realizada
+
+02/11 12:00   Fernanda Rocha Alves   Dra. Helena Costa    Primeira   Realizada
+
+02/11 14:30   Fernanda Rocha Alves   Dra. Helena Costa    Primeira   Realizada
+
+02/11 16:00   Miguel Duarte Neves    Dra. Marina Duarte   Primeira   Realizada
+
+02/11 19:30   Patrícia Gomes         Dra. Helena Costa    Primeira   Realizada
+
+02/11 20:00   Miguel Duarte Neves    Dra. Marina Duarte   Primeira   Realizada
+
+03/11 12:20   Fernanda Rocha Alves   Dr. Ricardo Alves    Primeira   Realizada
+03/11 15:40   Ana Beatriz Souza      Dr. Ricardo Alves    Primeira   Realizada
+
+03/11 17:00   Patrícia Gomes         Dra. Helena Costa    Primeira   Realizada
+
+03/11 19:00   Carlos Eduardo Lima    Dra. Helena Costa    Primeira   Realizada
+
+04/11 11:30   Luíza Martins Costa    Dra. Helena Costa    Primeira   Realizada
+
+04/11 14:00   Ana Beatriz Souza      Dra. Helena Costa    Primeira   Realizada
+
+04/11 17:00   Miguel Duarte Neves    Dra. Marina Duarte   Primeira   Faltou
+
+04/11 17:30   Roberto Farias         Dra. Helena Costa    Primeira   Cancelada
+
+04/11 19:20   Helena Vitória Ramos   Dra. Marina Duarte   Primeira   Realizada
+
+05/11 11:00   Ana Beatriz Souza      Dr. Ricardo Alves    Primeira   Faltou
+
+05/11 14:00   José Antônio Pereira   Dra. Helena Costa    Primeira   Realizada
+
+05/11 14:20   Carlos Eduardo Lima    Dr. Ricardo Alves    Primeira   Realizada
+
+05/11 18:00   Roberto Farias         Dra. Helena Costa    Primeira   Realizada
+
+05/11 20:00   Luíza Martins Costa    Dra. Helena Costa    Primeira   Realizada
+
+06/11 11:30   José Antônio Pereira   Dra. Helena Costa    Primeira   Realizada
+
+06/11 14:30   Ana Beatriz Souza      Dra. Helena Costa    Primeira   Realizada
+
+06/11 16:40   Miguel Duarte Neves    Dra. Marina Duarte   Primeira   Realizada
+
+06/11 17:20   Miguel Duarte Neves    Dra. Marina Duarte   Primeira   Realizada
+
+06/11 18:20   Helena Vitória Ramos   Dra. Marina Duarte   Primeira   Realizada
+
+09/11 12:30   Fernanda Rocha Alves   Dra. Helena Costa    Primeira   Realizada
+
+09/11 14:30   José Antônio Pereira   Dra. Helena Costa    Primeira   Realizada
+
+09/11 17:00   Miguel Duarte Neves    Dra. Marina Duarte   Primeira   Realizada
+
+09/11 18:20   Miguel Duarte Neves    Dra. Marina Duarte   Primeira   Realizada
+
+09/11 18:30   Ana Beatriz Souza      Dra. Helena Costa    Primeira   Realizada
+
+09/11 19:00   Miguel Duarte Neves    Dra. Marina Duarte   Primeira   Realizada
+
+10/11 13:00   Roberto Farias         Dra. Helena Costa    Primeira   Realizada
+
+10/11 17:40   José Antônio Pereira   Dr. Ricardo Alves    Primeira   Realizada
+
+10/11 19:00   Ana Beatriz Souza      Dra. Helena Costa    Primeira   Realizada
+
+11/11 14:00   Luíza Martins Costa    Dra. Helena Costa    Primeira   Realizada
+
+11/11 19:00   Miguel Duarte Neves    Dra. Marina Duarte   Primeira   Realizada
+
+11/11 19:30   Ana Beatriz Souza      Dra. Helena Costa    Primeira   Realizada
+
+12/11 12:00   Fernanda Rocha Alves   Dra. Helena Costa    Primeira   Faltou
+
+12/11 14:30   Luíza Martins Costa    Dra. Helena Costa    Primeira   Cancelada
+
+12/11 15:40   Carlos Eduardo Lima    Dr. Ricardo Alves    Primeira   Realizada
+
+12/11 17:00   Thiago Barbosa         Dra. Helena Costa    Primeira   Realizada
+
+13/11 12:30   Carlos Eduardo Lima    Dra. Helena Costa    Primeira   Cancelada
+
+13/11 14:30   Ana Beatriz Souza      Dra. Helena Costa    Primeira   Realizada
+
+13/11 17:40   Helena Vitória Ramos   Dra. Marina Duarte   Primeira   Realizada
+
+13/11 19:20   Helena Vitória Ramos   Dra. Marina Duarte   Primeira   Faltou
+16/11 14:30   Luíza Martins Costa    Dra. Helena Costa    Primeira   Faltou
+
+16/11 17:00   Miguel Duarte Neves    Dra. Marina Duarte   Primeira   Realizada
+
+16/11 18:00   José Antônio Pereira   Dra. Helena Costa    Primeira   Realizada
+
+17/11 11:40   Carlos Eduardo Lima    Dr. Ricardo Alves    Primeira   Faltou
+
+17/11 16:20   Luíza Martins Costa    Dr. Ricardo Alves    Primeira   Realizada
+
+17/11 20:30   Roberto Farias         Dra. Helena Costa    Primeira   Realizada
+
+18/11 14:30   José Antônio Pereira   Dra. Helena Costa    Primeira   Faltou
+
+18/11 17:20   Helena Vitória Ramos   Dra. Marina Duarte   Primeira   Realizada
+
+18/11 19:30   José Antônio Pereira   Dra. Helena Costa    Primeira   Realizada
+
+18/11 19:40   Miguel Duarte Neves    Dra. Marina Duarte   Primeira   Realizada
+
+19/11 11:00   Roberto Farias         Dr. Ricardo Alves    Primeira   Realizada
+
+19/11 12:00   Carlos Eduardo Lima    Dra. Helena Costa    Primeira   Cancelada
+
+19/11 13:40   Carlos Eduardo Lima    Dr. Ricardo Alves    Primeira   Cancelada
+
+19/11 15:00   Luíza Martins Costa    Dr. Ricardo Alves    Primeira   Realizada
+
+20/11 16:20   Helena Vitória Ramos   Dra. Marina Duarte   Primeira   Realizada
+
+20/11 17:00   José Antônio Pereira   Dra. Helena Costa    Primeira   Realizada
+
+20/11 18:30   Fernanda Rocha Alves   Dra. Helena Costa    Primeira   Faltou
+
+20/11 19:20   Miguel Duarte Neves    Dra. Marina Duarte   Primeira   Realizada
+
+23/11 16:40   Miguel Duarte Neves    Dra. Marina Duarte   Primeira   Realizada
+
+23/11 18:00   Thiago Barbosa         Dra. Helena Costa    Primeira   Cancelada
+
+23/11 19:00   Thiago Barbosa         Dra. Helena Costa    Primeira   Cancelada
+
+23/11 19:40   Helena Vitória Ramos   Dra. Marina Duarte   Primeira   Realizada
+
+23/11 20:00   Miguel Duarte Neves    Dra. Marina Duarte   Primeira   Realizada
+
+23/11 20:30   Patrícia Gomes         Dra. Helena Costa    Primeira   Realizada
+
+24/11 11:00   Thiago Barbosa         Dr. Ricardo Alves    Primeira   Faltou
+
+24/11 13:30   Fernanda Rocha Alves   Dra. Helena Costa    Primeira   Faltou
+
+24/11 14:20   José Antônio Pereira   Dr. Ricardo Alves    Primeira   Realizada
+
+24/11 14:30   Ana Beatriz Souza      Dra. Helena Costa    Primeira   Realizada
+
+24/11 19:00   Thiago Barbosa         Dra. Helena Costa    Primeira   Faltou
+
+25/11 16:00   Miguel Duarte Neves    Dra. Marina Duarte   Primeira   Realizada
+
+25/11 17:00   Luíza Martins Costa    Dra. Helena Costa    Primeira   Realizada
+
+25/11 18:40   Miguel Duarte Neves    Dra. Marina Duarte   Primeira   Realizada
+
+26/11 11:40   Patrícia Gomes         Dr. Ricardo Alves    Primeira   Realizada
+
+26/11 12:20   José Antônio Pereira   Dr. Ricardo Alves    Primeira   Cancelada
+
+26/11 13:00   Fernanda Rocha Alves   Dra. Helena Costa    Primeira   Realizada
+
+26/11 16:20   Ana Beatriz Souza      Dr. Ricardo Alves    Primeira   Realizada
+
+26/11 18:00   Carlos Eduardo Lima    Dra. Helena Costa    Primeira   Cancelada
+
+26/11 20:30   Thiago Barbosa         Dra. Helena Costa    Primeira   Realizada
+27/11 18:30   Roberto Farias         Dra. Helena Costa    Primeira   Realizada
+
+27/11 19:20   Helena Vitória Ramos   Dra. Marina Duarte   Primeira   Faltou
+
+27/11 20:00   Roberto Farias         Dra. Helena Costa    Primeira   Realizada
+
+30/11 18:00   Miguel Duarte Neves    Dra. Marina Duarte   Primeira   Cancelada
+
+30/11 19:00   Carlos Eduardo Lima    Dra. Helena Costa    Primeira   Realizada
+
+01/12 11:30   José Antônio Pereira   Dra. Helena Costa    Primeira   Realizada
+
+01/12 11:40   José Antônio Pereira   Dr. Ricardo Alves    Primeira   Realizada
+
+01/12 13:30   Ana Beatriz Souza      Dra. Helena Costa    Primeira   Cancelada
+
+01/12 13:40   Carlos Eduardo Lima    Dr. Ricardo Alves    Primeira   Cancelada
+
+01/12 14:00   Ana Beatriz Souza      Dra. Helena Costa    Primeira   Realizada
+
+02/12 14:00   Luíza Martins Costa    Dra. Helena Costa    Primeira   Realizada
+
+02/12 17:00   Miguel Duarte Neves    Dra. Marina Duarte   Primeira   Realizada
+
+02/12 18:00   Helena Vitória Ramos   Dra. Marina Duarte   Primeira   Realizada
+
+02/12 18:30   Carlos Eduardo Lima    Dra. Helena Costa    Primeira   Realizada
+
+02/12 20:40   Helena Vitória Ramos   Dra. Marina Duarte   Primeira   Cancelada
+
+03/12 12:20   Carlos Eduardo Lima    Dr. Ricardo Alves    Primeira   Realizada
+
+03/12 14:30   Carlos Eduardo Lima    Dra. Helena Costa    Primeira   Realizada
+
+03/12 16:20   Luíza Martins Costa    Dr. Ricardo Alves    Primeira   Realizada
+
+03/12 17:00   Thiago Barbosa         Dr. Ricardo Alves    Primeira   Cancelada
+
+03/12 20:00   Thiago Barbosa         Dra. Helena Costa    Primeira   Realizada
+
+04/12 12:00   Ana Beatriz Souza      Dra. Helena Costa    Primeira   Realizada
+
+04/12 17:20   Helena Vitória Ramos   Dra. Marina Duarte   Primeira   Faltou
+
+04/12 18:00   José Antônio Pereira   Dra. Helena Costa    Primeira   Realizada
+
+07/12 13:00   Thiago Barbosa         Dra. Helena Costa    Primeira   Realizada
+
+07/12 18:00   Patrícia Gomes         Dra. Helena Costa    Primeira   Faltou
+
+07/12 19:00   Miguel Duarte Neves    Dra. Marina Duarte   Primeira   Faltou
+
+07/12 20:00   Miguel Duarte Neves    Dra. Marina Duarte   Primeira   Realizada
+
+07/12 20:40   Miguel Duarte Neves    Dra. Marina Duarte   Primeira   Realizada
+
+08/12 14:30   Fernanda Rocha Alves   Dra. Helena Costa    Primeira   Realizada
+
+08/12 16:20   José Antônio Pereira   Dr. Ricardo Alves    Primeira   Cancelada
+
+08/12 17:40   Roberto Farias         Dr. Ricardo Alves    Primeira   Realizada
+
+08/12 19:00   Carlos Eduardo Lima    Dra. Helena Costa    Primeira   Faltou
+
+09/12 17:00   Miguel Duarte Neves    Dra. Marina Duarte   Primeira   Realizada
+
+09/12 17:20   Miguel Duarte Neves    Dra. Marina Duarte   Primeira   Realizada
+
+09/12 17:30   Patrícia Gomes         Dra. Helena Costa    Primeira   Faltou
+
+09/12 18:00   Helena Vitória Ramos   Dra. Marina Duarte   Primeira   Faltou
+
+09/12 18:40   Helena Vitória Ramos   Dra. Marina Duarte   Primeira   Cancelada
+
+10/12 15:00   Fernanda Rocha Alves   Dr. Ricardo Alves    Primeira   Realizada
+10/12 18:00   Thiago Barbosa                      Dra. Helena Costa                   Primeira   Realizada
+
+10/12 19:00   Ana Beatriz Souza                   Dra. Helena Costa                   Primeira   Realizada
+
+11/12 14:30   Roberto Farias                      Dra. Helena Costa                   Primeira   Realizada
+
+11/12 16:00   Helena Vitória Ramos                Dra. Marina Duarte                  Primeira   Realizada
+
+11/12 17:00   Roberto Farias                      Dra. Helena Costa                   Primeira   Cancelada
+
+11/12 17:00   Miguel Duarte Neves                 Dra. Marina Duarte                  Primeira   Realizada
+
+11/12 18:30   José Antônio Pereira                Dra. Helena Costa                   Primeira   Cancelada
+
+11/12 19:20   Helena Vitória Ramos                Dra. Marina Duarte                  Primeira   Faltou
+
+14/12 11:00   Patrícia Gomes                      Dra. Helena Costa                   Primeira   Realizada
+
+14/12 12:30   Thiago Barbosa                      Dra. Helena Costa                   Primeira   Realizada
+
+14/12 14:00   Luíza Martins Costa                 Dra. Helena Costa                   Primeira   Realizada
+
+14/12 17:30   José Antônio Pereira                Dra. Helena Costa                   Primeira   Realizada
+
+14/12 19:00   Carlos Eduardo Lima                 Dra. Helena Costa                   Primeira   Realizada
+
+14/12 20:30   Roberto Farias                      Dra. Helena Costa                   Primeira   Realizada
+
+
+
+
+                                    Gerado em 14/12/2026, 22:57 · Clínica MedAgenda
+

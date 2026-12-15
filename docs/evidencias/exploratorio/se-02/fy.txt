@@ -1,0 +1,35 @@
+Clínica MedAgenda
+Rua das Acácias, 120 · Centro · (83) 3333-0000
+
+
+
+
+Relatório financeiro
+Período: 14/12/2025 a 15/12/2026
+Receita total: R$ 37.950,00
+Atendimentos: 157
+Ticket médio: R$ 241,72
+
+Por médico
+Médico                                                         Atendimentos                Receita
+
+Dra. Helena Costa                                              86                          R$ 17.200,00
+
+Dr. Ricardo Alves                                              30                          R$ 10.500,00
+
+Dra. Marina Duarte                                             41                          R$ 10.250,00
+
+Por convênio
+Convênio                                                       Atendimentos                Receita
+
+Plano Saúde Vida                                               57                          R$ 13.900,00
+
+Particular                                                     56                          R$ 13.300,00
+
+Bem Estar Saúde                                                44                          R$ 10.750,00
+
+
+
+
+                                  Gerado em 14/12/2026, 22:58 · Documento de uso interno
+

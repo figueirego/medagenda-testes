@@ -1,0 +1,8 @@
+('FALTOU', False, False) 6b209d7774595b5357d3101c comprovante=200 receita=422 atestado=422
+('REALIZADA', True, False) 6b209d7774595b5357d3101b comprovante=200 receita=200 atestado=404
+('REALIZADA', False, False) 6b209d7774595b5357d31020 comprovante=200 receita=404 atestado=404
+('REALIZADA', True, True) 6b209d7774595b5357d31023 comprovante=200 receita=200 atestado=200
+('CANCELADA', False, False) 6b209d7774595b5357d31033 comprovante=200 receita=422 atestado=422
+('REALIZADA', False, True) 6b209d7774595b5357d3104a comprovante=200 receita=404 atestado=200
+('CONFIRMADA', False, False) 6b209d7774595b5357d310de comprovante=200 receita=422 atestado=422
+('AGENDADA', False, False) 6b209d7774595b5357d310d9 comprovante=200 receita=422 atestado=422

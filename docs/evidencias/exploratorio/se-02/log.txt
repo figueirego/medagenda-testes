@@ -1,0 +1,413 @@
+INICIO 2026-12-14 22:53:38
+22:54:02 | GET /relatorios/consultas?inicio=2026-10-15&fim=2026-10-15 (sec)
+22:54:07 | dia unico 2026-10-15: esperado 2 (1 REALIZADA 1 FALTOU) obtido total 0 (r1.json) -> DEF-11
+22:54:07 | GET consultas inicio=2026-10-15 fim=2026-10-16 esperado 6
+22:54:08 | periodo invertido 16->15: ver r3.json
+22:54:14 | consultas 26/10 a 28/10 (dias 26,27 contam; 28 deveria contar tb). esperado 26-28: total 14
+22:54:20 | consultas 26/10-28/10 total 10 (esperado 14 inclusivo), 26/10-29/10 total 14; taxaFaltas 0.4 (esperado 4/(4+4)=0.5) -> DEF-11 e DEF-17; r4.json r5.json
+22:54:20 | financeiro 26/10-29/10 (admin)
+22:54:26 | financeiro 26-29/10: receita 2300 atend 10 ticket 230; esperado (7 realizadas) 1450 / 7 / 207.14 -> DEF-04 (f1.json)
+22:54:26 | financeiro inicio=2026-11-02&fim=2026-11-02
+22:54:26 | financeiro inicio=2026-11-02&fim=2026-11-03
+22:54:26 | financeiro inicio=2026-11-03&fim=2026-11-04
+22:54:31 | financeiro dia unico 02/11 esperado 1100/5 obtido 0/0 -> DEF-11
+22:54:31 | financeiro inicio=2025-12-14&fim=2026-12-14 -> 200 {"periodo":{"inicio":"2025-12-14","fim":"2026-12-14"},"receita":36750,"atendimentos":151,"
+22:54:31 | consultas inicio=2025-12-14&fim=2026-12-14 -> 200 {"periodo":{"inicio":"2025-12-14","fim":"2026-12-14"},"total":180,"porStatus":{"AGENDADA":
+22:54:31 | financeiro inicio=2025-12-14&fim=2026-12-15 -> 200 {"periodo":{"inicio":"2025-12-14","fim":"2026-12-15"},"receita":37950,"atendimentos":157,"
+22:54:32 | consultas inicio=2025-12-14&fim=2026-12-15 -> 200 {"periodo":{"inicio":"2025-12-14","fim":"2026-12-15"},"total":186,"porStatus":{"AGENDADA":
+22:54:32 | financeiro inicio=2025-12-14&fim=2026-12-16 -> 400 {"erro":"Período máximo de 1 ano"}
+22:54:32 | consultas inicio=2025-12-14&fim=2026-12-16 -> 400 {"erro":"Período máximo de 1 ano"}
+22:54:32 | financeiro inicio=2025-12-14&fim=2026-12-13 -> 200 {"periodo":{"inicio":"2025-12-14","fim":"2026-12-13"},"receita":36750,"atendimentos":151,"
+22:54:32 | consultas inicio=2025-12-14&fim=2026-12-13 -> 200 {"periodo":{"inicio":"2025-12-14","fim":"2026-12-13"},"total":180,"porStatus":{"AGENDADA":
+22:54:32 | financeiro inicio=2024-03-01&fim=2025-03-01 -> 200 {"periodo":{"inicio":"2024-03-01","fim":"2025-03-01"},"receita":0,"atendimentos":0,"ticket
+22:54:32 | consultas inicio=2024-03-01&fim=2025-03-01 -> 200 {"periodo":{"inicio":"2024-03-01","fim":"2025-03-01"},"total":0,"porStatus":{"AGENDADA":0,
+22:54:32 | financeiro inicio=2024-03-01&fim=2025-03-02 -> 200 {"periodo":{"inicio":"2024-03-01","fim":"2025-03-02"},"receita":0,"atendimentos":0,"ticket
+22:54:32 | consultas inicio=2024-03-01&fim=2025-03-02 -> 200 {"periodo":{"inicio":"2024-03-01","fim":"2025-03-02"},"total":0,"porStatus":{"AGENDADA":0,
+22:54:32 | financeiro inicio=2024-03-01&fim=2025-03-03 -> 400 {"erro":"Período máximo de 1 ano"}
+22:54:32 | consultas inicio=2024-03-01&fim=2025-03-03 -> 400 {"erro":"Período máximo de 1 ano"}
+22:54:32 | financeiro inicio=2000-01-01&fim=2026-12-31 -> 400 {"erro":"Período máximo de 1 ano"}
+22:54:32 | consultas inicio=2000-01-01&fim=2026-12-31 -> 400 {"erro":"Período máximo de 1 ano"}
+22:54:42 | consultas?inicio=2026-02-30&fim=2026-03-05 -> 200 {"periodo":{"inicio":"2026-02-30","fim":"2026-03-05"},"total":0,"porStatus":{"AGENDADA":0,"CONFIRMADA":0,"EM_A
+22:54:42 | financeiro?inicio=2026-02-30&fim=2026-03-05 -> 200 {"periodo":{"inicio":"2026-02-30","fim":"2026-03-05"},"receita":0,"atendimentos":0,"ticketMedio":0,"porMedico"
+22:54:42 | consultas?inicio=2026-13-01&fim=2026-13-02 -> 200 {"periodo":{"inicio":"2026-13-01","fim":"2026-13-02"},"total":0,"porStatus":{"AGENDADA":0,"CONFIRMADA":0,"EM_A
+22:54:42 | financeiro?inicio=2026-13-01&fim=2026-13-02 -> 200 {"periodo":{"inicio":"2026-13-01","fim":"2026-13-02"},"receita":0,"atendimentos":0,"ticketMedio":0,"porMedico"
+22:54:42 | consultas?inicio=abc&fim=2026-01-01 -> 400 {"erro":"Informe inicio e fim no formato AAAA-MM-DD"}
+22:54:42 | financeiro?inicio=abc&fim=2026-01-01 -> 400 {"erro":"Informe inicio e fim no formato AAAA-MM-DD"}
+22:54:42 | consultas?inicio=2026-12-01 -> 400 {"erro":"Informe inicio e fim no formato AAAA-MM-DD"}
+22:54:42 | financeiro?inicio=2026-12-01 -> 400 {"erro":"Informe inicio e fim no formato AAAA-MM-DD"}
+22:54:42 | consultas? -> 400 {"erro":"Informe inicio e fim no formato AAAA-MM-DD"}
+22:54:42 | financeiro? -> 400 {"erro":"Informe inicio e fim no formato AAAA-MM-DD"}
+22:54:42 | consultas?inicio=01/12/2026&fim=05/12/2026 -> 400 {"erro":"Informe inicio e fim no formato AAAA-MM-DD"}
+22:54:42 | financeiro?inicio=01/12/2026&fim=05/12/2026 -> 400 {"erro":"Informe inicio e fim no formato AAAA-MM-DD"}
+22:54:42 | consultas?inicio=2026-12-01T23:59:59-03:00&fim=2026-12-02 -> 400 {"erro":"Informe inicio e fim no formato AAAA-MM-DD"}
+22:54:43 | financeiro?inicio=2026-12-01T23:59:59-03:00&fim=2026-12-02 -> 400 {"erro":"Informe inicio e fim no formato AAAA-MM-DD"}
+22:54:43 | consultas?inicio=2026-12-02&fim=2026-12-01 -> 400 {"erro":"A data final deve ser igual ou posterior à inicial"}
+22:54:43 | financeiro?inicio=2026-12-02&fim=2026-12-01 -> 400 {"erro":"A data final deve ser igual ou posterior à inicial"}
+22:54:50 | consultas?inicio=2000-13-01&fim=2026-12-31 -> 400 {'erro': 'Período máximo de 1 ano'}
+22:54:50 | financeiro?inicio=2000-13-01&fim=2026-12-31 -> 400 {'erro': 'Período máximo de 1 ano'}
+22:54:50 | consultas?inicio=2026-02-30&fim=2026-12-31 -> 200 197
+22:54:50 | financeiro?inicio=2026-02-30&fim=2026-12-31 -> 200 168
+22:54:50 | consultas?inicio=2026-01-01&fim=2026-02-31 -> 200 0
+22:54:50 | financeiro?inicio=2026-01-01&fim=2026-02-31 -> 200 0
+22:54:51 | consultas?inicio=2026-02-29&fim=2026-03-02 -> 200 0
+22:54:51 | financeiro?inicio=2026-02-29&fim=2026-03-02 -> 200 0
+22:54:51 | consultas?inicio=2026-02-28&fim=2026-03-02 -> 200 0
+22:54:51 | financeiro?inicio=2026-02-28&fim=2026-03-02 -> 200 0
+22:54:51 | consultas?inicio=0000-00-00&fim=9999-99-99 -> 400 {'erro': 'Período máximo de 1 ano'}
+22:54:51 | financeiro?inicio=0000-00-00&fim=9999-99-99 -> 400 {'erro': 'Período máximo de 1 ano'}
+22:54:57 | perfil=sec consultas -> 200 {"periodo":{"inicio":"2026-11-02","fim":"2026-11-03"},"total":5,"porSt
+22:54:57 | perfil=sec financeiro -> 403 {"erro":"Você não tem permissão para esta ação"}
+22:54:58 | perfil=sec consultas.pdf -> 200 %PDF-1.3%
+22:54:58 | perfil=sec financeiro.pdf -> 403 {"erro":"Você não tem permissão para esta ação"}
+22:54:58 | perfil=med consultas -> 200 {"periodo":{"inicio":"2026-11-02","fim":"2026-11-03"},"total":3,"porSt
+22:54:58 | perfil=med financeiro -> 403 {"erro":"Você não tem permissão para esta ação"}
+22:54:58 | perfil=med consultas.pdf -> 200 %PDF-1.3%
+22:54:58 | perfil=med financeiro.pdf -> 403 {"erro":"Você não tem permissão para esta ação"}
+22:54:58 | perfil=pac consultas -> 403 {"erro":"Você não tem permissão para esta ação"}
+22:54:58 | perfil=pac financeiro -> 403 {"erro":"Você não tem permissão para esta ação"}
+22:54:58 | perfil=pac consultas.pdf -> 403 {"erro":"Você não tem permissão para esta ação"}
+22:54:58 | perfil=pac financeiro.pdf -> 403 {"erro":"Você não tem permissão para esta ação"}
+22:54:58 | perfil=admin consultas -> 200 {"periodo":{"inicio":"2026-11-02","fim":"2026-11-03"},"total":5,"porSt
+22:54:58 | perfil=admin financeiro -> 200 {"periodo":{"inicio":"2026-11-02","fim":"2026-11-03"},"receita":1100,"
+22:54:58 | perfil=admin consultas.pdf -> 200 %PDF-1.3%
+22:54:58 | perfil=admin financeiro.pdf -> 200 %PDF-1.3%
+22:54:58 | perfil=none consultas -> 401 {"erro":"Sessão expirada. Faça login novamente"}
+22:54:58 | perfil=none financeiro -> 401 {"erro":"Sessão expirada. Faça login novamente"}
+22:54:58 | perfil=none consultas.pdf -> 401 {"erro":"Sessão expirada. Faça login novamente"}
+22:54:58 | perfil=none financeiro.pdf -> 401 {"erro":"Sessão expirada. Faça login novamente"}
+22:55:06 | medico Helena: consultas 26-29/10 -> r6.json
+22:55:12 | medico Helena ve so o proprio no rel consultas (8 consultas, so Helena): ok r6.json
+22:55:12 | medico Helena com medicoId=outro medico -> 200 {"periodo":{"inicio":"2026-10-26","fim":"2026-10-29"},"total":8,"porStatus":{"AGENDADA":0,"CONFIRMADA":0,"EM_ATENDIMENTO":0,"REALIZADA":6,"CANCELADA":
+22:55:17 | PDF relatorio consultas 26-29/10 (rc1.pdf/txt): datas sem ano dd/mm hh:mm; comparar com r5.json
+22:55:25 | PDF consultas: 1a linha 26/10 13:00 (API 13:00Z = 10:00 BRT) -> hora UTC, sem ano => DEF-24; rodape 'Gerado em 14/12/2026, 22:55' com virgula (RN19)
+22:55:25 | PDF financeiro 26-29/10 vs tela f1.json (receita 2300, atend 10) -> rf1.txt
+22:55:41 | classifiquei 197 consultas por status/prescricao/atestado -> detalhes.json
+22:55:48 | matriz RN14 admin: ver mat.txt
+6b209d7774595b5357d31020 receita: {"erro":"Consulta sem prescrição"}
+6b209d7774595b5357d31020 atestado: {"erro":"Consulta sem atestado"}
+6b209d7774595b5357d3101c receita: {"erro":"Documento disponível após a consulta"}
+6b209d7774595b5357d3101c atestado: {"erro":"Documento disponível após a consulta"}
+22:56:08 | comprovante 19/10/2026, 15:40 (API 18:40Z -> BRT 15:40 ok) mas com virgula (RN19 pede sem); atestado termina com '19/10/2026,.' (pdf23.txt)
+22:56:18 | criei paciente fictício SE02 (pac.json)
+22:56:26 | POST consulta inicio=2026-12-19T02:30:00.000Z -> 422 {"erro":"Horário fora da agenda do médico"}
+22:56:26 | POST consulta inicio=2026-12-19T00:00:00.000Z -> 422 {"erro":"Horário fora da agenda do médico"}
+22:56:26 | POST consulta inicio=2026-12-19T03:00:00.000Z -> 422 {"erro":"Horário fora da agenda do médico"}
+22:56:35 | criei consulta SE02 (cs1.json) em 2026-12-16T11:00:00.000Z
+22:56:35 | PATCH confirmar -> 200 {"_id":"6b209e5374595b5357d31922","paciente":{"_id":"6b209e4274595b5357d31734","nome":"Zélia D'Ávila Çatão SE02","cp
+22:56:35 | PATCH iniciar -> 200 {"_id":"6b209e5374595b5357d31922","paciente":{"_id":"6b209e4274595b5357d31734","nome":"Zélia D'Ávila Çatão SE02","cp
+22:56:42 | PUT prontuario atestado 15 + 3 meds -> {"_id":"6b209e5374595b5357d31922","paciente":{"_id":"6b209e4274595b5357d31734","nome":"Zélia D'Ávi
+22:56:42 | finalizar -> {"_id":"6b209e5374595b5357d31922","paciente":{"_id":"6b209e4274595b5357d31734","nome":"Zélia D'Ávi
+22:56:51 | consulta de 16/12 iniciada e finalizada em 14/12 (RN11 exige somente no dia): iniciar=200, finalizar=200 (cs1.json,pdf_s1.txt)
+22:57:07 | criei 3 consultas em 02/02/2027 (Helena, Marina, Ricardo) ids.txt
+22:57:17 | consultas 02/02/2027: Helena 11:00Z AGENDADA 200; Helena 11:30Z CANCELADA 200; Ricardo 11:00Z CONFIRMADA 350
+22:57:22 | financeiro 02/02-03/02/2027: 0 realizadas (1 agendada 200, 1 confirmada 350, 1 cancelada 200); esperado receita 0; f2.json
+22:57:22 | financeiro 15/12-17/12/2026 (inclui consulta SE02 realizada 16/12 R$200) f3.json
+22:57:40 | perfil pac consulta 101b comprovante -> 200 %PDF-1.3%
+22:57:40 | perfil pac consulta 101b receita -> 200 %PDF-1.3%
+22:57:40 | perfil pac consulta 101b atestado -> 404 {"erro":"Consulta sem atestado"}
+22:57:40 | perfil pac consulta 1023 comprovante -> 403 {"erro":"Consulta de outro paciente ou médico"}
+22:57:40 | perfil pac consulta 1023 receita -> 403 {"erro":"Consulta de outro paciente ou médico"}
+22:57:40 | perfil pac consulta 1023 atestado -> 403 {"erro":"Consulta de outro paciente ou médico"}
+22:57:40 | perfil med consulta 101b comprovante -> 200 %PDF-1.3%
+22:57:40 | perfil med consulta 101b receita -> 200 %PDF-1.3%
+22:57:40 | perfil med consulta 101b atestado -> 404 {"erro":"Consulta sem atestado"}
+22:57:40 | perfil med consulta 1023 comprovante -> 403 {"erro":"Consulta de outro paciente ou médico"}
+22:57:40 | perfil med consulta 1023 receita -> 403 {"erro":"Consulta de outro paciente ou médico"}
+22:57:41 | perfil med consulta 1023 atestado -> 403 {"erro":"Consulta de outro paciente ou médico"}
+22:57:41 | perfil sec consulta 101b comprovante -> 403 {"erro":"Documentos clínicos são restritos ao médico e ao
+22:57:41 | perfil sec consulta 101b receita -> 403 {"erro":"Documentos clínicos são restritos ao médico e ao
+22:57:41 | perfil sec consulta 101b atestado -> 403 {"erro":"Documentos clínicos são restritos ao médico e ao
+22:57:41 | perfil sec consulta 1023 comprovante -> 403 {"erro":"Documentos clínicos são restritos ao médico e ao
+22:57:41 | perfil sec consulta 1023 receita -> 403 {"erro":"Documentos clínicos são restritos ao médico e ao
+22:57:41 | perfil sec consulta 1023 atestado -> 403 {"erro":"Documentos clínicos são restritos ao médico e ao
+22:57:41 | perfil admin consulta 101b comprovante -> 200 %PDF-1.3%
+22:57:41 | perfil admin consulta 101b receita -> 200 %PDF-1.3%
+22:57:41 | perfil admin consulta 101b atestado -> 404 {"erro":"Consulta sem atestado"}
+22:57:41 | perfil admin consulta 1023 comprovante -> 200 %PDF-1.3%
+22:57:41 | perfil admin consulta 1023 receita -> 200 %PDF-1.3%
+22:57:41 | perfil admin consulta 1023 atestado -> 200 %PDF-1.3%
+22:57:46 | permissoes PDF: pac/med so proprias (403 nas outras), sec 403 em todas, admin ok -> conforme matriz
+22:57:47 | comprovante id=abc -> 404 {"erro":"Consulta não encontrada"}
+22:57:47 | comprovante id=000000000000000000000000 -> 404 {"erro":"Consulta não encontrada"}
+22:57:47 | comprovante id=6b209d7774595b5357d3101b%20 -> 404 {"erro":"Consulta não encontrada"}
+22:57:47 | comprovante sem token -> 401
+22:57:56 | relatorio 1 ano (14/12/2025 a 15/12/2026): ry.json ry.txt fy.json
+22:58:09 | PDF 1 ano: 186 linhas = total 186; todas as horas em UTC (DEF-24); 6 paginas
+22:58:16 | financeiro 1 ano: tela ticket 241.7197... PDF ver fy.txt
+22:58:21 | esperado 1 ano (inclusivo, so REALIZADA): ver saida; API deu receita 37950 atend 157 (inclui nao realizadas)
+22:58:30 | consultas medicoId=abc -> 400 {"erro":"medicoId inválido"}
+22:58:30 | financeiro medicoId=abc -> 400 {"erro":"medicoId inválido"}
+22:58:30 | consultas.pdf medicoId=abc -> 400 {"erro":"medicoId inválido"}
+22:58:30 | consultas medicoId=000000000000000000000000 -> 200 {"periodo":{"inicio":"2026-10-26","fim":"2026-10-29"},"total":0,"porStatus":{"AGENDADA":0,"CONFIRMAD
+22:58:30 | financeiro medicoId=000000000000000000000000 -> 200 {"periodo":{"inicio":"2026-10-26","fim":"2026-10-29"},"receita":0,"atendimentos":0,"ticketMedio":0,"
+22:58:31 | consultas.pdf medicoId=000000000000000000000000 -> 200 %PDF-1.3%
+22:58:31 | consultas medicoId=6b209d7674595b5357d30ff5 -> 200 {"periodo":{"inicio":"2026-10-26","fim":"2026-10-29"},"total":8,"porStatus":{"AGENDADA":0,"CONFIRMAD
+22:58:31 | financeiro medicoId=6b209d7674595b5357d30ff5 -> 200 {"periodo":{"inicio":"2026-10-26","fim":"2026-10-29"},"receita":1200,"atendimentos":6,"ticketMedio":
+22:58:31 | consultas.pdf medicoId=6b209d7674595b5357d30ff5 -> 200 %PDF-1.3%
+22:58:31 | consultas medicoId=6b209d7674595b5357d30ff7 -> 200 {"periodo":{"inicio":"2026-10-26","fim":"2026-10-29"},"total":2,"porStatus":{"AGENDADA":0,"CONFIRMAD
+22:58:31 | financeiro medicoId=6b209d7674595b5357d30ff7 -> 200 {"periodo":{"inicio":"2026-10-26","fim":"2026-10-29"},"receita":350,"atendimentos":1,"ticketMedio":3
+22:58:31 | consultas.pdf medicoId=6b209d7674595b5357d30ff7 -> 200 %PDF-1.3%
+22:58:31 | consultas medicoId=6b209d7674595b5357d30ff5,6b209d7674595b5357d30ff7 -> 400 {"erro":"medicoId inválido"}
+22:58:31 | financeiro medicoId=6b209d7674595b5357d30ff5,6b209d7674595b5357d30ff7 -> 400 {"erro":"medicoId inválido"}
+22:58:31 | consultas.pdf medicoId=6b209d7674595b5357d30ff5,6b209d7674595b5357d30ff7 -> 400 {"erro":"medicoId inválido"}
+22:58:31 | consultas medicoId=%27 -> 400 {"erro":"medicoId inválido"}
+22:58:31 | financeiro medicoId=%27 -> 400 {"erro":"medicoId inválido"}
+22:58:32 | consultas.pdf medicoId=%27 -> 400 {"erro":"medicoId inválido"}
+22:58:38 | PDF periodo vazio consultas/financeiro (e_*.pdf)
+22:58:57 | consulta 02/02/2027 Helena em atendimento (iniciar fora do dia 200, DEF-16)
+22:59:12 | varredura de       52 dias: consulta de dia unico (inicio=fim) vs esperado (varredura.txt)
+22:59:17 | consultas inicio=2027-03-01&fim=2028-02-29 -> 200 {"periodo":{"inicio":"2027-03-01","fim":"2028-02-29"},"total
+22:59:17 | financeiro inicio=2027-03-01&fim=2028-02-29 -> 200 {"periodo":{"inicio":"2027-03-01","fim":"2028-02-29"},"recei
+22:59:17 | consultas inicio=2027-03-01&fim=2028-03-01 -> 200 {"periodo":{"inicio":"2027-03-01","fim":"2028-03-01"},"total
+22:59:17 | financeiro inicio=2027-03-01&fim=2028-03-01 -> 200 {"periodo":{"inicio":"2027-03-01","fim":"2028-03-01"},"recei
+22:59:17 | consultas inicio=2027-03-01&fim=2028-03-02 -> 400 {"erro":"Período máximo de 1 ano"}
+22:59:17 | financeiro inicio=2027-03-01&fim=2028-03-02 -> 400 {"erro":"Período máximo de 1 ano"}
+22:59:17 | consultas inicio=2027-03-01&fim=2028-03-03 -> 400 {"erro":"Período máximo de 1 ano"}
+22:59:17 | financeiro inicio=2027-03-01&fim=2028-03-03 -> 400 {"erro":"Período máximo de 1 ano"}
+22:59:17 | consultas inicio=2028-01-01&fim=2028-12-31 -> 200 {"periodo":{"inicio":"2028-01-01","fim":"2028-12-31"},"total
+22:59:17 | financeiro inicio=2028-01-01&fim=2028-12-31 -> 200 {"periodo":{"inicio":"2028-01-01","fim":"2028-12-31"},"recei
+22:59:18 | consultas inicio=2028-01-01&fim=2029-01-01 -> 200 {"periodo":{"inicio":"2028-01-01","fim":"2029-01-01"},"total
+22:59:18 | financeiro inicio=2028-01-01&fim=2029-01-01 -> 200 {"periodo":{"inicio":"2028-01-01","fim":"2029-01-01"},"recei
+22:59:18 | consultas inicio=2028-01-01&fim=2029-01-02 -> 400 {"erro":"Período máximo de 1 ano"}
+22:59:18 | financeiro inicio=2028-01-01&fim=2029-01-02 -> 400 {"erro":"Período máximo de 1 ano"}
+22:59:18 | consultas inicio=2026-12-31&fim=2027-01-01 -> 200 {"periodo":{"inicio":"2026-12-31","fim":"2027-01-01"},"total
+22:59:18 | financeiro inicio=2026-12-31&fim=2027-01-01 -> 200 {"periodo":{"inicio":"2026-12-31","fim":"2027-01-01"},"recei
+22:59:18 | consultas inicio=2026-12-31&fim=2026-12-31 -> 200 {"periodo":{"inicio":"2026-12-31","fim":"2026-12-31"},"total
+22:59:18 | financeiro inicio=2026-12-31&fim=2026-12-31 -> 200 {"periodo":{"inicio":"2026-12-31","fim":"2026-12-31"},"recei
+22:59:18 | consultas inicio=2026-12-14&fim=2026-12-14 -> 200 {"periodo":{"inicio":"2026-12-14","fim":"2026-12-14"},"total
+22:59:18 | financeiro inicio=2026-12-14&fim=2026-12-14 -> 200 {"periodo":{"inicio":"2026-12-14","fim":"2026-12-14"},"recei
+22:59:26 | retorno SE02 17/12/2026 valor 0 -> comprovante (ret.json)
+22:59:33 | PDF medico Helena 26-29/10 (rmed.pdf) e PDFs invertidos 400
+23:01:26 | UI Consultas 2026-10-26..2026-10-26:  Consultas | Financeiro | De | Até | Médico | Todos | Dr. Ricardo Alves | Dra. Helena Costa | Dra. Marina Duarte | Aplicar | CONSULTAS | 0 | REALIZADAS | 0 | TAXA DE FALTAS | 0,0% | 0 falta(s) | CANCELAMENTOS | 0,0% | 0 cancelada(s) | Por situação | A
+23:01:27 | UI Consultas 2026-10-26..2026-10-28:  Consultas | Financeiro | De | Até | Médico | Todos | Dr. Ricardo Alves | Dra. Helena Costa | Dra. Marina Duarte | Aplicar | CONSULTAS | 10 | REALIZADAS | 4 | TAXA DE FALTAS | 40,0% | 4 falta(s) | CANCELAMENTOS | 20,0% | 2 cancelada(s) | Por situação 
+23:01:28 | UI Consultas 2026-10-26..2026-10-29:  Consultas | Financeiro | De | Até | Médico | Todos | Dr. Ricardo Alves | Dra. Helena Costa | Dra. Marina Duarte | Aplicar | CONSULTAS | 14 | REALIZADAS | 7 | TAXA DE FALTAS | 28,6% | 4 falta(s) | CANCELAMENTOS | 21,4% | 3 cancelada(s) | Por situação 
+23:01:29 | UI Consultas 2026-10-31..2026-11-01:  Consultas | Financeiro | De | Até | Médico | Todos | Dr. Ricardo Alves | Dra. Helena Costa | Dra. Marina Duarte | Aplicar | CONSULTAS | 0 | REALIZADAS | 0 | TAXA DE FALTAS | 0,0% | 0 falta(s) | CANCELAMENTOS | 0,0% | 0 cancelada(s) | Por situação | A
+23:01:30 | UI Consultas 2026-12-31..2027-01-02:  Consultas | Financeiro | De | Até | Médico | Todos | Dr. Ricardo Alves | Dra. Helena Costa | Dra. Marina Duarte | Aplicar | CONSULTAS | 0 | REALIZADAS | 0 | TAXA DE FALTAS | 0,0% | 0 falta(s) | CANCELAMENTOS | 0,0% | 0 cancelada(s) | Por situação | A
+23:01:31 | UI Consultas 2026-10-29..2026-10-26: A data final deve ser igual ou posterior à inicial Consultas | Financeiro | De | Até | Médico | Todos | Dr. Ricardo Alves | Dra. Helena Costa | Dra. Marina Duarte | Aplicar | A data final deve ser igual ou posterior à inicial | CONSULTAS | 0 | REALIZADAS | 0 | TAXA DE FALTAS | 0,0% | 0 falta(s) | CAN
+23:01:32 | UI Consultas 2025-12-14..2026-12-16: Período máximo de 1 ano Consultas | Financeiro | De | Até | Médico | Todos | Dr. Ricardo Alves | Dra. Helena Costa | Dra. Marina Duarte | Aplicar | Período máximo de 1 ano | CONSULTAS | 0 | REALIZADAS | 0 | TAXA DE FALTAS | 0,0% | 0 falta(s) | CANCELAMENTOS | 0,0% | 0 cance
+23:01:33 | UI Financeiro 2026-10-26..2026-10-26:  Consultas | Financeiro | De | Até | Médico | Todos | Dr. Ricardo Alves | Dra. Helena Costa | Dra. Marina Duarte | Aplicar | RECEITA | R$ 0,00 | ATENDIMENTOS | 0 | TICKET MÉDIO | R$ 0,00 | Receita por médico | Receita por convênio
+23:01:33 | UI Financeiro 2026-10-26..2026-10-28:  Consultas | Financeiro | De | Até | Médico | Todos | Dr. Ricardo Alves | Dra. Helena Costa | Dra. Marina Duarte | Aplicar | RECEITA | R$ 1.450,00 | ATENDIMENTOS | 6 | TICKET MÉDIO | R$ 241,67 | Receita por médico | Dra. Helena Costa | 	3	R$ 600,00 | 
+23:01:34 | UI Financeiro 2026-10-26..2026-10-29:  Consultas | Financeiro | De | Até | Médico | Todos | Dr. Ricardo Alves | Dra. Helena Costa | Dra. Marina Duarte | Aplicar | RECEITA | R$ 2.300,00 | ATENDIMENTOS | 10 | TICKET MÉDIO | R$ 230,00 | Receita por médico | Dra. Helena Costa | 	6	R$ 1.200,00
+23:01:35 | UI Financeiro 2026-10-31..2026-11-01:  Consultas | Financeiro | De | Até | Médico | Todos | Dr. Ricardo Alves | Dra. Helena Costa | Dra. Marina Duarte | Aplicar | RECEITA | R$ 0,00 | ATENDIMENTOS | 0 | TICKET MÉDIO | R$ 0,00 | Receita por médico | Receita por convênio
+23:01:36 | UI Financeiro 2026-12-31..2027-01-02:  Consultas | Financeiro | De | Até | Médico | Todos | Dr. Ricardo Alves | Dra. Helena Costa | Dra. Marina Duarte | Aplicar | RECEITA | R$ 0,00 | ATENDIMENTOS | 0 | TICKET MÉDIO | R$ 0,00 | Receita por médico | Receita por convênio
+23:01:37 | UI Financeiro 2026-10-29..2026-10-26: A data final deve ser igual ou posterior à inicial Consultas | Financeiro | De | Até | Médico | Todos | Dr. Ricardo Alves | Dra. Helena Costa | Dra. Marina Duarte | Aplicar | A data final deve ser igual ou posterior à inicial | RECEITA | R$ 0,00 | ATENDIMENTOS | 0 | TICKET MÉDIO | R$ 0,00 | Receita p
+23:01:38 | UI Financeiro 2025-12-14..2026-12-16: Período máximo de 1 ano Consultas | Financeiro | De | Até | Médico | Todos | Dr. Ricardo Alves | Dra. Helena Costa | Dra. Marina Duarte | Aplicar | Período máximo de 1 ano | RECEITA | R$ 0,00 | ATENDIMENTOS | 0 | TICKET MÉDIO | R$ 0,00 | Receita por médico | Receita por con
+23:01:52 | UI consultas 26/10..29/10 (carga): | CONSULTAS | 14 | REALIZADAS | 7 | TAXA DE FALTAS | 28,6% | 4 falta(s) | CANCELAMENTOS | 21,4% | 3 cancelada(s) | Por situação | Agendada	 | 	0 | Confirmada	 | 	0 | Em atendimento	 | 	0 | Rea
+23:01:53 | UI depois invertido 29..26 (stale?): | A data final deve ser igual ou posterior à inicial | CONSULTAS | 14 | REALIZADAS | 7 | TAXA DE FALTAS | 28,6% | 4 falta(s) | CANCELAMENTOS | 21,4% | 3 cancelada(s) | Por situação | Agendada	
+23:01:54 | UI so inicio (fim vazio): | Informe inicio e fim no formato AAAA-MM-DD | CONSULTAS | 14 | REALIZADAS | 7 | TAXA DE FALTAS | 28,6% | 4 falta(s) | CANCELAMENTOS | 21,4% | 3 cancelada(s) | Por situação | Agendada	 | 	0 | 
+23:01:55 | UI so fim (inicio vazio): | Informe inicio e fim no formato AAAA-MM-DD | CONSULTAS | 14 | REALIZADAS | 7 | TAXA DE FALTAS | 28,6% | 4 falta(s) | CANCELAMENTOS | 21,4% | 3 cancelada(s) | Por situação | Agendada	 | 	0 | 
+23:01:55 | UI ambos vazios: | Informe inicio e fim no formato AAAA-MM-DD | CONSULTAS | 14 | REALIZADAS | 7 | TAXA DE FALTAS | 28,6% | 4 falta(s) | CANCELAMENTOS | 21,4% | 3 cancelada(s) | Por situação | Agendada	 | 	0 | 
+23:01:56 | UI mes cruzando 30/11..02/12: | CONSULTAS | 7 | REALIZADAS | 4 | TAXA DE FALTAS | 0,0% | 0 falta(s) | CANCELAMENTOS | 42,9% | 3 cancelada(s) | Por situação | Agendada	 | 	0 | Confirmada	 | 	0 | Em atendimento	 | 	0 | Reali
+23:01:57 | UI ano cruzando 30/12/2026..02/01/2027: | CONSULTAS | 0 | REALIZADAS | 0 | TAXA DE FALTAS | 0,0% | 0 falta(s) | CANCELAMENTOS | 0,0% | 0 cancelada(s) | Por situação | Agendada	 | 	0 | Confirmada	 | 	0 | Em atendimento	 | 	0 | Realiz
+23:01:58 | UI 30/02/2026 no input (browser rejeita?): | Informe inicio e fim no formato AAAA-MM-DD | CONSULTAS | 0 | REALIZADAS | 0 | TAXA DE FALTAS | 0,0% | 0 falta(s) | CANCELAMENTOS | 0,0% | 0 cancelada(s) | Por situação | Agendada	 | 	0 | Con
+23:02:09 | UI America/Sao_Paulo Consultas arquivo=relatorio-consultas-2026-10-26-a-2026-10-29.pdf periodo=Período: 26/10/2026 a 29/10/2026 1a linha=26/10 13:00 Carlos Eduardo Lima Dra. Helena Costa Primeira Faltou rodape=Gerado em 14/12/2026, 23:02 · Clínica MedAgenda
+23:02:10 | UI America/Sao_Paulo Financeiro arquivo=relatorio-financeiro-2026-10-26-a-2026-10-29.pdf periodo=Período: 26/10/2026 a 29/10/2026 1a linha=Receita total: R$ 2.300,00 rodape=Gerado em 14/12/2026, 23:02 · Documento de uso interno
+23:02:13 | UI America/Manaus Consultas arquivo=relatorio-consultas-2026-10-26-a-2026-10-29.pdf periodo=Período: 26/10/2026 a 29/10/2026 1a linha=26/10 13:00 Carlos Eduardo Lima Dra. Helena Costa Primeira Faltou rodape=Gerado em 14/12/2026, 23:02 · Clínica MedAgenda
+23:02:15 | UI America/Manaus Financeiro arquivo=relatorio-financeiro-2026-10-26-a-2026-10-29.pdf periodo=Período: 26/10/2026 a 29/10/2026 1a linha=Receita total: R$ 2.300,00 rodape=Gerado em 14/12/2026, 23:02 · Documento de uso interno
+23:02:24 | UI Pacific/Auckland Consultas arquivo=relatorio-consultas-2026-10-26-a-2026-10-29.pdf periodo=Período: 26/10/2026 a 29/10/2026 1a linha=26/10 13:00 Carlos Eduardo Lima Dra. Helena Costa Primeira Faltou rodape=Gerado em 14/12/2026, 23:02 · Clínica MedAgenda
+23:02:25 | UI Pacific/Auckland Financeiro arquivo=relatorio-financeiro-2026-10-26-a-2026-10-29.pdf periodo=Período: 26/10/2026 a 29/10/2026 1a linha=Receita total: R$ 2.300,00 rodape=Gerado em 14/12/2026, 23:02 · Documento de uso interno
+23:03:42 | UI America/Sao_Paulo lista consultas (SE02): Agenda | Consultas por dia, médico e situação | + Agendar consulta | Data | Situação | Todas | Agendada | Confirmada | Em atendimento | Realizada | Cancelada | Faltou | Médico | Todos | Dr. Ricardo Al
+23:03:44 | UI America/Sao_Paulo detalhe 16/12 08:00-08:30 BRT: ← Voltar | Consulta de 16/12/2026, 08:00 | Realizada · Primeira consulta | Paciente | Nome | Zélia D'Ávila Çatão SE02 | CPF | 828.408.189-06 | Nascimento | 27/02/1985 (41 anos) | Telefone | (83) 98888-0202 | Alergias | Nenhuma informada | Atendimento | Médico | Dra. Helena Costa | Clínica Geral · CRM/PB 10234 | Horário | 16/12/2026, 08:00 até 08:30 | Convênio | Particular | Valor | R$ 200,00 | Motivo | Teste SE-02 | 
+23:03:47 | UI America/Manaus lista consultas (SE02): Agenda | Consultas por dia, médico e situação | + Agendar consulta | Data | Situação | Todas | Agendada | Confirmada | Em atendimento | Realizada | Cancelada | Faltou | Médico | Todos | Dr. Ricardo Al
+23:03:48 | UI America/Manaus detalhe 16/12 08:00-08:30 BRT: ← Voltar | Consulta de 16/12/2026, 08:00 | Realizada · Primeira consulta | Paciente | Nome | Zélia D'Ávila Çatão SE02 | CPF | 828.408.189-06 | Nascimento | 27/02/1985 (41 anos) | Telefone | (83) 98888-0202 | Alergias | Nenhuma informada | Atendimento | Médico | Dra. Helena Costa | Clínica Geral · CRM/PB 10234 | Horário | 16/12/2026, 08:00 até 07:30 | Convênio | Particular | Valor | R$ 200,00 | Motivo | Teste SE-02 | 
+23:04:23 | UI detalhe consulta em Manaus: 'Horario 16/12/2026, 08:00 ate 07:30' (DEF-39). Ficha do paciente criado via API com nascimento 1985-02-28 aparece 27/02/1985 (41 anos) no detalhe (novo)
+23:06:04 | UI cadastro via tela, url=http://localhost:8082/pacientes/6b20a08c74595b5357d3533f msg=← Pacientes | Bruno Nascimento SE02 | Criar acesso ao portal | Paciente cadastrado. | Identificação | Nome completo | CPF | Somente números ou 000.000.000-00 | Data de nascimento | Sexo | Feminino | M
+23:10:21 | UI detalhe paciente nasc 15/06/1990 (cadastrado pela tela): ?
+23:10:24 | UI ficha form data nascimento input = 1990-06-15
+23:10:54 | UI detalhe paciente nasc 15/06/1990 (cadastrado pela tela): ?
+23:11:01 | UI ficha form data nascimento input = 1990-06-15
+23:11:16 | UI detalhe paciente nasc 15/06/1990 (cadastrado pela tela): Nascimento SE02 | CPF | 390.533.447-05 |
+23:11:17 | UI ficha form data nascimento input = 1990-06-15
+23:11:23 | UI detalhe paciente nasc 15/06/1990 (cadastrado pela tela): | Nascimento | 14/06/1990 (36 anos) | Te
+23:11:24 | UI ficha form data nascimento input = 1990-06-15
+23:12:03 | UI Ana ('REALIZADA', True, False) 101b botoes: Comprovante (PDF) => baixou comprovante.pdf ; Receita (PDF) => baixou receita.pdf ; Atestado (PDF) => erro: Consulta sem atestado
+23:12:15 | UI Ana ('REALIZADA', False, False) 1034 botoes: Comprovante (PDF) => baixou comprovante.pdf ; Receita (PDF) => erro: Consulta sem prescrição ; Atestado (PDF) => erro: Consulta sem atestado
+23:12:17 | UI Ana ('FALTOU', False, False) 1041 botoes: Comprovante (PDF) => baixou comprovante.pdf
+23:12:24 | UI Ana ('REALIZADA', False, True) 104a botoes: Comprovante (PDF) => baixou comprovante.pdf ; Receita (PDF) => erro: Consulta sem prescrição ; Atestado (PDF) => baixou atestado.pdf
+23:12:31 | UI Ana ('REALIZADA', True, True) 1056 botoes: Comprovante (PDF) => baixou comprovante.pdf ; Receita (PDF) => baixou receita.pdf ; Atestado (PDF) => baixou atestado.pdf
+23:12:34 | UI Ana ('CANCELADA', False, False) 10a6 botoes: Comprovante (PDF) => baixou comprovante.pdf
+23:12:37 | UI Ana ('AGENDADA', False, False) 10d5 botoes: Comprovante (PDF) => baixou comprovante.pdf
+23:12:39 | UI Ana ('CONFIRMADA', False, False) 10d6 botoes: Comprovante (PDF) => baixou comprovante.pdf
+23:12:48 | UI Ana: botoes Receita e Atestado aparecem em toda consulta REALIZADA; sem prescricao/atestado o clique mostra erro 'Consulta sem prescricao/atestado' (ui7 acima)
+23:13:22 | comprovantes de 201 consultas conferidos (data BRT, valor, situacao, medico, CPF): 200 ok; 1 divergente era so a consulta que mudei para EM_ATENDIMENTO depois da lista (nao e defeito)
+23:13:22 | AVISO coordenador 23:13: stress ate 23:30; sem lacos nem Playwright ate la; 1 requisicao por vez
+23:13:32 | Marina 23/11..28/11 (fim 28 para cobrir dia 27): rmar.json
+23:13:51 | Marina 23-27/11: sem canceladas a taxa de faltas 1/6 bate com a regra (DEF-17 so aparece com cancelada/agendada no periodo) ok
+23:14:09 | Marina financeiro 23-27/11: R$1250/5 correto (sem nao realizadas no periodo, DEF-04 nao aparece)
+23:14:09 | PUT prontuario atestado 1 dia prescricao vazia -> {"_id":"6b209e7374595b5357d31e78","paciente":{"_id":"6b209e4274595b5357d31734","
+23:14:25 | finalizar consulta 02/02/2027 (dia futuro) {"_id":"6b209e7374595b5357d31e78","paciente":{"_id":"6b209e4
+23:14:35 | atestado 1 dia (02/02/2027): ver saida
+23:14:45 | receita de consulta realizada com prescricao [] e atestado 1 dia
+23:14:51 | medico Ricardo baixa receita de consulta da Helena (101b)
+23:14:57 | Ricardo relatorio consultas 26-29/10 (esperado 2: 1 faltou 1 cancelada; taxa faltas regra 1/(0+1)=1.0)
+23:15:35 | Ricardo (1 faltou, 1 cancelada, 0 realizadas): taxaFaltas API 0.5, regra 1.0 -> DEF-17 por medico
+23:16:16 | dashboard admin receitaMes=7550: conferi a mao realizadas de dezembro ate hoje = 7550 (ok, ignora a minha realizada futura de 16/12); consultasHoje=6 bate com 6 consultas de 14/12 (ok)
+23:16:24 | financeiro 01/12..14/12 = R$8500/34 atend; painel inicio (receitaMes) = R$7550 e minha conta a mao = R$7550 -> relatorio e painel discordam (DEF-04)
+23:16:35 | notificacoes medica: datas com virgula '21/12/2026, 08:00' (DEF-26, confirma); horarios em BRT corretos
+23:16:35 | inicio=2026-10-26abc
+23:16:44 | inicio repetido (2 valores) -> ver
+23:16:51 | paciente nome longo (133 chars)
+23:16:57 | paciente com nome de 120 chars (limite): 6b20a31974595b5357d35925 120 None
+23:17:20 | consulta nome 120 chars 6b20a32f74595b5357d3592d
+23:17:29 | comprovante com nome de 120 chars quebra linha corretamente (ok)
+23:17:38 | cancelar consulta REALIZADA 02/02/2027 (atestado 1 dia) -> {"_id":"6b209e7374595b5357d31e78","paciente":{"_id":"6b209e4274595b5357d31734","
+23:17:50 | atestado de consulta REALIZADA depois cancelada (DEF-08) -> 422 Documento disponivel apos a consulta (documento some)
+23:17:50 | inicio=14/10 fim=15/10 (esperado 2 do dia 15 pela regra inclusivo; obtido ver)
+23:18:36 | financeiro futuro 15/12/2026..14/12/2027 (ffut.json) vs esperado so REALIZADA
+23:18:45 | financeiro 15/12/2026..14/12/2027: API R$4100/18 atend; a mao 1 realizada (R$200): agendadas, confirmadas e canceladas futuras viram receita (DEF-04, ffut.json)
+23:18:55 | GET relatorios/ -> 404
+23:18:55 | GET relatorios/x -> 404
+23:18:56 | GET relatorios/consultas.PDF -> 200
+23:18:56 | GET relatorios/consultas.pdf/ -> 200
+23:19:08 | PDF relatorio consultas como secretaria (Emitido por)
+23:19:17 | PDF consultas 26-28/10 diz 'Periodo 26/10/2026 a 28/10/2026' mas nao lista as consultas do dia 28 (DEF-11 visivel no proprio PDF)
+23:19:18 | semana 19..24/10 (24 sabado sem consultas) esperado 4+5+5+6+3=23
+23:19:31 | semana 19..24/10: 23 consultas = soma a mao (fim num dia sem consulta nao dispara DEF-11)
+23:19:43 | atestadoDias=16 -> ver
+23:19:54 | atestadoDias=1.5 -> {"erro":"atestadoDias: de 0 a 15"}
+23:20:08 | atestadoDias='3' string -> {"_id":"6b20a17d74595b5357d353b9","paciente":{"_id":"6b20a08c74595b5357d3533f","
+23:20:20 | atestadoDias string '3' aceito e coerce; atestado PDF ver saida (consulta Bruno)
+23:20:28 | headers PDF financeiro
+23:20:39 | 1 ano por medico (a mao so realizadas, 14/12/2025..14/12/2026): Helena 74/R$14800, Ricardo 22/R$7700, Marina 35/R$8750; API: 86/17200, 30/10500, 41/10250; por convenio a mao 51/12300, 44/10300, 36/8650 vs API 57/13900, 56/13300, 44/10750 (DEF-04 em todas as quebras)
+23:20:50 | paciente nascimento 1990-12-15 (amanha) + consulta 23/12: para ver idade na tela (hoje 14/12 deve ser 35)
+23:21:18 | comprovantes (200 PDFs ja baixados, leitura local): Situacao sai como codigo cru: AGENDADA 7, CANCELADA 27, CONFIRMADA 4, EM_ATENDIMENTO 1 (com underscore), FALTOU 29, REALIZADA 132; comprovante de CANCELADA mostra 'Valor: R$ 350,00' (duvida)
+23:21:50 | encaixe 24/12 11:15Z (08:15 BRT) -> v":0} [201]
+23:22:16 | RISCO: datas dos PDFs (comprovante, receita, atestado, rodape) usam o fuso do conteiner (TZ=America/Sao_Paulo no docker-compose), sem timeZone no codigo; se o TZ faltar, saem em UTC. Periodos dos relatorios tambem usam o fuso do servidor (leitura de relatorios.js)
+23:22:20 | AVISO coordenador: novo stress 23:29-23:46; sem Playwright/navegador; so requisicoes manuais uma por vez; encerrar depois de 23:38
+23:22:25 | Marina (medica) relatorio proprio 23-28/11: ver saida (igual ao admin com filtro Marina: 6, 5 realizadas, 1 faltou)
+23:22:29 | Marina financeiro (medico) -> 403 esperado
+23:22:35 | lista de consultas da Ana (paciente) vs contagem a mao
+23:22:42 | dashboard medica Helena vs contagem a mao
+23:22:47 | assistente: proxima consulta (formato da data RN19)
+23:22:51 | assistente respondeu 'em 28/12/2026, 14:30' (virgula, DEF-26 tambem no assistente); conferir proxima consulta ativa
+23:23:04 | assistente: Ana tem ativas 17/12 10:00, 22/12, 28/12; resposta 'proxima' = 28/12 14:30 (a mais distante) -> confirma DEF-18; data com virgula (DEF-26)
+23:23:12 | retorno 17/12 confirmar
+23:23:18 | PUT prontuario 40 medicamentos -> {"_id":"6b209efe74595b5357d34a01","paciente":{"_id":"6b209e4
+23:23:21 | finalizar retorno 17/12
+23:23:30 | receita com 40 medicamentos: 3 paginas, 40 itens ok; cabecalho so na pagina 1; CRM/assinatura e rodape na ultima (r40.txt)
+23:23:39 | financeiro 17/12..18/12: 3 consultas (retorno REALIZADA R$0, agendada R$200, confirmada R$350); regra: receita 0, 1 atendimento, ticket 0; API R$550, 3, 183,33 (f17.json, DEF-04)
+23:23:44 | registrar falta em consulta futura 23/12 (RN11 so depois do horario)
+23:23:57 | agendar no passado 13/12 08:15 (DEF-25) -> } [422]
+23:24:01 | agendar no passado 11/12 08:15 -> 6b20a4c174595b5357d35a66 None
+23:24:06 | falta na consulta passada 11/12 6b20a4c174595b5357d35a66 None
+23:24:12 | segunda consulta passada 11/12 08:45 6b20a4cc74595b5357d35a89
+23:24:23 | Helena 11/12/2026 (1 realizada, 1 faltou, 3 canceladas, total 5): taxa de faltas API 0,2 (1/5); regra 1/(1+1)=0,5; cancelamento 0,6 ok (rhel11.json, DEF-17)
+23:24:31 | PDF Helena 11/12: minhas consultas criadas as 08:15 e 08:45 BRT aparecem '11/12 11:15' e '11/12 11:45' (UTC, DEF-24); comprovante da 08:15 mostra 08:15
+23:24:42 | medica baixa comprovante de AGENDADA propria
+23:24:53 | atestado consulta 03/11 (15:40Z): tela PDF 12:40 BRT ok, CRM/PB 20456 ok, 2 dias ok, CPF ok; texto com ',.' de novo
+23:25:00 | PDF financeiro 2 anos -> 400 json
+23:25:03 | inicio=2027-02-29 (nao bissexto)
+23:25:07 | PDF com inicio 29/02/2027 imprime periodo com data inexistente
+23:25:23 | financeiro.pdf com medicoId=Helena: numeros iguais a tela (R$1200/6/R$200) mas o PDF nao diz que esta filtrado por medico (o PDF de consultas mostra a linha 'Medico: Dra. Helena Costa') - novo, leve
+23:25:36 | Clara 23/12: iniciar e finalizar sem prontuario
+23:25:44 | consulta EM_ATENDIMENTO: finalizar sem prontuario 422 ok; receita 422 ok; comprovante 200 com 'Situacao: EM_ATENDIMENTO'
+23:25:52 | NOVO: PUT prontuario com diagnostico '   ' (so espacos) -> 200 e finalizar -> 200: consulta 23/12 (Clara) vira REALIZADA sem diagnostico real (RN11 exige diagnostico)
+23:26:02 | consulta Clara 29/12 6b20a53774595b5357d35b49 confirmar
+23:26:09 | PUT prontuario com medicamento vazio e caracteres especiais
+23:26:17 | receita PDF consulta 29/12: item com medicamento vazio sumiu e o outro saiu numerado 1; caracteres especiais (<b>, &, \, %d) e quebra de linha saem corretos (ok)
+23:26:26 | listagem de consultas ?data=2026-10-26 (para comparar com relatorio de 1 dia = 0)
+23:26:29 | 26/10/2026: listagem (?data=) devolve 5 consultas, relatorio de consultas 26/10..26/10 devolve 0 (inconsistencia agenda x relatorio, DEF-11)
+23:26:41 | NOVO: secretaria (financeiro = 403) recebe 'valor' e 'convenio' de cada consulta no JSON do relatorio de consultas e somando as REALIZADAS obtem R$1450 (a receita certa de 26-28/10); contorna a matriz (rsec.json)
+23:26:56 | PUT paciente nome com emoji/grego/cirilico/chines
+23:27:05 | NOVO: nome com emoji/grego/cirilico/chines no PDF (Helvetica WinAnsi nao embutida) sai 'Clara O=P :CO=Ctaa--ersario' e perde letras ('Aniv' some); emoji.pdf; Latin-1 (acentos, cedilha, ®) ok
+23:27:19 | relatorio 14/12..15/12 as 23:27 BRT (ja e dia 15 em UTC): total conforme dashboard consultasHoje=6?
+23:27:32 | PDF consultas 1 ano (6 paginas): paginas 2 a 6 sem cabecalho da tabela, sem numero de pagina e sem 'Gerado em' (so na ultima) - leve (ry.pdf)
+23:27:49 | confirmo DEF-08 (cancelar REALIZADA 200), DEF-25 (agendar no passado 201), DEF-16 (iniciar fora do dia), DEF-18 (assistente)
+23:27:53 | criei consultas Clara 31/12/2026 17:30 e 04/01/2027 17:30 (ultimo horario do dia) para testar virada de ano
+23:27:57 | periodo cruzando o ano 31/12/2026..04/01/2027: total 1 (so 31/12); esperado 2 (04/01 17:30 existe) -> DEF-11 tambem na virada de ano
+23:28:03 | financeiro.pdf 31/12/2026..05/01/2027: receita R$400 sem nenhuma realizada (DEF-04)
+23:28:09 | listagem ?data=2026-12-31 (consulta 17:30 BRT = 20:30Z)
+23:28:20 | periodo padrao da tela (01/12 ate hoje 14/12): as 6 consultas de hoje ficam de fora; ultima listada ver saida
+23:28:33 | financeiro 01/12..15/12 (inclui 14/12): a mao 32 realizadas R$7550 ticket 235,94 (Helena 19/3800, Ricardo 5/1750, Marina 8/2000, igual ao painel receitaMes 7550); API 41, R$9900, ticket 241,46 (Helena 23/4600, Ricardo 8/2800, Marina 10/2500) - fdez.json, DEF-04
+23:28:39 | troca de convenio da paciente Zelia (Particular -> Plano Saude Vida): comprovante da consulta antiga mantem o convenio gravado na consulta?
+23:29:05 | ano de 2026 (01/01..31/12, 365 dias): comparar total API x a mao (cons4.json, criada antes de 2 consultas 31/12 e 04/01)
+23:29:09 | ano 2026 inteiro 01/01..31/12: API 206 (AGENDADA 9); a mao 207 (AGENDADA 10): falta a consulta de 31/12 (dia final, DEF-11 no limite de 1 ano)
+23:29:17 | financeiro 04/01..05/01/2027 (so 1 consulta AGENDADA R$200): esperado 0/0
+23:29:22 | mesma consulta 04/01/2027 CONFIRMADA: financeiro
+23:29:25 | mesma consulta 04/01/2027 CANCELADA: financeiro
+23:29:30 | TABELA consulta unica 04/01/2027 (R$200) no financeiro do dia: AGENDADA 200/1; CONFIRMADA 200/1; CANCELADA 200/1 (esperado 0/0 nos tres); EM_ATENDIMENTO contado em 02/02/2027; FALTOU nao contado (Ricardo 26-29/10)
+23:29:36 | financeiro Helena 11/12/2026 (1 realizada R$200, 1 faltou, 3 canceladas): esperado R$200/1
+23:29:40 | NoSQL: medicoId[$ne]=x
+23:29:44 | NoSQL: inicio[$gt]=1
+23:29:47 | inicio[]=2026-10-26 (DEF-38)
+23:29:50 | fim[] no financeiro.pdf
+23:29:55 | PDF consultas 1 ano: tempo e tamanho (durante o stress do coordenador, nao e medida confiavel)
+23:30:01 | repeticao Ricardo 26-29/10: mesmo resultado (0.5 / 0.5)
+23:30:27 | periodo 04/11..14/11 (fim 14 sem consulta? sexta 13 tem): API vs a mao
+23:30:32 | 04/11..14/11/2026: total 35 e cancelamento 8,57% batem com a mao; taxa de faltas API 0,1143 (4/35) x regra 0,125 (4/32) -> DEF-17
+23:30:36 | financeiro 04/11..14/11/2026: a mao 28 realizadas R$6500 ticket 232,14; API 31, R$7100, ticket 229,03 (as 3 canceladas entram, DEF-04)
+23:30:42 | finalizar de novo consulta ja REALIZADA (estado final)
+23:30:46 | registrar falta em consulta REALIZADA
+23:30:50 | PUT prontuario em consulta ja REALIZADA (RN13 so durante atendimento)
+23:30:59 | PUT paciente dataNascimento com ISO e fuso 1990-06-15T23:00:00-03:00
+23:31:03 | dataNascimento aceita datetime com fuso e guarda em UTC: 1990-06-15T23:00:00-03:00 -> 1990-06-16T02:00:00Z (a ficha mostraria 16/06 pelo slice(0,10)); campo de data pura sem normalizacao (risco)
+23:32:06 | relatorio 21/12 como secretaria (consulta Bruno realizada 21/12)
+23:32:20 | consulta Clara 05/01/2027 6b20a6b474595b5357d35d49 para atestadoDias negativo
+23:32:27 | atestadoDias=-1 -> {"_id":"6b20a6b474595b5357d35d49","paciente":{"_id":"6b20a40174595b535
+23:32:33 | atestadoDias=-1 aceito (200) e consulta finalizada; atestado.pdf 404 'Consulta sem atestado' (confirma DEF-23; o -1 fica gravado no prontuario)
+23:32:42 | tabela 'Por medico' do PDF de 1 ano confere a mao: Helena 98/74/12, Marina 53/35/12, Ricardo 35/22/5 (ok)
+23:32:56 | financeiro Ricardo 01/11..30/11 JSON x PDF: ver saida (RN17 PDF = tela)
+23:33:08 | listagem com status invalido XYZ
+23:33:08 | listagem com data 26/10/2026 (formato br)
+23:33:26 | busca por undefined/NaN/null/Invalid Date nos PDFs baixados: nenhum (ok)
+23:33:35 | comprovante da consulta FALTOU criada no passado (11/12 08:15)
+23:34:02 | encaixe Marina 02/09/2026 11:15Z (passado, dia sem outras consultas)
+23:34:10 | encaixe Marina 02/09/2026 14:15 BRT (passado) 6b20a72274595b5357d35e05
+23:34:14 | 02/09/2026 so uma consulta FALTOU (Marina R$250): financeiro e consultas
+23:34:18 | FALTOU isolado (02/09/2026, Marina): financeiro 0/0 (correto, faltou fora da receita), consultas total 1 faltas 1, taxa 1,0 (correto: sem canceladas)
+23:34:23 | encaixe Marina 09/09/2026 14:15 BRT 6b20a72e74595b5357d35e2c confirmado
+23:34:26 | 09/09/2026 so uma consulta EM_ATENDIMENTO (Marina R$250): financeiro
+23:34:31 | TABELA fechada CT-176: AGENDADA 200/1, CONFIRMADA 200/1, CANCELADA 200/1 (04/01/2027), EM_ATENDIMENTO 250/1 (09/09/2026 isolado), FALTOU 0/0 (02/09/2026 isolado); esperado 0/0 em todos, so REALIZADA conta
+23:34:40 | 09/09/2026 a mesma consulta agora REALIZADA: financeiro R$250/1 (correto)
+23:34:45 | 09/09: PDF relatorio mostra hora UTC x comprovante hora BRT (14:15)
+23:34:54 | dataNascimento sem fuso 1990-06-15T00:00:00 -> interpretado no fuso do servidor
+23:35:00 | evidencia: o servidor interpreta data sem fuso em America/Sao_Paulo (00:00 virou 03:00Z em junho/1990): TZ do conteiner confirmado de forma indireta
+23:35:12 | convenio da consulta 09/09 criada depois da troca de convenio da paciente
+23:35:17 | PUT paciente com convenio inexistente
+23:35:23 | consulta com paciente de convenio inventado: valor e convenio gravados
+23:35:32 | financeiro 06/01/2027 mostra o convenio inventado como linha propria (ver)
+23:35:37 | setembro/2026 (so minhas 2 consultas, 02/09 faltou e 09/09 realizada): relatorio 01/09..30/09
+23:35:44 | PDF consultas com medicoId inexistente: cabecalho
+23:35:57 | medicoId repetido duas vezes
+23:36:00 | paciente com medicoId valido no relatorio (403 esperado)
+23:36:09 | agenda da Helena 23/12
+23:36:15 | contagem consultas do Carlos (eu) vs lista
+23:36:24 | id em maiusculas no comprovante
+23:36:27 | financeiro de hoje (14/12..14/12): 6 consultas realizadas hoje, resultado ver
+23:36:32 | Helena: relatorio de hoje (14/12..14/12) x painel agendaHoje (6)
+23:36:37 | relatorio de hoje 14/12..14/12: financeiro admin 0 (6 realizadas hoje, R$1200), consultas da Helena 0 (painel mostra 6)
+23:36:42 | Helena 14/12..15/12 (inclui hoje pelo truque do dia seguinte): total e realizadas
+23:36:46 | financeiro 14/12..15/12 (contorno fim+1): receita de hoje
+23:36:50 | contagem de nao lidas da medica vs lista (RN15, so conferencia)
+23:36:59 | financeiro 19/11 e 24/11 (um dia, fim+1): API x a mao
+23:37:03 | resposta vazia/erro no financeiro 19/11 (ver acima): possivel efeito do stress
+23:37:10 | financeiro 19/11 (fim+1): API R$1250/4 (ticket 312,50); a mao so realizadas ver saida; a resposta vazia anterior nao se repetiu (transitorio, possivel efeito do stress ou do meu laço)
+23:37:14 | financeiro 24/11 (3 faltou, 2 realizadas): API x a mao
+23:37:20 | 24/11 (so realizadas e faltou): financeiro correto R$550/2; 19/11 (2 realizadas + 2 canceladas): API R$1250/4 x a mao R$700/2 -> DEF-04 so aparece quando ha cancelada/agendada/confirmada no dia
+23:37:31 | consultas 26/11 (4 realizadas, 2 canceladas, 0 faltas): taxas API x regra (0 faltas: ambas 0)
+23:37:36 | consultas 23/10 (1 realizada, 1 faltou, 1 cancelada): taxa faltas API 0,3333 x regra 0,5
+23:37:42 | financeiro 22/10 (5 realizadas + 1 cancelada): API x a mao
+23:37:48 | financeiro 20/10 (5 realizadas so): API x a mao (esperado igual)
+23:37:51 | PDF 20/10: primeiras linhas (horas UTC)
+23:37:58 | repeticao de CT-170 e CT-172 no fim da sessao (mesmo resultado)
+23:38:01 | repeticao financeiro 26-29/10 (2300/10/230)
+23:38:14 | mesma consulta pelo proxy da web (8082/api)
+23:38:17 | receita da Ana pelo proxy 8082
+23:38:29 | financeiro 30/11 (virada de mes, 1 realizada + 1 cancelada): API x mao
+23:38:33 | PDF consultas 30/11
+23:38:38 | Carlos (paciente) agenda 07/01/2027 slot 2027-01-07T12:00:00.000Z
+23:38:42 | comprovante da consulta que o proprio paciente agendou (12:00Z = 09:00 BRT)
+23:38:47 | consulta cancelada pelo proprio paciente (07/01/2027) continua entrando na receita
+23:38:57 | consultas 07/01/2027 (1 cancelada pelo paciente): taxas
+23:39:15 | validade dos PDFs salvos: 235 abrem; 12 'invalidos' sao respostas de erro JSON (404/422) gravadas com .pdf (esperado)
+23:39:20 | financeiro 29/10 (2 realizadas + 2 canceladas): API x mao
+23:39:25 | financeiro 09/12 (2 realizadas, 2 faltaram, 1 cancelada): API x mao
+23:39:30 | consultas 09/12 (2 real, 2 faltou, 1 canc): taxa faltas API x regra 0,5
+23:39:39 | cancelar consulta ja CANCELADA (DEF-08)
+23:39:43 | confirmar consulta CANCELADA (RN11 estado final)
+23:39:46 | iniciar consulta CANCELADA
+23:39:50 | comprovante de consulta cancelada pelo paciente
+23:39:54 | dashboard paciente Carlos
+23:39:58 | consultas ativas futuras do Carlos (conferir painel proximas=1)
+23:40:03 | mais uma conferencia: ultimo passo antes de fechar a sessao
+FIM 2026-12-14 23:40:03 duracao 46.4 min

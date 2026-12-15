@@ -1,0 +1,73 @@
+=== comprovante
+Clínica MedAgenda
+Rua das Acácias, 120 · Centro · (83) 3333-0000
+
+
+
+
+Comprovante de agendamento
+Paciente: Miguel Duarte Neves
+CPF: 123.461.168-66
+Data da consulta: 19/10/2026, 15:40
+
+Médico: Dra. Marina Duarte (Pediatria)
+Tipo: Primeira consulta
+Situação: REALIZADA
+Convênio: Plano Saúde Vida
+Valor: R$ 250,00
+
+
+
+
+                 Documento emitido eletronicamente em 14/12/2026, 22:55 · Código 6b209d7774595b5357d31023
+=== receita
+Clínica MedAgenda
+Rua das Acácias, 120 · Centro · (83) 3333-0000
+
+
+
+
+Receituário
+Paciente: Miguel Duarte Neves
+CPF: 123.461.168-66
+Data da consulta: 19/10/2026, 15:40
+
+1. Losartana 50 mg
+   1 comprimido pela manhã, uso contínuo
+
+
+
+
+                                                   Dra. Marina Duarte
+                                                 CRM/PB 30789 · Pediatria
+
+
+
+
+                 Documento emitido eletronicamente em 14/12/2026, 22:55 · Código 6b209d7774595b5357d31023
+=== atestado
+Clínica MedAgenda
+Rua das Acácias, 120 · Centro · (83) 3333-0000
+
+
+
+
+Atestado médico
+Paciente: Miguel Duarte Neves
+CPF: 123.461.168-66
+Data da consulta: 19/10/2026, 15:40
+
+Atesto, para os devidos fins, que Miguel Duarte Neves esteve sob meus cuidados nesta
+data e necessita de 3 dia(s) de afastamento de suas atividades a partir de 19/10/2026,.
+
+
+
+
+                                                   Dra. Marina Duarte
+                                                 CRM/PB 30789 · Pediatria
+
+
+
+
+                 Documento emitido eletronicamente em 14/12/2026, 22:55 · Código 6b209d7774595b5357d31023
+

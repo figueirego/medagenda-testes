@@ -1,0 +1,853 @@
+{
+ "carga": {
+  "01 Login": {
+   "transaction": "01 Login",
+   "sampleCount": 50,
+   "errorCount": 0,
+   "errorPct": 0.0,
+   "meanResTime": 262.5600000000001,
+   "medianResTime": 138.0,
+   "minResTime": 116.0,
+   "maxResTime": 2589.0,
+   "pct1ResTime": 253.29999999999998,
+   "pct2ResTime": 1525.999999999993,
+   "pct3ResTime": 2589.0,
+   "throughput": 0.841949280975314,
+   "receivedKBytesPerSec": 0.8381341982958946,
+   "sentKBytesPerSec": 0.22540232020173104
+  },
+  "02 Painel inicial": {
+   "transaction": "02 Painel inicial",
+   "sampleCount": 1334,
+   "errorCount": 0,
+   "errorPct": 0.0,
+   "meanResTime": 45.99925037481257,
+   "medianResTime": 21.0,
+   "minResTime": 5.0,
+   "maxResTime": 2477.0,
+   "pct1ResTime": 71.5,
+   "pct2ResTime": 119.25,
+   "pct3ResTime": 319.9500000000021,
+   "throughput": 4.503561662334155,
+   "receivedKBytesPerSec": 17.689743446372507,
+   "sentKBytesPerSec": 1.9990238660916244
+  },
+  "03 Notificações não lidas": {
+   "transaction": "03 Notificações não lidas",
+   "sampleCount": 1327,
+   "errorCount": 0,
+   "errorPct": 0.0,
+   "meanResTime": 20.637528259231356,
+   "medianResTime": 8.0,
+   "minResTime": 3.0,
+   "maxResTime": 1423.0,
+   "pct1ResTime": 30.0,
+   "pct2ResTime": 73.59999999999991,
+   "pct3ResTime": 241.72000000000003,
+   "throughput": 4.511932650819934,
+   "receivedKBytesPerSec": 1.2341698783444235,
+   "sentKBytesPerSec": 2.0556625849174965
+  },
+  "04 Médicos ativos": {
+   "transaction": "04 Médicos ativos",
+   "sampleCount": 1317,
+   "errorCount": 0,
+   "errorPct": 0.0,
+   "meanResTime": 21.058466211085758,
+   "medianResTime": 8.0,
+   "minResTime": 3.0,
+   "maxResTime": 1129.0,
+   "pct1ResTime": 26.0,
+   "pct2ResTime": 50.09999999999991,
+   "pct3ResTime": 293.0399999999986,
+   "throughput": 4.510876452676899,
+   "receivedKBytesPerSec": 6.4887900535088585,
+   "sentKBytesPerSec": 1.9934905154284304
+  },
+  "05 Horários livres (RNF03)": {
+   "transaction": "05 Horários livres (RNF03)",
+   "sampleCount": 1305,
+   "errorCount": 0,
+   "errorPct": 0.0,
+   "meanResTime": 24.103448275862032,
+   "medianResTime": 11.0,
+   "minResTime": 3.0,
+   "maxResTime": 1608.0,
+   "pct1ResTime": 38.40000000000009,
+   "pct2ResTime": 73.40000000000009,
+   "pct3ResTime": 212.76000000000022,
+   "throughput": 4.496867699051006,
+   "receivedKBytesPerSec": 2.4876159806359017,
+   "sentKBytesPerSec": 2.2067030841879105
+  },
+  "06 Agenda do dia (RNF03)": {
+   "transaction": "06 Agenda do dia (RNF03)",
+   "sampleCount": 1296,
+   "errorCount": 0,
+   "errorPct": 0.0,
+   "meanResTime": 20.82330246913578,
+   "medianResTime": 11.0,
+   "minResTime": 2.0,
+   "maxResTime": 1280.0,
+   "pct1ResTime": 33.0,
+   "pct2ResTime": 64.14999999999986,
+   "pct3ResTime": 197.56999999999948,
+   "throughput": 4.5032679965669535,
+   "receivedKBytesPerSec": 6.999481204459139,
+   "sentKBytesPerSec": 2.0690097425301697
+  },
+  "Total": {
+   "transaction": "Total",
+   "sampleCount": 6629,
+   "errorCount": 0,
+   "errorPct": 0.0,
+   "meanResTime": 28.368230502338168,
+   "medianResTime": 11.0,
+   "minResTime": 2.0,
+   "maxResTime": 2589.0,
+   "pct1ResTime": 44.0,
+   "pct2ResTime": 93.0,
+   "pct3ResTime": 262.09999999999945,
+   "throughput": 22.263120598340258,
+   "receivedKBytesPerSec": 34.53623348380559,
+   "sentKBytesPerSec": 10.16922854668404
+  }
+ },
+ "stress": [
+  {
+   "degrau": "1",
+   "usuarios": 50,
+   "amostras": 1379,
+   "p95_05": 10622,
+   "p95_06": 7447,
+   "p95_geral": 8766,
+   "erros_pct": 5.366207396664249,
+   "erros_rnf_pct": 6.534653465346534,
+   "vazao": 11.491666666666667,
+   "max_ativos": 67,
+   "rnf03": "Não atende"
+  },
+  {
+   "degrau": "2",
+   "usuarios": 100,
+   "amostras": 1360,
+   "p95_05": 30335,
+   "p95_06": 30492,
+   "p95_geral": 30379,
+   "erros_pct": 30.514705882352942,
+   "erros_rnf_pct": 32.796780684104625,
+   "vazao": 11.333333333333334,
+   "max_ativos": 123,
+   "rnf03": "Não atende"
+  },
+  {
+   "degrau": "3",
+   "usuarios": 200,
+   "amostras": 2726,
+   "p95_05": 26871,
+   "p95_06": 25471,
+   "p95_geral": 30003,
+   "erros_pct": 39.325018341892886,
+   "erros_rnf_pct": 39.46830265848671,
+   "vazao": 22.716666666666665,
+   "max_ativos": 400,
+   "rnf03": "Não atende"
+  },
+  {
+   "degrau": "4",
+   "usuarios": 400,
+   "amostras": 3398,
+   "p95_05": 30009,
+   "p95_06": 30013,
+   "p95_geral": 30027,
+   "erros_pct": 67.48087110064743,
+   "erros_rnf_pct": 67.11074104912574,
+   "vazao": 28.316666666666666,
+   "max_ativos": 536,
+   "rnf03": "Não atende"
+  },
+  {
+   "degrau": "5",
+   "usuarios": 600,
+   "amostras": 20985,
+   "p95_05": 4525,
+   "p95_06": 4818,
+   "p95_geral": 6558,
+   "erros_pct": 56.449845127472,
+   "erros_rnf_pct": 56.74647022713321,
+   "vazao": 174.875,
+   "max_ativos": 654,
+   "rnf03": "Não atende"
+  },
+  {
+   "degrau": "6",
+   "usuarios": 800,
+   "amostras": 42011,
+   "p95_05": 424,
+   "p95_06": 383,
+   "p95_geral": 442,
+   "erros_pct": 42.181809526076506,
+   "erros_rnf_pct": 42.68879268879269,
+   "vazao": 350.09166666666664,
+   "max_ativos": 800,
+   "rnf03": "Não atende"
+  },
+  {
+   "degrau": "Recuperação",
+   "usuarios": 50,
+   "amostras": 4342,
+   "p95_05": 22,
+   "p95_06": 21,
+   "p95_geral": 25,
+   "erros_pct": 0.0,
+   "erros_rnf_pct": 0.0,
+   "vazao": 24.122222222222224,
+   "max_ativos": 50,
+   "rnf03": "Atende"
+  }
+ ],
+ "erros_stress": [
+  [
+   "06 Agenda do dia (RNF03)",
+   "401",
+   "Unauthorized",
+   "6",
+   3558
+  ],
+  [
+   "02 Painel inicial",
+   "401",
+   "Unauthorized",
+   "6",
+   3557
+  ],
+  [
+   "05 Horários livres (RNF03)",
+   "401",
+   "Unauthorized",
+   "6",
+   3542
+  ],
+  [
+   "03 Notificações não lidas",
+   "401",
+   "Unauthorized",
+   "6",
+   3534
+  ],
+  [
+   "04 Médicos ativos",
+   "401",
+   "Unauthorized",
+   "6",
+   3530
+  ],
+  [
+   "02 Painel inicial",
+   "401",
+   "Unauthorized",
+   "5",
+   2338
+  ],
+  [
+   "03 Notificações não lidas",
+   "401",
+   "Unauthorized",
+   "5",
+   2306
+  ],
+  [
+   "04 Médicos ativos",
+   "401",
+   "Unauthorized",
+   "5",
+   2268
+  ],
+  [
+   "05 Horários livres (RNF03)",
+   "401",
+   "Unauthorized",
+   "5",
+   2221
+  ],
+  [
+   "06 Agenda do dia (RNF03)",
+   "401",
+   "Unauthorized",
+   "5",
+   2194
+  ],
+  [
+   "05 Horários livres (RNF03)",
+   "401",
+   "Unauthorized",
+   "4",
+   252
+  ],
+  [
+   "06 Agenda do dia (RNF03)",
+   "401",
+   "Unauthorized",
+   "4",
+   245
+  ],
+  [
+   "02 Painel inicial",
+   "Non HTTP response code: java.net.SocketTimeoutException",
+   "Non HTTP response message: Read timed out",
+   "4",
+   232
+  ],
+  [
+   "03 Notificações não lidas",
+   "Non HTTP response code: java.net.SocketException",
+   "Non HTTP response message: Connection reset",
+   "4",
+   200
+  ],
+  [
+   "04 Médicos ativos",
+   "Non HTTP response code: java.net.SocketException",
+   "Non HTTP response message: Connection reset",
+   "4",
+   189
+  ],
+  [
+   "01 Login",
+   "Non HTTP response code: java.net.SocketTimeoutException",
+   "Non HTTP response message: Read timed out",
+   "4",
+   177
+  ],
+  [
+   "04 Médicos ativos",
+   "401",
+   "Unauthorized",
+   "4",
+   166
+  ],
+  [
+   "02 Painel inicial",
+   "401",
+   "Unauthorized",
+   "3",
+   155
+  ],
+  [
+   "03 Notificações não lidas",
+   "401",
+   "Unauthorized",
+   "3",
+   154
+  ],
+  [
+   "02 Painel inicial",
+   "401",
+   "Unauthorized",
+   "4",
+   152
+  ],
+  [
+   "05 Horários livres (RNF03)",
+   "401",
+   "Unauthorized",
+   "3",
+   146
+  ],
+  [
+   "04 Médicos ativos",
+   "401",
+   "Unauthorized",
+   "3",
+   142
+  ],
+  [
+   "03 Notificações não lidas",
+   "401",
+   "Unauthorized",
+   "4",
+   130
+  ],
+  [
+   "06 Agenda do dia (RNF03)",
+   "401",
+   "Unauthorized",
+   "3",
+   119
+  ],
+  [
+   "03 Notificações não lidas",
+   "Non HTTP response code: java.net.SocketTimeoutException",
+   "Non HTTP response message: Read timed out",
+   "4",
+   90
+  ],
+  [
+   "05 Horários livres (RNF03)",
+   "Non HTTP response code: java.net.SocketException",
+   "Non HTTP response message: Connection reset",
+   "4",
+   88
+  ],
+  [
+   "01 Login",
+   "Non HTTP response code: java.net.SocketTimeoutException",
+   "Non HTTP response message: Read timed out",
+   "5",
+   84
+  ],
+  [
+   "02 Painel inicial",
+   "Non HTTP response code: java.net.SocketTimeoutException",
+   "Non HTTP response message: Read timed out",
+   "3",
+   67
+  ],
+  [
+   "06 Agenda do dia (RNF03)",
+   "Non HTTP response code: java.net.SocketException",
+   "Non HTTP response message: Connection reset",
+   "4",
+   67
+  ],
+  [
+   "02 Painel inicial",
+   "Non HTTP response code: java.net.SocketTimeoutException",
+   "Non HTTP response message: Read timed out",
+   "2",
+   62
+  ],
+  [
+   "05 Horários livres (RNF03)",
+   "Non HTTP response code: org.apache.http.NoHttpResponseException",
+   "Non HTTP response message: localhost:3001 failed to respond",
+   "5",
+   62
+  ],
+  [
+   "02 Painel inicial",
+   "Non HTTP response code: java.net.SocketException",
+   "Non HTTP response message: Connection reset",
+   "4",
+   60
+  ],
+  [
+   "03 Notificações não lidas",
+   "Non HTTP response code: org.apache.http.NoHttpResponseException",
+   "Non HTTP response message: localhost:3001 failed to respond",
+   "5",
+   51
+  ],
+  [
+   "04 Médicos ativos",
+   "Non HTTP response code: org.apache.http.NoHttpResponseException",
+   "Non HTTP response message: localhost:3001 failed to respond",
+   "5",
+   51
+  ],
+  [
+   "05 Horários livres (RNF03)",
+   "Non HTTP response code: java.net.SocketTimeoutException",
+   "Non HTTP response message: Read timed out",
+   "4",
+   50
+  ],
+  [
+   "06 Agenda do dia (RNF03)",
+   "Non HTTP response code: org.apache.http.NoHttpResponseException",
+   "Non HTTP response message: localhost:3001 failed to respond",
+   "5",
+   50
+  ],
+  [
+   "06 Agenda do dia (RNF03)",
+   "Non HTTP response code: java.net.SocketTimeoutException",
+   "Non HTTP response message: Read timed out",
+   "4",
+   48
+  ],
+  [
+   "02 Painel inicial",
+   "Non HTTP response code: org.apache.http.NoHttpResponseException",
+   "Non HTTP response message: localhost:3001 failed to respond",
+   "5",
+   48
+  ],
+  [
+   "03 Notificações não lidas",
+   "401",
+   "Unauthorized",
+   "2",
+   46
+  ],
+  [
+   "04 Médicos ativos",
+   "401",
+   "Unauthorized",
+   "2",
+   46
+  ],
+  [
+   "04 Médicos ativos",
+   "Non HTTP response code: java.net.SocketTimeoutException",
+   "Non HTTP response message: Read timed out",
+   "4",
+   46
+  ],
+  [
+   "05 Horários livres (RNF03)",
+   "401",
+   "Unauthorized",
+   "2",
+   45
+  ],
+  [
+   "01 Login",
+   "Non HTTP response code: java.net.SocketTimeoutException",
+   "Non HTTP response message: Read timed out",
+   "3",
+   40
+  ],
+  [
+   "05 Horários livres (RNF03)",
+   "404",
+   "Not Found",
+   "5",
+   40
+  ],
+  [
+   "06 Agenda do dia (RNF03)",
+   "401",
+   "Unauthorized",
+   "2",
+   38
+  ],
+  [
+   "06 Agenda do dia (RNF03)",
+   "Non HTTP response code: java.net.SocketTimeoutException",
+   "Non HTTP response message: Read timed out",
+   "2",
+   37
+  ],
+  [
+   "05 Horários livres (RNF03)",
+   "Non HTTP response code: java.net.SocketTimeoutException",
+   "Non HTTP response message: Read timed out",
+   "2",
+   36
+  ],
+  [
+   "05 Horários livres (RNF03)",
+   "Non HTTP response code: org.apache.http.NoHttpResponseException",
+   "Non HTTP response message: localhost:3001 failed to respond",
+   "3",
+   35
+  ],
+  [
+   "05 Horários livres (RNF03)",
+   "404",
+   "Not Found",
+   "3",
+   34
+  ],
+  [
+   "03 Notificações não lidas",
+   "Non HTTP response code: org.apache.http.NoHttpResponseException",
+   "Non HTTP response message: localhost:3001 failed to respond",
+   "3",
+   34
+  ],
+  [
+   "02 Painel inicial",
+   "Non HTTP response code: org.apache.http.NoHttpResponseException",
+   "Non HTTP response message: localhost:3001 failed to respond",
+   "3",
+   30
+  ],
+  [
+   "05 Horários livres (RNF03)",
+   "404",
+   "Not Found",
+   "4",
+   30
+  ],
+  [
+   "04 Médicos ativos",
+   "Non HTTP response code: java.net.SocketTimeoutException",
+   "Non HTTP response message: Read timed out",
+   "3",
+   29
+  ],
+  [
+   "02 Painel inicial",
+   "401",
+   "Unauthorized",
+   "2",
+   27
+  ],
+  [
+   "06 Agenda do dia (RNF03)",
+   "Non HTTP response code: org.apache.http.NoHttpResponseException",
+   "Non HTTP response message: localhost:3001 failed to respond",
+   "3",
+   26
+  ],
+  [
+   "04 Médicos ativos",
+   "Non HTTP response code: org.apache.http.NoHttpResponseException",
+   "Non HTTP response message: localhost:3001 failed to respond",
+   "3",
+   25
+  ],
+  [
+   "03 Notificações não lidas",
+   "Non HTTP response code: java.net.SocketTimeoutException",
+   "Non HTTP response message: Read timed out",
+   "2",
+   23
+  ],
+  [
+   "01 Login",
+   "Non HTTP response code: java.net.SocketTimeoutException",
+   "Non HTTP response message: Read timed out",
+   "2",
+   23
+  ],
+  [
+   "03 Notificações não lidas",
+   "Non HTTP response code: org.apache.http.NoHttpResponseException",
+   "Non HTTP response message: localhost:3001 failed to respond",
+   "1",
+   19
+  ],
+  [
+   "04 Médicos ativos",
+   "Non HTTP response code: java.net.SocketTimeoutException",
+   "Non HTTP response message: Read timed out",
+   "2",
+   19
+  ],
+  [
+   "04 Médicos ativos",
+   "Non HTTP response code: java.net.SocketException",
+   "Non HTTP response message: Connection reset",
+   "5",
+   19
+  ],
+  [
+   "02 Painel inicial",
+   "Non HTTP response code: org.apache.http.NoHttpResponseException",
+   "Non HTTP response message: localhost:3001 failed to respond",
+   "4",
+   17
+  ],
+  [
+   "03 Notificações não lidas",
+   "Non HTTP response code: java.net.SocketException",
+   "Non HTTP response message: Connection reset",
+   "5",
+   17
+  ],
+  [
+   "06 Agenda do dia (RNF03)",
+   "Non HTTP response code: java.net.SocketException",
+   "Non HTTP response message: Connection reset",
+   "5",
+   17
+  ],
+  [
+   "04 Médicos ativos",
+   "Non HTTP response code: org.apache.http.NoHttpResponseException",
+   "Non HTTP response message: localhost:3001 failed to respond",
+   "4",
+   16
+  ],
+  [
+   "06 Agenda do dia (RNF03)",
+   "Non HTTP response code: java.net.SocketTimeoutException",
+   "Non HTTP response message: Read timed out",
+   "5",
+   16
+  ],
+  [
+   "05 Horários livres (RNF03)",
+   "Non HTTP response code: java.net.SocketTimeoutException",
+   "Non HTTP response message: Read timed out",
+   "3",
+   15
+  ],
+  [
+   "02 Painel inicial",
+   "Non HTTP response code: java.net.SocketException",
+   "Non HTTP response message: Connection reset",
+   "5",
+   15
+  ],
+  [
+   "06 Agenda do dia (RNF03)",
+   "Non HTTP response code: org.apache.http.NoHttpResponseException",
+   "Non HTTP response message: localhost:3001 failed to respond",
+   "1",
+   14
+  ],
+  [
+   "02 Painel inicial",
+   "Non HTTP response code: org.apache.http.NoHttpResponseException",
+   "Non HTTP response message: localhost:3001 failed to respond",
+   "1",
+   14
+  ],
+  [
+   "06 Agenda do dia (RNF03)",
+   "Non HTTP response code: org.apache.http.NoHttpResponseException",
+   "Non HTTP response message: localhost:3001 failed to respond",
+   "4",
+   14
+  ],
+  [
+   "03 Notificações não lidas",
+   "Non HTTP response code: org.apache.http.NoHttpResponseException",
+   "Non HTTP response message: localhost:3001 failed to respond",
+   "4",
+   12
+  ],
+  [
+   "05 Horários livres (RNF03)",
+   "Non HTTP response code: org.apache.http.NoHttpResponseException",
+   "Non HTTP response message: localhost:3001 failed to respond",
+   "4",
+   12
+  ],
+  [
+   "05 Horários livres (RNF03)",
+   "Non HTTP response code: org.apache.http.NoHttpResponseException",
+   "Non HTTP response message: localhost:3001 failed to respond",
+   "1",
+   11
+  ],
+  [
+   "06 Agenda do dia (RNF03)",
+   "Non HTTP response code: java.net.SocketTimeoutException",
+   "Non HTTP response message: Read timed out",
+   "3",
+   11
+  ],
+  [
+   "05 Horários livres (RNF03)",
+   "Non HTTP response code: java.net.SocketTimeoutException",
+   "Non HTTP response message: Read timed out",
+   "5",
+   11
+  ],
+  [
+   "04 Médicos ativos",
+   "Non HTTP response code: java.net.SocketTimeoutException",
+   "Non HTTP response message: Read timed out",
+   "5",
+   11
+  ],
+  [
+   "05 Horários livres (RNF03)",
+   "Non HTTP response code: java.net.SocketException",
+   "Non HTTP response message: Connection reset",
+   "5",
+   11
+  ],
+  [
+   "03 Notificações não lidas",
+   "Non HTTP response code: java.net.SocketTimeoutException",
+   "Non HTTP response message: Read timed out",
+   "3",
+   10
+  ],
+  [
+   "03 Notificações não lidas",
+   "Non HTTP response code: java.net.SocketTimeoutException",
+   "Non HTTP response message: Read timed out",
+   "5",
+   10
+  ],
+  [
+   "04 Médicos ativos",
+   "Non HTTP response code: org.apache.http.NoHttpResponseException",
+   "Non HTTP response message: localhost:3001 failed to respond",
+   "1",
+   8
+  ],
+  [
+   "05 Horários livres (RNF03)",
+   "404",
+   "Not Found",
+   "1",
+   8
+  ],
+  [
+   "02 Painel inicial",
+   "Non HTTP response code: java.net.SocketTimeoutException",
+   "Non HTTP response message: Read timed out",
+   "5",
+   6
+  ],
+  [
+   "02 Painel inicial",
+   "Non HTTP response code: org.apache.http.NoHttpResponseException",
+   "Non HTTP response message: localhost:3001 failed to respond",
+   "2",
+   5
+  ],
+  [
+   "06 Agenda do dia (RNF03)",
+   "Non HTTP response code: org.apache.http.NoHttpResponseException",
+   "Non HTTP response message: localhost:3001 failed to respond",
+   "2",
+   4
+  ],
+  [
+   "05 Horários livres (RNF03)",
+   "404",
+   "Not Found",
+   "2",
+   2
+  ],
+  [
+   "05 Horários livres (RNF03)",
+   "Non HTTP response code: org.apache.http.NoHttpResponseException",
+   "Non HTTP response message: localhost:3001 failed to respond",
+   "2",
+   1
+  ],
+  [
+   "04 Médicos ativos",
+   "Non HTTP response code: org.apache.http.NoHttpResponseException",
+   "Non HTTP response message: localhost:3001 failed to respond",
+   "2",
+   1
+  ]
+ ],
+ "piora": {
+  "01 Login": [
+   4382,
+   15940
+  ],
+  "02 Painel inicial": [
+   10834,
+   792
+  ],
+  "03 Notificações não lidas": [
+   7055,
+   318
+  ],
+  "04 Médicos ativos": [
+   7728,
+   325
+  ],
+  "05 Horários livres (RNF03)": [
+   10622,
+   424
+  ],
+  "06 Agenda do dia (RNF03)": [
+   7447,
+   383
+  ]
+ }
+}

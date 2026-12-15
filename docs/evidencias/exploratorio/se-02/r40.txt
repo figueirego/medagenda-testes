@@ -1,0 +1,103 @@
+Clínica MedAgenda
+Rua das Acácias, 120 · Centro · (83) 3333-0000
+
+
+
+
+Receituário
+Paciente: Zélia D'Ávila Çatão SE02
+CPF: 828.408.189-06
+Data da consulta: 17/12/2026, 08:00
+
+1. Medicamento numero 1 500 mg
+   1 comprimido a cada 2 horas por 2 dias, conforme orientacao
+2. Medicamento numero 2 500 mg
+   1 comprimido a cada 3 horas por 3 dias, conforme orientacao
+3. Medicamento numero 3 500 mg
+   1 comprimido a cada 4 horas por 4 dias, conforme orientacao
+4. Medicamento numero 4 500 mg
+   1 comprimido a cada 5 horas por 5 dias, conforme orientacao
+5. Medicamento numero 5 500 mg
+   1 comprimido a cada 6 horas por 6 dias, conforme orientacao
+6. Medicamento numero 6 500 mg
+   1 comprimido a cada 7 horas por 7 dias, conforme orientacao
+7. Medicamento numero 7 500 mg
+   1 comprimido a cada 8 horas por 8 dias, conforme orientacao
+8. Medicamento numero 8 500 mg
+   1 comprimido a cada 9 horas por 9 dias, conforme orientacao
+9. Medicamento numero 9 500 mg
+   1 comprimido a cada 10 horas por 10 dias, conforme orientacao
+10. Medicamento numero 10 500 mg
+   1 comprimido a cada 11 horas por 1 dias, conforme orientacao
+11. Medicamento numero 11 500 mg
+   1 comprimido a cada 12 horas por 2 dias, conforme orientacao
+12. Medicamento numero 12 500 mg
+   1 comprimido a cada 1 horas por 3 dias, conforme orientacao
+13. Medicamento numero 13 500 mg
+   1 comprimido a cada 2 horas por 4 dias, conforme orientacao
+14. Medicamento numero 14 500 mg
+   1 comprimido a cada 3 horas por 5 dias, conforme orientacao
+15. Medicamento numero 15 500 mg
+   1 comprimido a cada 4 horas por 6 dias, conforme orientacao
+16. Medicamento numero 16 500 mg
+   1 comprimido a cada 5 horas por 7 dias, conforme orientacao
+17. Medicamento numero 17 500 mg
+   1 comprimido a cada 6 horas por 8 dias, conforme orientacao
+18. Medicamento numero 18 500 mg
+  1 comprimido a cada 7 horas por 9 dias, conforme orientacao
+19. Medicamento numero 19 500 mg
+  1 comprimido a cada 8 horas por 10 dias, conforme orientacao
+20. Medicamento numero 20 500 mg
+  1 comprimido a cada 9 horas por 1 dias, conforme orientacao
+21. Medicamento numero 21 500 mg
+  1 comprimido a cada 10 horas por 2 dias, conforme orientacao
+22. Medicamento numero 22 500 mg
+  1 comprimido a cada 11 horas por 3 dias, conforme orientacao
+23. Medicamento numero 23 500 mg
+  1 comprimido a cada 12 horas por 4 dias, conforme orientacao
+24. Medicamento numero 24 500 mg
+  1 comprimido a cada 1 horas por 5 dias, conforme orientacao
+25. Medicamento numero 25 500 mg
+  1 comprimido a cada 2 horas por 6 dias, conforme orientacao
+26. Medicamento numero 26 500 mg
+  1 comprimido a cada 3 horas por 7 dias, conforme orientacao
+27. Medicamento numero 27 500 mg
+  1 comprimido a cada 4 horas por 8 dias, conforme orientacao
+28. Medicamento numero 28 500 mg
+  1 comprimido a cada 5 horas por 9 dias, conforme orientacao
+29. Medicamento numero 29 500 mg
+  1 comprimido a cada 6 horas por 10 dias, conforme orientacao
+30. Medicamento numero 30 500 mg
+  1 comprimido a cada 7 horas por 1 dias, conforme orientacao
+31. Medicamento numero 31 500 mg
+  1 comprimido a cada 8 horas por 2 dias, conforme orientacao
+32. Medicamento numero 32 500 mg
+  1 comprimido a cada 9 horas por 3 dias, conforme orientacao
+33. Medicamento numero 33 500 mg
+  1 comprimido a cada 10 horas por 4 dias, conforme orientacao
+34. Medicamento numero 34 500 mg
+  1 comprimido a cada 11 horas por 5 dias, conforme orientacao
+35. Medicamento numero 35 500 mg
+  1 comprimido a cada 12 horas por 6 dias, conforme orientacao
+36. Medicamento numero 36 500 mg
+  1 comprimido a cada 1 horas por 7 dias, conforme orientacao
+37. Medicamento numero 37 500 mg
+  1 comprimido a cada 2 horas por 8 dias, conforme orientacao
+38. Medicamento numero 38 500 mg
+  1 comprimido a cada 3 horas por 9 dias, conforme orientacao
+39. Medicamento numero 39 500 mg
+  1 comprimido a cada 4 horas por 10 dias, conforme orientacao
+40. Medicamento numero 40 500 mg
+  1 comprimido a cada 5 horas por 1 dias, conforme orientacao
+
+
+
+
+                                               Dra. Helena Costa
+                                          CRM/PB 10234 · Clínica Geral
+
+
+
+
+             Documento emitido eletronicamente em 14/12/2026, 23:23 · Código 6b209efe74595b5357d34a01
+

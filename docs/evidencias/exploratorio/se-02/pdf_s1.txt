@@ -1,0 +1,78 @@
+comprovante 200
+Clínica MedAgenda
+Rua das Acácias, 120 · Centro · (83) 3333-0000
+
+
+
+
+Comprovante de agendamento
+Paciente: Zélia D'Ávila Çatão SE02
+CPF: 828.408.189-06
+Data da consulta: 16/12/2026, 08:00
+
+Médico: Dra. Helena Costa (Clínica Geral)
+Tipo: Primeira consulta
+Situação: REALIZADA
+Convênio: Particular
+Valor: R$ 200,00
+
+
+
+
+                 Documento emitido eletronicamente em 14/12/2026, 22:56 · Código 6b209e5374595b5357d31922
+receita 200
+Clínica MedAgenda
+Rua das Acácias, 120 · Centro · (83) 3333-0000
+
+
+
+
+Receituário
+Paciente: Zélia D'Ávila Çatão SE02
+CPF: 828.408.189-06
+Data da consulta: 16/12/2026, 08:00
+
+1. Ciclobenzaprina 5 mg (Miosan®)
+   1 comprimido à noite por 7 dias, não dirigir após o uso, conforme orientação médica detalhada e
+acompanhamento ambulatorial semanal com retorno em 15 dias
+2. Dipirona 500 mg
+   1 cp de 6/6 h se dor
+3. Omeprazol 20 mg
+   1 cp em jejum
+
+
+
+
+                                                   Dra. Helena Costa
+                                              CRM/PB 10234 · Clínica Geral
+
+
+
+
+                 Documento emitido eletronicamente em 14/12/2026, 22:56 · Código 6b209e5374595b5357d31922
+atestado 200
+Clínica MedAgenda
+Rua das Acácias, 120 · Centro · (83) 3333-0000
+
+
+
+
+Atestado médico
+Paciente: Zélia D'Ávila Çatão SE02
+CPF: 828.408.189-06
+Data da consulta: 16/12/2026, 08:00
+
+Atesto, para os devidos fins, que Zélia D'Ávila Çatão SE02 esteve sob meus cuidados nesta
+data e necessita de 15 dia(s) de afastamento de suas atividades a partir de 16/12/2026,.
+
+
+
+
+                                                   Dra. Helena Costa
+                                              CRM/PB 10234 · Clínica Geral
+
+
+
+
+                 Documento emitido eletronicamente em 14/12/2026, 22:56 · Código 6b209e5374595b5357d31922
+

@@ -1,0 +1,1 @@
+{"periodo":{"inicio":"2027-02-02","fim":"2027-02-03"},"receita":750,"atendimentos":3,"ticketMedio":250,"porMedico":[{"medico":"Dra. Helena Costa","atendimentos":2,"receita":400},{"medico":"Dr. Ricardo Alves","atendimentos":1,"receita":350}],"porConvenio":[{"convenio":"Particular","atendimentos":3,"receita":750}]}

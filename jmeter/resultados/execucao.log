@@ -1,0 +1,36 @@
+14/12/2026 22:51:56 seed antes da carga
+14/12/2026 22:51:58 seed ok (0)
+14/12/2026 22:51:58 inicio carga
+14/12/2026 22:57:02 fim carga (0)
+14/12/2026 22:57:02 seed antes do stress
+14/12/2026 22:57:06 seed ok (0)
+14/12/2026 22:57:06 inicio stress
+14/12/2026 23:12:12 fim stress (0)
+medagenda-expl-web-1 Up 19 minutes
+medagenda-expl-api-1 Up 19 minutes
+medagenda-expl-mongo-1 Up 19 minutes (healthy)
+medagenda-api-1 Up 9 hours
+medagenda-web-1 Up 9 hours
+medagenda-mongo-1 Up 9 hours (healthy)
+14/12/2026 23:12:23 API respondeu de novo (401 esperado) sem reiniciar contêiner; stress-1 guardado
+14/12/2026 23:12:29 seed antes do stress
+14/12/2026 23:12:37 seed ok (0)
+14/12/2026 23:12:37 inicio stress
+14/12/2026 23:27:44 fim stress (0)
+medagenda-expl-web-1 Up 34 minutes
+medagenda-expl-api-1 Up 34 minutes
+medagenda-expl-mongo-1 Up 35 minutes (healthy)
+medagenda-api-1 Up 9 hours
+medagenda-web-1 Up 9 hours
+medagenda-mongo-1 Up 9 hours (healthy)
+14/12/2026 23:28:19 stress-2 guardado (relatório HTML gerado depois com -g); emuladores fechados
+14/12/2026 23:28:22 seed antes do stress
+14/12/2026 23:28:23 seed ok (0)
+14/12/2026 23:28:23 inicio stress
+14/12/2026 23:43:29 fim stress (0)
+medagenda-expl-web-1 Up 50 minutes
+medagenda-expl-api-1 Up 50 minutes
+medagenda-expl-mongo-1 Up 50 minutes (healthy)
+medagenda-api-1 Up 9 hours
+medagenda-web-1 Up 9 hours
+medagenda-mongo-1 Up 9 hours (healthy)

@@ -1,0 +1,38 @@
+WARNING: package sun.awt.X11 not in java.desktop
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.thoughtworks.xstream.converters.reflection.SunUnsafeReflectionProvider (file:~/ferramentas/apache-jmeter-5.6.3/lib/xstream-1.4.20.jar)
+WARNING: Please consider reporting this to the maintainers of class com.thoughtworks.xstream.converters.reflection.SunUnsafeReflectionProvider
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using carga.jmx
+Starting standalone test @ 2026 Dec 14 22:52:00 GMT-03:00 (1797299520237)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +      1 in 00:00:02 =    0.4/s Avg:   225 Min:   225 Max:   225 Err:     0 (0.00%) Active: 2 Started: 2 Finished: 0
+summary +    183 in 00:00:27 =    6.7/s Avg:    35 Min:     5 Max:   238 Err:     0 (0.00%) Active: 25 Started: 25 Finished: 0
+summary =    184 in 00:00:30 =    6.2/s Avg:    36 Min:     5 Max:   238 Err:     0 (0.00%)
+summary +    517 in 00:00:30 =   17.2/s Avg:   127 Min:     3 Max:  2589 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+summary =    701 in 00:01:00 =   11.7/s Avg:   103 Min:     3 Max:  2589 Err:     0 (0.00%)
+summary +    747 in 00:00:30 =   25.0/s Avg:    20 Min:     4 Max:   295 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+summary =   1448 in 00:01:30 =   16.1/s Avg:    60 Min:     3 Max:  2589 Err:     0 (0.00%)
+summary +    716 in 00:00:30 =   23.8/s Avg:    17 Min:     3 Max:   147 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+summary =   2164 in 00:02:00 =   18.1/s Avg:    46 Min:     3 Max:  2589 Err:     0 (0.00%)
+summary +    754 in 00:00:30 =   25.2/s Avg:    21 Min:     3 Max:   532 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+summary =   2918 in 00:02:30 =   19.5/s Avg:    39 Min:     3 Max:  2589 Err:     0 (0.00%)
+summary +    741 in 00:00:30 =   24.7/s Avg:    12 Min:     3 Max:   135 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+summary =   3659 in 00:03:00 =   20.4/s Avg:    34 Min:     3 Max:  2589 Err:     0 (0.00%)
+summary +    751 in 00:00:30 =   25.0/s Avg:    15 Min:     3 Max:   304 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+summary =   4410 in 00:03:30 =   21.0/s Avg:    31 Min:     3 Max:  2589 Err:     0 (0.00%)
+summary +    718 in 00:00:30 =   24.0/s Avg:    24 Min:     3 Max:   355 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+summary =   5128 in 00:04:00 =   21.4/s Avg:    30 Min:     3 Max:  2589 Err:     0 (0.00%)
+summary +    746 in 00:00:30 =   24.8/s Avg:    21 Min:     2 Max:   442 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+summary =   5874 in 00:04:30 =   21.8/s Avg:    29 Min:     2 Max:  2589 Err:     0 (0.00%)
+summary +    750 in 00:00:30 =   25.0/s Avg:    22 Min:     3 Max:   274 Err:     0 (0.00%) Active: 6 Started: 50 Finished: 44
+summary =   6624 in 00:05:00 =   22.1/s Avg:    28 Min:     2 Max:  2589 Err:     0 (0.00%)
+summary +      5 in 00:00:00 =   29.6/s Avg:    10 Min:     7 Max:    13 Err:     0 (0.00%) Active: 0 Started: 50 Finished: 50
+summary =   6629 in 00:05:00 =   22.1/s Avg:    28 Min:     2 Max:  2589 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Dec 14 22:57:00 GMT-03:00 (1797299820184)
+... end of run

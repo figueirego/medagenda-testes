@@ -1,0 +1,77 @@
+WARNING: package sun.awt.X11 not in java.desktop
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.thoughtworks.xstream.converters.reflection.SunUnsafeReflectionProvider (file:~/ferramentas/apache-jmeter-5.6.3/lib/xstream-1.4.20.jar)
+WARNING: Please consider reporting this to the maintainers of class com.thoughtworks.xstream.converters.reflection.SunUnsafeReflectionProvider
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using stress.jmx
+Starting standalone test @ 2026 Dec 14 23:28:25 GMT-03:00 (1797301705110)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +     10 in 00:00:05 =    1.9/s Avg:   112 Min:    23 Max:   188 Err:     0 (0.00%) Active: 13 Started: 13 Finished: 0
+summary +    584 in 00:00:30 =   19.8/s Avg:    29 Min:     2 Max:   409 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+summary =    594 in 00:00:35 =   17.0/s Avg:    30 Min:     2 Max:   409 Err:     0 (0.00%)
+summary +    748 in 00:00:30 =   24.9/s Avg:    11 Min:     2 Max:   178 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+summary =   1342 in 00:01:05 =   20.7/s Avg:    19 Min:     2 Max:   409 Err:     0 (0.00%)
+summary +    752 in 00:00:30 =   25.1/s Avg:     9 Min:     2 Max:    57 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+summary =   2094 in 00:01:35 =   22.1/s Avg:    16 Min:     2 Max:   409 Err:     0 (0.00%)
+summary +    747 in 00:00:30 =   24.9/s Avg:    11 Min:     2 Max:   136 Err:     0 (0.00%) Active: 63 Started: 63 Finished: 0
+summary =   2841 in 00:02:05 =   22.8/s Avg:    15 Min:     2 Max:   409 Err:     0 (0.00%)
+summary +   1317 in 00:00:30 =   43.9/s Avg:    23 Min:     1 Max:   320 Err:     0 (0.00%) Active: 100 Started: 100 Finished: 0
+summary =   4158 in 00:02:35 =   26.8/s Avg:    17 Min:     1 Max:   409 Err:     0 (0.00%)
+summary +   1494 in 00:00:30 =   49.8/s Avg:     9 Min:     2 Max:   282 Err:     0 (0.00%) Active: 100 Started: 100 Finished: 0
+summary =   5652 in 00:03:05 =   30.6/s Avg:    15 Min:     1 Max:   409 Err:     0 (0.00%)
+summary +   1520 in 00:00:30 =   50.7/s Avg:     8 Min:     1 Max:   113 Err:     0 (0.00%) Active: 100 Started: 100 Finished: 0
+summary =   7172 in 00:03:35 =   33.4/s Avg:    13 Min:     1 Max:   409 Err:     0 (0.00%)
+summary +   1514 in 00:00:30 =   50.4/s Avg:    16 Min:     1 Max:   319 Err:     0 (0.00%) Active: 125 Started: 125 Finished: 0
+summary =   8686 in 00:04:05 =   35.5/s Avg:    14 Min:     1 Max:   409 Err:     0 (0.00%)
+summary +   2570 in 00:00:30 =   85.8/s Avg:    70 Min:     1 Max:   913 Err:     0 (0.00%) Active: 200 Started: 200 Finished: 0
+summary =  11256 in 00:04:35 =   41.0/s Avg:    27 Min:     1 Max:   913 Err:     0 (0.00%)
+summary +   3012 in 00:00:30 =  100.4/s Avg:     6 Min:     1 Max:   118 Err:     0 (0.00%) Active: 200 Started: 200 Finished: 0
+summary =  14268 in 00:05:05 =   46.8/s Avg:    22 Min:     1 Max:   913 Err:     0 (0.00%)
+summary +   2959 in 00:00:30 =   98.6/s Avg:     8 Min:     1 Max:   280 Err:     0 (0.00%) Active: 200 Started: 200 Finished: 0
+summary =  17227 in 00:05:35 =   51.4/s Avg:    20 Min:     1 Max:   913 Err:     0 (0.00%)
+summary +   2942 in 00:00:30 =   97.6/s Avg:    38 Min:     1 Max:  1455 Err:     0 (0.00%) Active: 249 Started: 249 Finished: 0
+summary =  20169 in 00:06:05 =   55.3/s Avg:    23 Min:     1 Max:  1455 Err:     0 (0.00%)
+summary +   3463 in 00:00:30 =  116.0/s Avg:   909 Min:     8 Max: 13050 Err:     0 (0.00%) Active: 400 Started: 400 Finished: 0
+summary =  23632 in 00:06:35 =   59.9/s Avg:   153 Min:     1 Max: 13050 Err:     0 (0.00%)
+summary +   5971 in 00:00:30 =  199.1/s Avg:   108 Min:     1 Max: 13057 Err:     0 (0.00%) Active: 400 Started: 400 Finished: 0
+summary =  29603 in 00:07:05 =   69.7/s Avg:   144 Min:     1 Max: 13057 Err:     0 (0.00%)
+summary +   5784 in 00:00:30 =  192.8/s Avg:    47 Min:     1 Max:  1096 Err:     0 (0.00%) Active: 400 Started: 400 Finished: 0
+summary =  35387 in 00:07:35 =   77.8/s Avg:   128 Min:     1 Max: 13057 Err:     0 (0.00%)
+summary +   5561 in 00:00:30 =  185.3/s Avg:   149 Min:     1 Max:  1941 Err:     0 (0.00%) Active: 448 Started: 448 Finished: 0
+summary =  40948 in 00:08:05 =   84.5/s Avg:   131 Min:     1 Max: 13057 Err:     0 (0.00%)
+summary +   3603 in 00:00:30 =  120.1/s Avg:  1596 Min:     5 Max: 18530 Err:     0 (0.00%) Active: 600 Started: 600 Finished: 0
+summary =  44551 in 00:08:35 =   86.5/s Avg:   249 Min:     1 Max: 18530 Err:     0 (0.00%)
+summary +   7011 in 00:00:30 =  233.7/s Avg:  1109 Min:     1 Max: 28468 Err:     0 (0.00%) Active: 600 Started: 600 Finished: 0
+summary =  51562 in 00:09:05 =   94.6/s Avg:   366 Min:     1 Max: 28468 Err:     0 (0.00%)
+summary +   8425 in 00:00:30 =  280.8/s Avg:   130 Min:     1 Max:  2534 Err:     0 (0.00%) Active: 600 Started: 600 Finished: 0
+summary =  59987 in 00:09:35 =  104.4/s Avg:   333 Min:     1 Max: 28468 Err:     0 (0.00%)
+summary +   8407 in 00:00:30 =  279.6/s Avg:    86 Min:     1 Max:  1457 Err:     0 (0.00%) Active: 648 Started: 648 Finished: 0
+summary =  68394 in 00:10:05 =  113.1/s Avg:   303 Min:     1 Max: 28468 Err:     0 (0.00%)
+summary +   5741 in 00:00:30 =  190.9/s Avg:  1193 Min:     4 Max: 17703 Err:     0 (0.00%) Active: 800 Started: 800 Finished: 0
+summary =  74135 in 00:10:35 =  116.8/s Avg:   372 Min:     1 Max: 28468 Err:     0 (0.00%)
+summary +   9816 in 00:00:30 =  328.8/s Avg:   916 Min:     1 Max: 25806 Err:     0 (0.00%) Active: 800 Started: 800 Finished: 0
+summary =  83951 in 00:11:05 =  126.3/s Avg:   435 Min:     1 Max: 28468 Err:     0 (0.00%)
+summary +  11058 in 00:00:30 =  368.7/s Avg:   169 Min:     1 Max:  1985 Err:     0 (0.00%) Active: 800 Started: 800 Finished: 0
+summary =  95009 in 00:11:35 =  136.7/s Avg:   404 Min:     1 Max: 28468 Err:     0 (0.00%)
+summary +  10044 in 00:00:30 =  334.0/s Avg:    40 Min:     1 Max:   495 Err:     0 (0.00%) Active: 50 Started: 800 Finished: 750
+summary = 105053 in 00:12:05 =  144.9/s Avg:   369 Min:     1 Max: 28468 Err:     0 (0.00%)
+summary +    747 in 00:00:30 =   24.9/s Avg:     9 Min:     2 Max:   234 Err:     0 (0.00%) Active: 50 Started: 800 Finished: 750
+summary = 105800 in 00:12:35 =  140.2/s Avg:   367 Min:     1 Max: 28468 Err:     0 (0.00%)
+summary +    765 in 00:00:30 =   25.5/s Avg:    12 Min:     2 Max:   104 Err:     0 (0.00%) Active: 50 Started: 800 Finished: 750
+summary = 106565 in 00:13:05 =  135.8/s Avg:   364 Min:     1 Max: 28468 Err:     0 (0.00%)
+summary +    736 in 00:00:30 =   24.5/s Avg:     9 Min:     2 Max:   104 Err:     0 (0.00%) Active: 50 Started: 800 Finished: 750
+summary = 107301 in 00:13:35 =  131.7/s Avg:   362 Min:     1 Max: 28468 Err:     0 (0.00%)
+summary +    735 in 00:00:30 =   24.5/s Avg:     8 Min:     2 Max:    53 Err:     0 (0.00%) Active: 50 Started: 800 Finished: 750
+summary = 108036 in 00:14:05 =  127.9/s Avg:   360 Min:     1 Max: 28468 Err:     0 (0.00%)
+summary +    758 in 00:00:30 =   25.3/s Avg:     9 Min:     2 Max:    47 Err:     0 (0.00%) Active: 50 Started: 800 Finished: 750
+summary = 108794 in 00:14:35 =  124.4/s Avg:   357 Min:     1 Max: 28468 Err:     0 (0.00%)
+summary +    634 in 00:00:25 =   25.2/s Avg:    10 Min:     2 Max:    87 Err:     0 (0.00%) Active: 0 Started: 800 Finished: 800
+summary = 109428 in 00:15:00 =  121.6/s Avg:   355 Min:     1 Max: 28468 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Dec 14 23:43:25 GMT-03:00 (1797302605176)
+Error generating the report: org.apache.jmeter.report.dashboard.GenerationException: Error while processing samples: Consumer failed with message :Consumer failed with message :Consumer failed with message :Consumer failed with message :Consumer failed with message :jmeter/temp/latencyVsRequest/latencyVsRequest1854555529414712983-0 does not exist or is not readable
+... end of run

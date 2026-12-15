@@ -1,0 +1,236 @@
+{
+ "carga": {
+  "01 Login": {
+   "transaction": "01 Login",
+   "sampleCount": 50,
+   "errorCount": 0,
+   "errorPct": 0.0,
+   "meanResTime": 262.5600000000001,
+   "medianResTime": 138.0,
+   "minResTime": 116.0,
+   "maxResTime": 2589.0,
+   "pct1ResTime": 253.29999999999998,
+   "pct2ResTime": 1525.999999999993,
+   "pct3ResTime": 2589.0,
+   "throughput": 0.841949280975314,
+   "receivedKBytesPerSec": 0.8381341982958946,
+   "sentKBytesPerSec": 0.22540232020173104
+  },
+  "02 Painel inicial": {
+   "transaction": "02 Painel inicial",
+   "sampleCount": 1334,
+   "errorCount": 0,
+   "errorPct": 0.0,
+   "meanResTime": 45.99925037481257,
+   "medianResTime": 21.0,
+   "minResTime": 5.0,
+   "maxResTime": 2477.0,
+   "pct1ResTime": 71.5,
+   "pct2ResTime": 119.25,
+   "pct3ResTime": 319.9500000000021,
+   "throughput": 4.503561662334155,
+   "receivedKBytesPerSec": 17.689743446372507,
+   "sentKBytesPerSec": 1.9990238660916244
+  },
+  "03 Notificações não lidas": {
+   "transaction": "03 Notificações não lidas",
+   "sampleCount": 1327,
+   "errorCount": 0,
+   "errorPct": 0.0,
+   "meanResTime": 20.637528259231356,
+   "medianResTime": 8.0,
+   "minResTime": 3.0,
+   "maxResTime": 1423.0,
+   "pct1ResTime": 30.0,
+   "pct2ResTime": 73.59999999999991,
+   "pct3ResTime": 241.72000000000003,
+   "throughput": 4.511932650819934,
+   "receivedKBytesPerSec": 1.2341698783444235,
+   "sentKBytesPerSec": 2.0556625849174965
+  },
+  "04 Médicos ativos": {
+   "transaction": "04 Médicos ativos",
+   "sampleCount": 1317,
+   "errorCount": 0,
+   "errorPct": 0.0,
+   "meanResTime": 21.058466211085758,
+   "medianResTime": 8.0,
+   "minResTime": 3.0,
+   "maxResTime": 1129.0,
+   "pct1ResTime": 26.0,
+   "pct2ResTime": 50.09999999999991,
+   "pct3ResTime": 293.0399999999986,
+   "throughput": 4.510876452676899,
+   "receivedKBytesPerSec": 6.4887900535088585,
+   "sentKBytesPerSec": 1.9934905154284304
+  },
+  "05 Horários livres (RNF03)": {
+   "transaction": "05 Horários livres (RNF03)",
+   "sampleCount": 1305,
+   "errorCount": 0,
+   "errorPct": 0.0,
+   "meanResTime": 24.103448275862032,
+   "medianResTime": 11.0,
+   "minResTime": 3.0,
+   "maxResTime": 1608.0,
+   "pct1ResTime": 38.40000000000009,
+   "pct2ResTime": 73.40000000000009,
+   "pct3ResTime": 212.76000000000022,
+   "throughput": 4.496867699051006,
+   "receivedKBytesPerSec": 2.4876159806359017,
+   "sentKBytesPerSec": 2.2067030841879105
+  },
+  "06 Agenda do dia (RNF03)": {
+   "transaction": "06 Agenda do dia (RNF03)",
+   "sampleCount": 1296,
+   "errorCount": 0,
+   "errorPct": 0.0,
+   "meanResTime": 20.82330246913578,
+   "medianResTime": 11.0,
+   "minResTime": 2.0,
+   "maxResTime": 1280.0,
+   "pct1ResTime": 33.0,
+   "pct2ResTime": 64.14999999999986,
+   "pct3ResTime": 197.56999999999948,
+   "throughput": 4.5032679965669535,
+   "receivedKBytesPerSec": 6.999481204459139,
+   "sentKBytesPerSec": 2.0690097425301697
+  },
+  "Total": {
+   "transaction": "Total",
+   "sampleCount": 6629,
+   "errorCount": 0,
+   "errorPct": 0.0,
+   "meanResTime": 28.368230502338168,
+   "medianResTime": 11.0,
+   "minResTime": 2.0,
+   "maxResTime": 2589.0,
+   "pct1ResTime": 44.0,
+   "pct2ResTime": 93.0,
+   "pct3ResTime": 262.09999999999945,
+   "throughput": 22.263120598340258,
+   "receivedKBytesPerSec": 34.53623348380559,
+   "sentKBytesPerSec": 10.16922854668404
+  }
+ },
+ "stress": [
+  {
+   "degrau": "1",
+   "usuarios": 50,
+   "amostras": 2763,
+   "p95_05": 19,
+   "p95_06": 22,
+   "p95_geral": 42,
+   "erros_pct": 0.0,
+   "erros_rnf_pct": 0.0,
+   "vazao": 23.025,
+   "max_ativos": 56,
+   "rnf03": "Atende"
+  },
+  {
+   "degrau": "2",
+   "usuarios": 100,
+   "amostras": 5781,
+   "p95_05": 35,
+   "p95_06": 23,
+   "p95_geral": 44,
+   "erros_pct": 0.0,
+   "erros_rnf_pct": 0.0,
+   "vazao": 48.175,
+   "max_ativos": 111,
+   "rnf03": "Atende"
+  },
+  {
+   "degrau": "3",
+   "usuarios": 200,
+   "amostras": 11388,
+   "p95_05": 99,
+   "p95_06": 88,
+   "p95_geral": 122,
+   "erros_pct": 0.0,
+   "erros_rnf_pct": 0.0,
+   "vazao": 94.9,
+   "max_ativos": 228,
+   "rnf03": "Atende"
+  },
+  {
+   "degrau": "4",
+   "usuarios": 400,
+   "amostras": 20646,
+   "p95_05": 456,
+   "p95_06": 413,
+   "p95_geral": 597,
+   "erros_pct": 0.0,
+   "erros_rnf_pct": 0.0,
+   "vazao": 172.05,
+   "max_ativos": 428,
+   "rnf03": "Atende"
+  },
+  {
+   "degrau": "5",
+   "usuarios": 600,
+   "amostras": 27286,
+   "p95_05": 892,
+   "p95_06": 770,
+   "p95_geral": 1061,
+   "erros_pct": 0.0,
+   "erros_rnf_pct": 0.0,
+   "vazao": 227.38333333333333,
+   "max_ativos": 620,
+   "rnf03": "Não atende"
+  },
+  {
+   "degrau": "6",
+   "usuarios": 800,
+   "amostras": 37125,
+   "p95_05": 734,
+   "p95_06": 607,
+   "p95_geral": 792,
+   "erros_pct": 0.0,
+   "erros_rnf_pct": 0.0,
+   "vazao": 309.375,
+   "max_ativos": 800,
+   "rnf03": "Atende"
+  },
+  {
+   "degrau": "Recuperação",
+   "usuarios": 50,
+   "amostras": 4439,
+   "p95_05": 17,
+   "p95_06": 18,
+   "p95_geral": 22,
+   "erros_pct": 0.0,
+   "erros_rnf_pct": 0.0,
+   "vazao": 24.66111111111111,
+   "max_ativos": 50,
+   "rnf03": "Atende"
+  }
+ ],
+ "erros_stress": [],
+ "piora": {
+  "01 Login": [
+   317,
+   24264
+  ],
+  "02 Painel inicial": [
+   36,
+   1194
+  ],
+  "03 Notificações não lidas": [
+   15,
+   476
+  ],
+  "04 Médicos ativos": [
+   23,
+   485
+  ],
+  "05 Horários livres (RNF03)": [
+   19,
+   734
+  ],
+  "06 Agenda do dia (RNF03)": [
+   22,
+   607
+  ]
+ }
+}

@@ -1,0 +1,31 @@
+Clínica MedAgenda
+Rua das Acácias, 120 · Centro · (83) 3333-0000
+
+
+
+
+Relatório financeiro
+Período: 01/11/2026 a 30/11/2026
+Receita total: R$ 4.550,00
+Atendimentos: 13
+Ticket médio: R$ 350,00
+
+Por médico
+Médico                                                         Atendimentos                Receita
+
+Dr. Ricardo Alves                                              13                          R$ 4.550,00
+
+Por convênio
+Convênio                                                       Atendimentos                Receita
+
+Particular                                                     6                           R$ 2.100,00
+
+Bem Estar Saúde                                                4                           R$ 1.400,00
+
+Plano Saúde Vida                                               3                           R$ 1.050,00
+
+
+
+
+                                  Gerado em 14/12/2026, 23:32 · Documento de uso interno
+

@@ -1,0 +1,60 @@
+Clínica MedAgenda
+Rua das Acácias, 120 · Centro · (83) 3333-0000
+
+
+
+
+Relatório de consultas
+Período: 26/10/2026 a 29/10/2026
+Emitido por: Administrador do Sistema
+
+Resumo
+Total       Agend.        Confirm.        Em atend.      Realiz.       Cancel.      Faltas         % faltas        % cancel.
+
+14          0             0               0              7             3            4              28,6%           21,4%
+
+Por médico
+Médico                                                         Total               Realizadas                 Faltas
+
+Dra. Helena Costa                                              8                   6                          2
+
+Dra. Marina Duarte                                             4                   1                          1
+
+Dr. Ricardo Alves                                              2                   0                          1
+
+Consultas do período
+Data/hora           Paciente                            Médico                              Tipo               Situação
+
+26/10 13:00         Carlos Eduardo Lima                 Dra. Helena Costa                   Primeira           Faltou
+
+26/10 18:00         Luíza Martins Costa                 Dra. Helena Costa                   Primeira           Realizada
+
+26/10 18:00         Miguel Duarte Neves                 Dra. Marina Duarte                  Primeira           Realizada
+
+26/10 18:40         Helena Vitória Ramos                Dra. Marina Duarte                  Primeira           Faltou
+
+26/10 19:20         Helena Vitória Ramos                Dra. Marina Duarte                  Primeira           Cancelada
+
+27/10 11:00         Roberto Farias                      Dra. Helena Costa                   Primeira           Faltou
+
+27/10 12:00         Ana Beatriz Souza                   Dra. Helena Costa                   Primeira           Realizada
+
+27/10 14:30         Luíza Martins Costa                 Dra. Helena Costa                   Primeira           Realizada
+
+27/10 15:40         Ana Beatriz Souza                   Dr. Ricardo Alves                   Primeira           Faltou
+
+27/10 16:20         Fernanda Rocha Alves                Dr. Ricardo Alves                   Primeira           Cancelada
+
+28/10 13:30         Luíza Martins Costa                 Dra. Helena Costa                   Primeira           Realizada
+
+28/10 16:00         Miguel Duarte Neves                 Dra. Marina Duarte                  Primeira           Cancelada
+
+28/10 17:00         Patrícia Gomes                      Dra. Helena Costa                   Primeira           Realizada
+
+28/10 18:00         Carlos Eduardo Lima                 Dra. Helena Costa                   Primeira           Realizada
+
+
+
+
+                                          Gerado em 14/12/2026, 22:55 · Clínica MedAgenda
+

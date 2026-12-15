@@ -19,8 +19,7 @@ A equipe faz o papel de time de qualidade contratado pela Clínica MedAgenda par
 | Entrega | Data | Conteúdo | Situação |
 |---|---|---|---|
 | Entrega 1 | 19/11 | Plano de testes | Entregue |
-| Entrega 2 | 01/12 | Casos de teste, Gherkin, sessões exploratórias e matriz de rastreabilidade | Concluída (`docs/entrega-final/casos-de-teste.md`) |
-| Entrega final | 15/12 | Suíte automatizada no CI, resultados, defeitos, relatório final e parecer | Concluída (`docs/entrega-final/relatorio-final.md`) |
+| Entrega 2 (final) | 15/12 | Plano revisado, casos de teste (Parte A), sessões exploratórias (Parte B), matriz de rastreabilidade (Parte C), testes de carga e stress no JMeter (Parte D), suíte automatizada, defeitos e parecer | Concluída (`docs/entrega-final/` e `jmeter/`) |
 
 O documento de cada entrega é enviado pelo Canvas. Este repositório guarda o sistema testado, o código dos testes, os resultados e as issues de defeito.
 
@@ -31,9 +30,11 @@ medagenda/            sistema MedAgenda, exatamente como o professor entregou (m
 tests/api/            Jest + Supertest: regras de negócio, permissões, códigos HTTP e PDFs
 tests/e2e/            Playwright com Page Objects: fluxos completos pela interface
 tests/bdd/            Cucumber.js: cenários Gherkin em português
-tests/carga/          k6: horários livres e agenda do dia com 50 usuários
+tests/carga/          k6: checagem rápida de desempenho no CI (50 usuários por 30 s)
+jmeter/               JMeter (Parte D): carga.jmx, stress.jmx, usuarios.csv, resultados .jtl e relatórios HTML
 tests/a11y/           axe-core e teclado: telas de login, agendamento, notificações e assistente
 docs/entrega-final/   relatório final com o parecer, casos de teste e guia de entrega
+docs/evidencias/exploratorio/  logs das sessões exploratórias SE-01 e SE-02
 docs/resultados/      catálogo de defeitos, resultados da execução e relatórios de defeito
 docs/evidencias/      saídas reais das execuções
 docs/demos/           demonstração do DEF-31 usada no vídeo
@@ -69,8 +70,10 @@ npm run test:api     # Jest + Supertest (API, regras, permissões, PDFs)
 npm run test:bdd     # Cucumber (cenários Gherkin)
 npm run test:e2e     # Playwright (10 testes em Chromium 1280 px, 390 px e Firefox 1280 px)
 npm run test:a11y    # axe + navegação por teclado (RNF04)
-npm run test:carga   # k6 (RNF03), 50 usuários por 30 s
+npm run test:carga   # k6 (checagem rápida de RNF03 no CI), 50 usuários por 30 s
 ```
+
+Os testes de carga e de stress com o JMeter (Parte D) estão em `jmeter/`, com o passo a passo em `jmeter/README.md`.
 
 A API testada é `http://localhost:3000` por padrão. Para outra porta, use `API_URL`, por exemplo `API_URL=http://localhost:3001 npm run test:api`. Os relatórios HTML e as saídas ficam em `reports/` (fora do git).
 
@@ -84,7 +87,9 @@ Os testes que falham são os que reproduzem defeitos do sistema: cada falha est�
 | Interface (Playwright, 10 testes × 3 configurações) | 30 | 18 | 12 |
 | BDD (Cucumber) | 4 cenários | 1 | 3 |
 | Acessibilidade (axe + teclado) | 8 | 5 | 3 |
-| Desempenho (k6) | p95 = 133,14 ms, 0% de erros | meta atingida | - |
+| Desempenho, teste de carga no JMeter (50 usuários, 5 min) | p95 = 73,4 ms (horários livres) e 64,15 ms (agenda do dia), 0% de erros | RNF03 atendido | - |
+| Desempenho, teste de stress no JMeter (50 a 800 usuários, execução oficial) | p95 = 456 ms com 400 usuários e 892 ms com 600, 0% de erros até 800, recuperação com p95 = 17 ms | RNF03 atendido até 400 usuários | - |
+| Desempenho no CI (k6, 50 usuários, 30 s) | p95 = 133,14 ms, 0% de erros | meta atingida | - |
 
 ## Pipeline (GitHub Actions)
 
@@ -95,7 +100,7 @@ Os testes que falham são os que reproduzem defeitos do sistema: cada falha est�
 - Relatório final e parecer de validação: `docs/entrega-final/relatorio-final.md`
 - Casos de teste e matriz de rastreabilidade: `docs/entrega-final/casos-de-teste.md`
 - Resultados da execução: `docs/resultados/execucao.md` e `docs/evidencias/`
-- Catálogo de defeitos: `docs/resultados/defeitos.md`. Cada defeito é uma issue (DEF-NN corresponde à issue #NN, de #1 a #40), com os campos do modelo de relatório de defeito (seção 7.2 do enunciado) e labels de severidade, prioridade e requisito. Os textos completos também estão em `docs/resultados/issues-criticas-altas.md` e `docs/resultados/issues-medias-baixas.md`.
+- Catálogo de defeitos: `docs/resultados/defeitos.md`. Cada defeito é uma issue (DEF-NN corresponde à issue #NN, de #1 a #40), com os campos do modelo de relatório de defeito (Apêndice A do documento final; seção 7.2 do enunciado) e labels de severidade, prioridade e requisito. Os textos completos também estão em `docs/resultados/issues-criticas-altas.md` e `docs/resultados/issues-medias-baixas.md`.
 
 ## Diagramas
 
